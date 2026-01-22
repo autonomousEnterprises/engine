@@ -1,48 +1,52 @@
 const express = require('express');
-const { Pool } = require('pg');
+const cookieParser = require('cookie-parser');
 const path = require('path');
-const fs = require('fs');
+const { pool } = require('./lib/db');
+const cron = require('node-cron');
 
 const app = express();
-const port = process.env.PORT || 3000;
-
-// Fail fast if DATABASE_URL is missing
-if (!process.env.DATABASE_URL) {
-  console.error('ERROR: DATABASE_URL environment variable is required');
-  process.exit(1);
-}
-
-const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
-  ssl: process.env.DATABASE_URL?.includes('localhost') ? false : { rejectUnauthorized: false }
-});
-
 app.use(express.json());
+app.use(cookieParser());
+app.use(express.static('public'));
 
-// Health check endpoint (required for Render)
-// Note: Does NOT query database to allow Neon auto-suspend
-app.get('/health', (req, res) => {
-  res.json({ status: 'healthy' });
+// Health check
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', service: 'PropPulse' });
 });
 
-// Serve static files from public folder
-app.use(express.static(path.join(__dirname, 'public')));
+// Auth routes
+const authRoutes = require('./routes/auth');
+app.use('/api/auth', authRoutes);
 
-// Landing page with analytics beacon injected
-app.get('/', (req, res) => {
-  const slug = process.env.POLSIA_ANALYTICS_SLUG || '';
-  const htmlPath = path.join(__dirname, 'public', 'index.html');
+// Property routes
+const propertyRoutes = require('./routes/properties');
+app.use('/api/properties', propertyRoutes);
 
-  if (fs.existsSync(htmlPath)) {
-    let html = fs.readFileSync(htmlPath, 'utf8');
-    // Inject the slug into the HTML
-    html = html.replace('__POLSIA_SLUG__', slug);
-    res.type('html').send(html);
-  } else {
-    res.json({ message: 'Hello from Polsia Instance!' });
-  }
+// Alert routes
+const alertRoutes = require('./routes/alerts');
+app.use('/api/alerts', alertRoutes);
+
+// Research routes
+const researchRoutes = require('./routes/research');
+app.use('/api/research', researchRoutes);
+
+// Dashboard routes
+const dashboardRoutes = require('./routes/dashboard');
+app.use('/api/dashboard', dashboardRoutes);
+
+// Schedule daily property research at 6 AM
+cron.schedule('0 6 * * *', async () => {
+  console.log('[PropPulse] Running scheduled property research...');
+  const { runScheduledResearch } = require('./services/scheduler');
+  await runScheduledResearch();
 });
 
-app.listen(port, () => {
-  console.log(`Server running on port ${port}`);
+// Serve frontend
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`PropPulse running on port ${PORT}`);
 });

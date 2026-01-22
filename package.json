@@ -1,16 +1,20 @@
 {
-  "name": "express-postgres-starter",
+  "name": "proppulse",
   "version": "1.0.0",
+  "description": "AI-powered commercial real estate research agent",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js",
-    "build": "npm run migrate",
-    "migrate": "node migrate.js"
+    "build": "node migrate.js",
+    "dev": "node server.js"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.0",
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.6",
     "express": "^4.18.2",
-    "openai": "^4.77.0",
-    "pg": "^8.11.3"
+    "node-cron": "^3.0.3",
+    "pg": "^8.11.3",
+    "uuid": "^9.0.0"
   }
 }

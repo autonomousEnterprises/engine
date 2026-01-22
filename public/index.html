@@ -70,6 +70,21 @@
       box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
       outline: none;
     }
+    /* Fix for select dropdowns in dark theme */
+    select.input-dark {
+      background-color: #1a1a1a;
+    }
+    select.input-dark option {
+      background-color: #1a1a1a;
+      color: #ffffff;
+      padding: 8px;
+    }
+    select.input-dark option:hover,
+    select.input-dark option:focus,
+    select.input-dark option:checked {
+      background-color: #22c55e;
+      color: #ffffff;
+    }
     @keyframes pulse-glow {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.5; }

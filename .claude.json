@@ -24,5 +24,26 @@
   "firstStartTime": "2026-01-22T11:11:00.855Z",
   "sonnet45MigrationComplete": true,
   "opus45MigrationComplete": true,
-  "thinkingMigrationComplete": true
+  "thinkingMigrationComplete": true,
+  "projects": {
+    "/tmp/polsia-workspaces/company-967/agent-30/exec-22288/proppulse": {
+      "allowedTools": [],
+      "mcpContextUris": [],
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "hasTrustDialogAccepted": false,
+      "projectOnboardingSeenCount": 0,
+      "hasClaudeMdExternalIncludesApproved": false,
+      "hasClaudeMdExternalIncludesWarningShown": false,
+      "exampleFiles": [
+        "server.js",
+        "migrate.js",
+        "package.json",
+        "public/index.html",
+        "008_add_company_to_users.js"
+      ],
+      "exampleFilesGeneratedAt": 1769083668972
+    }
+  }
 }

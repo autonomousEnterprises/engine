@@ -3,7 +3,7 @@ const { researchProperty } = require('./research-agent');
 
 // Run scheduled research on all tracked properties
 async function runScheduledResearch() {
-  console.log('[PropPulse] Starting scheduled research cycle');
+  console.log('[Propertip] Starting scheduled research cycle');
 
   try {
     // Get all properties with active watchers
@@ -17,7 +17,7 @@ async function runScheduledResearch() {
       LIMIT 20
     `);
 
-    console.log(`[PropPulse] Found ${properties.rows.length} properties to research`);
+    console.log(`[Propertip] Found ${properties.rows.length} properties to research`);
 
     for (const property of properties.rows) {
       try {
@@ -34,13 +34,13 @@ async function runScheduledResearch() {
         // Small delay between properties to avoid rate limits
         await new Promise(resolve => setTimeout(resolve, 2000));
       } catch (error) {
-        console.error(`[PropPulse] Failed to research property ${property.id}:`, error);
+        console.error(`[Propertip] Failed to research property ${property.id}:`, error);
       }
     }
 
-    console.log('[PropPulse] Scheduled research cycle complete');
+    console.log('[Propertip] Scheduled research cycle complete');
   } catch (error) {
-    console.error('[PropPulse] Scheduled research error:', error);
+    console.error('[Propertip] Scheduled research error:', error);
   }
 }
 

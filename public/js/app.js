@@ -1,4 +1,4 @@
-// PropPulse Frontend App
+// Propertip Frontend App
 let currentUser = null;
 let currentPage = 'landing';
 
@@ -59,12 +59,13 @@ function renderLanding() {
       <nav class="border-b border-white/5 px-6 py-4">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
           <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-lg bg-brand-500 flex items-center justify-center">
-              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            <div class="w-8 h-8 rounded-lg bg-[#1a1a2e] flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                <path d="M12 4L12 16M12 4L8 8M12 4L16 8" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="square"/>
+                <rect x="10" y="18" width="4" height="2" fill="#3b82f6"/>
               </svg>
             </div>
-            <span class="font-display font-bold text-xl">PropPulse</span>
+            <span class="font-display font-bold text-xl text-brand-500">Propertip</span>
           </div>
           <div class="flex gap-4">
             <button onclick="navigate('login')" class="px-4 py-2 text-gray-400 hover:text-white transition">Sign In</button>
@@ -85,7 +86,7 @@ function renderLanding() {
             <span class="text-brand-500">Before Everyone Else</span>
           </h1>
           <p class="text-xl text-gray-400 mb-10 leading-relaxed">
-            PropPulse uses AI to monitor commercial real estate deals, ownership changes, 
+            Propertip uses AI to monitor commercial real estate deals, ownership changes, 
             and market movements. Get alerts when tracked properties change hands, secure new financing, or sign major tenants.
           </p>
           <div class="flex gap-4 justify-center">
@@ -136,12 +137,13 @@ function renderLogin() {
       <div class="w-full max-w-md">
         <div class="text-center mb-8">
           <div class="inline-flex items-center gap-2 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-brand-500 flex items-center justify-center">
-              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            <div class="w-10 h-10 rounded-xl bg-[#1a1a2e] flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                <path d="M12 4L12 16M12 4L8 8M12 4L16 8" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="square"/>
+                <rect x="10" y="18" width="4" height="2" fill="#3b82f6"/>
               </svg>
             </div>
-            <span class="font-display font-bold text-2xl">PropPulse</span>
+            <span class="font-display font-bold text-2xl text-brand-500">Propertip</span>
           </div>
           <h1 class="font-display text-3xl font-bold mb-2">Welcome back</h1>
           <p class="text-gray-400">Sign in to your account</p>
@@ -183,12 +185,13 @@ function renderSignup() {
       <div class="w-full max-w-md">
         <div class="text-center mb-8">
           <div class="inline-flex items-center gap-2 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-brand-500 flex items-center justify-center">
-              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            <div class="w-10 h-10 rounded-xl bg-[#1a1a2e] flex items-center justify-center">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                <path d="M12 4L12 16M12 4L8 8M12 4L16 8" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="square"/>
+                <rect x="10" y="18" width="4" height="2" fill="#3b82f6"/>
               </svg>
             </div>
-            <span class="font-display font-bold text-2xl">PropPulse</span>
+            <span class="font-display font-bold text-2xl text-brand-500">Propertip</span>
           </div>
           <h1 class="font-display text-3xl font-bold mb-2">Start tracking properties</h1>
           <p class="text-gray-400">Create your free account</p>
@@ -352,12 +355,13 @@ function renderNav() {
       <div class="max-w-7xl mx-auto flex justify-between items-center">
         <div class="flex items-center gap-8">
           <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-lg bg-brand-500 flex items-center justify-center">
-              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            <div class="w-8 h-8 rounded-lg bg-[#1a1a2e] flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                <path d="M12 4L12 16M12 4L8 8M12 4L16 8" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="square"/>
+                <rect x="10" y="18" width="4" height="2" fill="#3b82f6"/>
               </svg>
             </div>
-            <span class="font-display font-bold text-xl">PropPulse</span>
+            <span class="font-display font-bold text-xl text-brand-500">Propertip</span>
           </div>
           <div class="flex gap-6">
             <button onclick="navigate('dashboard')" class="text-sm ${currentPage === 'dashboard' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">Dashboard</button>

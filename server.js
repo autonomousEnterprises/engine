@@ -11,7 +11,7 @@ app.use(express.static('public'));
 
 // Health check
 app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', service: 'PropPulse' });
+  res.json({ status: 'ok', service: 'Propertip' });
 });
 
 // Auth routes
@@ -36,7 +36,7 @@ app.use('/api/dashboard', dashboardRoutes);
 
 // Schedule daily property research at 6 AM
 cron.schedule('0 6 * * *', async () => {
-  console.log('[PropPulse] Running scheduled property research...');
+  console.log('[Propertip] Running scheduled property research...');
   const { runScheduledResearch } = require('./services/scheduler');
   await runScheduledResearch();
 });
@@ -48,5 +48,5 @@ app.get('*', (req, res) => {
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log(`PropPulse running on port ${PORT}`);
+  console.log(`Propertip running on port ${PORT}`);
 });

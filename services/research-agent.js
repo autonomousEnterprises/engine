@@ -4,7 +4,7 @@ const { runAgent, chat } = require('../lib/polsia-ai');
 // Main research function - uses AI to research a property
 async function researchProperty(property, jobId, userId) {
   try {
-    console.log(`[PropPulse] Starting research for property ${property.id}: ${property.address}`);
+    console.log(`[Propertip] Starting research for property ${property.id}: ${property.address}`);
 
     // Use Polsia agent with web search to find property info
     const researchPrompt = `
@@ -37,7 +37,7 @@ Include source URLs when available.
       mcpServers: ['web_search']
     });
 
-    console.log(`[PropPulse] Research complete for property ${property.id}`);
+    console.log(`[Propertip] Research complete for property ${property.id}`);
 
     // Update job status
     await pool.query(
@@ -52,7 +52,7 @@ Include source URLs when available.
 
     return result;
   } catch (error) {
-    console.error(`[PropPulse] Research failed for property ${property.id}:`, error);
+    console.error(`[Propertip] Research failed for property ${property.id}:`, error);
     
     await pool.query(
       `UPDATE research_jobs 
@@ -165,7 +165,7 @@ async function processResearchResults(propertyId, userId) {
       }
     }
   } catch (error) {
-    console.error('[PropPulse] Error processing research results:', error);
+    console.error('[Propertip] Error processing research results:', error);
   }
 }
 

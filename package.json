@@ -1,5 +1,5 @@
 {
-  "name": "proppulse",
+  "name": "propertip",
   "version": "1.0.0",
   "description": "AI-powered commercial real estate research agent",
   "main": "server.js",

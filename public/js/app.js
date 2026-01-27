@@ -450,6 +450,12 @@ function renderNav() {
           </div>
         </div>
         <div class="flex items-center gap-4">
+          <button onclick="navigate('create-listing')" class="btn-primary px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            Create Listing
+          </button>
           <span class="text-sm text-gray-400">${currentUser.email}</span>
           <button onclick="handleLogout()" class="text-sm text-gray-400 hover:text-white transition">Sign Out</button>
         </div>

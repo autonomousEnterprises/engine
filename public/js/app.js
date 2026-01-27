@@ -1423,5 +1423,202 @@ function getAlertIcon(type) {
   return icons[type] || icons.market;
 }
 
+// ============== AI CHAT ASSISTANT ==============
+let chatMessages = [];
+let chatOpen = false;
+let chatLoading = false;
+
+function initChatWidget() {
+  const chatContainer = document.createElement('div');
+  chatContainer.id = 'chat-widget';
+  chatContainer.innerHTML = `
+    <!-- Chat button -->
+    <button id="chat-button" onclick="toggleChat()" class="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-brand-500 hover:bg-brand-600 shadow-lg flex items-center justify-center transition-all hover:scale-110 z-50">
+      <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+      </svg>
+    </button>
+
+    <!-- Chat window -->
+    <div id="chat-window" class="fixed bottom-24 right-6 w-96 h-[32rem] glass rounded-2xl shadow-2xl flex flex-col transition-all z-50" style="display: none;">
+      <!-- Header -->
+      <div class="p-4 border-b border-white/10 flex justify-between items-center">
+        <div>
+          <h3 class="font-display font-semibold text-lg">AI Assistant</h3>
+          <p class="text-xs text-gray-400">24/7 CRE Research Help</p>
+        </div>
+        <button onclick="toggleChat()" class="text-gray-400 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Messages -->
+      <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3">
+        <div class="text-sm text-gray-400 text-center">
+          👋 Hi! I'm your CRE research assistant. Ask me anything about Propertip or commercial real estate.
+        </div>
+      </div>
+
+      <!-- Input -->
+      <div class="p-4 border-t border-white/10">
+        <form onsubmit="sendChatMessage(event)" class="flex gap-2">
+          <input type="text" id="chat-input"
+                 class="flex-1 px-4 py-2 rounded-lg input-dark text-white text-sm"
+                 placeholder="Ask me anything..."
+                 autocomplete="off">
+          <button type="submit" id="chat-send-btn" class="btn-primary px-4 py-2 rounded-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(chatContainer);
+}
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const chatWindow = document.getElementById('chat-window');
+  const chatButton = document.getElementById('chat-button');
+
+  if (chatOpen) {
+    chatWindow.style.display = 'flex';
+    chatButton.style.transform = 'rotate(180deg)';
+    document.getElementById('chat-input').focus();
+    trackEvent('chat_opened');
+  } else {
+    chatWindow.style.display = 'none';
+    chatButton.style.transform = 'rotate(0deg)';
+  }
+}
+
+async function sendChatMessage(e) {
+  e.preventDefault();
+
+  const input = document.getElementById('chat-input');
+  const message = input.value.trim();
+  if (!message || chatLoading) return;
+
+  // Add user message to UI
+  chatMessages.push({ role: 'user', content: message });
+  renderChatMessages();
+  input.value = '';
+
+  // Show loading
+  chatLoading = true;
+  addLoadingMessage();
+
+  try {
+    // Send to API
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: chatMessages })
+    });
+    const data = await res.json();
+
+    // Remove loading
+    removeLoadingMessage();
+
+    if (!res.ok) {
+      throw new Error(data.error || 'Chat failed');
+    }
+
+    // Add assistant response
+    chatMessages.push({ role: 'assistant', content: data.message });
+    renderChatMessages();
+
+    trackEvent('chat_message_sent', { message_count: chatMessages.length });
+
+  } catch (error) {
+    removeLoadingMessage();
+    chatMessages.push({
+      role: 'assistant',
+      content: 'Sorry, I encountered an error. Please try again.'
+    });
+    renderChatMessages();
+    trackEvent('chat_error', { error: error.message });
+  } finally {
+    chatLoading = false;
+  }
+}
+
+function renderChatMessages() {
+  const container = document.getElementById('chat-messages');
+  const messagesHtml = chatMessages.map(msg => {
+    if (msg.role === 'user') {
+      return `
+        <div class="flex justify-end">
+          <div class="bg-brand-500 rounded-lg px-4 py-2 max-w-[80%]">
+            <p class="text-sm text-white">${escapeHtml(msg.content)}</p>
+          </div>
+        </div>
+      `;
+    } else {
+      return `
+        <div class="flex justify-start">
+          <div class="glass rounded-lg px-4 py-2 max-w-[80%]">
+            <p class="text-sm text-gray-100">${formatChatMessage(msg.content)}</p>
+          </div>
+        </div>
+      `;
+    }
+  }).join('');
+
+  container.innerHTML = `
+    <div class="text-sm text-gray-400 text-center">
+      👋 Hi! I'm your CRE research assistant. Ask me anything about Propertip or commercial real estate.
+    </div>
+    ${messagesHtml}
+  `;
+
+  // Scroll to bottom
+  container.scrollTop = container.scrollHeight;
+}
+
+function addLoadingMessage() {
+  const container = document.getElementById('chat-messages');
+  const loadingDiv = document.createElement('div');
+  loadingDiv.id = 'chat-loading';
+  loadingDiv.className = 'flex justify-start';
+  loadingDiv.innerHTML = `
+    <div class="glass rounded-lg px-4 py-2">
+      <div class="flex gap-1">
+        <span class="w-2 h-2 rounded-full bg-brand-500 animate-bounce" style="animation-delay: 0ms"></span>
+        <span class="w-2 h-2 rounded-full bg-brand-500 animate-bounce" style="animation-delay: 150ms"></span>
+        <span class="w-2 h-2 rounded-full bg-brand-500 animate-bounce" style="animation-delay: 300ms"></span>
+      </div>
+    </div>
+  `;
+  container.appendChild(loadingDiv);
+  container.scrollTop = container.scrollHeight;
+}
+
+function removeLoadingMessage() {
+  const loading = document.getElementById('chat-loading');
+  if (loading) loading.remove();
+}
+
+function formatChatMessage(text) {
+  // Basic markdown-like formatting
+  text = escapeHtml(text);
+  // Bold
+  text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  // Line breaks
+  text = text.replace(/\n/g, '<br>');
+  return text;
+}
+
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
 // Initialize
 init();
+initChatWidget();

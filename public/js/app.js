@@ -79,6 +79,8 @@ function render() {
       app.innerHTML = renderSignup();
     } else if (currentPage === 'login') {
       app.innerHTML = renderLogin();
+    } else if (currentPage === 'pricing') {
+      app.innerHTML = renderPricing();
     } else {
       app.innerHTML = renderLanding();
     }
@@ -260,6 +262,207 @@ function renderLogin() {
         <p class="text-center mt-2">
           <button onclick="navigate('landing')" class="text-gray-500 hover:text-gray-400">← Back to home</button>
         </p>
+      </div>
+    </div>
+  `;
+}
+
+// Pricing page
+function renderPricing() {
+  const spotsRemaining = 7; // Track manually for now
+
+  return `
+    <div class="min-h-screen">
+      <!-- Nav -->
+      <nav class="border-b border-white/5 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-[#1a1a2e] flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                <path d="M12 4L12 16M12 4L8 8M12 4L16 8" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="square"/>
+                <rect x="10" y="18" width="4" height="2" fill="#3b82f6"/>
+              </svg>
+            </div>
+            <span class="font-display font-bold text-xl text-brand-500">Propertip</span>
+          </div>
+          <div class="flex gap-4">
+            <button onclick="navigate('landing')" class="px-4 py-2 text-gray-400 hover:text-white transition">← Back</button>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Pricing Content -->
+      <div class="max-w-4xl mx-auto px-6 py-16">
+        <!-- VIP Founder Badge -->
+        <div class="text-center mb-8">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-yellow-400 mb-4">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+            </svg>
+            VIP Founder Offer
+          </div>
+          <h1 class="font-display text-5xl font-bold mb-4">
+            Join as a <span class="text-brand-500">Founding Member</span>
+          </h1>
+          <p class="text-xl text-gray-400 mb-2">
+            Get VIP founder access which includes <span class="text-green-400 font-semibold">FREE AI tech service for life</span>
+          </p>
+          <div class="inline-flex items-center gap-2 text-yellow-400 font-medium">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            Only ${spotsRemaining} of 10 spots remaining
+          </div>
+        </div>
+
+        <!-- Main Pricing Card -->
+        <div class="glass rounded-3xl p-8 md:p-12 mb-12 glow">
+          <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+            <!-- Price -->
+            <div class="text-center md:text-left">
+              <div class="text-gray-400 text-sm mb-2">VIP Founder Plan</div>
+              <div class="flex items-baseline gap-2 mb-4">
+                <span class="text-5xl font-bold text-brand-500">$99</span>
+                <span class="text-gray-400 text-xl">/month</span>
+              </div>
+              <div class="space-y-3 text-left">
+                <div class="flex items-center gap-3">
+                  <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                  </svg>
+                  <span class="text-gray-300">Unlimited property tracking</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                  </svg>
+                  <span class="text-gray-300">Real-time ownership change alerts</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                  </svg>
+                  <span class="text-gray-300">AI-powered market research</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <svg class="w-5 h-5 text-green-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                  </svg>
+                  <span class="text-gray-300">24/7 CRE intelligence assistant</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <svg class="w-5 h-5 text-yellow-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                  </svg>
+                  <span class="text-yellow-400 font-semibold">FREE AI tech service for life</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="flex-shrink-0">
+              <a
+                href="https://buy.stripe.com/aFadR95zM5e06883COdjR0e"
+                onclick="trackButtonClick('join_now_pricing', {plan: 'vip_founder'})"
+                class="btn-primary px-10 py-4 rounded-xl font-bold text-lg inline-block hover:scale-105 transition-transform"
+              >
+                Join Now →
+              </a>
+              <div class="text-center text-sm text-gray-500 mt-3">
+                Cancel anytime
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="glass rounded-2xl p-8 mb-8">
+          <h3 class="font-display text-2xl font-bold mb-6 text-center">How We Compare</h3>
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- CoStar -->
+            <div class="bg-white/5 rounded-xl p-6 border border-white/10">
+              <div class="text-gray-400 text-sm mb-2">Traditional Platforms</div>
+              <div class="text-2xl font-bold text-gray-300 mb-4">CoStar / LoopNet</div>
+              <div class="text-3xl font-bold text-red-400 mb-4">$500-2,000/mo</div>
+              <div class="space-y-2 text-sm">
+                <div class="flex items-center gap-2 text-gray-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                  </svg>
+                  <span>Expensive annual contracts</span>
+                </div>
+                <div class="flex items-center gap-2 text-gray-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                  </svg>
+                  <span>Outdated data (updated quarterly)</span>
+                </div>
+                <div class="flex items-center gap-2 text-gray-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                  </svg>
+                  <span>No AI analysis or insights</span>
+                </div>
+                <div class="flex items-center gap-2 text-gray-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                  </svg>
+                  <span>Complex interface, steep learning curve</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Propertip -->
+            <div class="bg-gradient-to-br from-brand-500/20 to-brand-700/20 rounded-xl p-6 border border-brand-500/50 relative overflow-hidden">
+              <div class="absolute top-2 right-2">
+                <div class="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">YOU SAVE 80%+</div>
+              </div>
+              <div class="text-brand-400 text-sm mb-2">Modern AI Platform</div>
+              <div class="text-2xl font-bold mb-4">Propertip</div>
+              <div class="text-3xl font-bold text-brand-500 mb-4">$99/mo</div>
+              <div class="space-y-2 text-sm">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                  </svg>
+                  <span>Cancel anytime, no contracts</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                  </svg>
+                  <span>Real-time data & instant alerts</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                  </svg>
+                  <span>AI-powered insights & analysis</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                  </svg>
+                  <span>Simple, modern interface</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Final CTA -->
+        <div class="text-center">
+          <a
+            href="https://buy.stripe.com/aFadR95zM5e06883COdjR0e"
+            onclick="trackButtonClick('join_now_bottom', {plan: 'vip_founder'})"
+            class="btn-primary px-12 py-4 rounded-xl font-bold text-xl inline-block hover:scale-105 transition-transform"
+          >
+            Claim Your Founder Spot →
+          </a>
+          <p class="text-gray-500 text-sm mt-4">
+            Secure payment powered by Stripe • Cancel anytime
+          </p>
+        </div>
       </div>
     </div>
   `;

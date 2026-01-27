@@ -534,9 +534,40 @@ function renderSignup() {
 // Dashboard
 async function renderDashboard() {
   const app = document.getElementById('app');
+
+  // Check for payment success in URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const paymentSuccess = urlParams.get('payment_success');
+  const foundingMember = urlParams.get('founding_member');
+
   app.innerHTML = `
     ${renderNav()}
     <div class="max-w-7xl mx-auto px-6 py-8">
+      ${paymentSuccess ? `
+        <div class="mb-6 glass rounded-2xl p-6 border-2 border-green-500/50 bg-green-500/10">
+          <div class="flex items-start gap-4">
+            <div class="flex-shrink-0">
+              <svg class="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-display text-xl font-bold text-green-400 mb-2">
+                ${foundingMember ? '🎉 Welcome, Founding Member!' : 'Payment Successful!'}
+              </h3>
+              <p class="text-gray-300 mb-3">
+                ${foundingMember
+                  ? 'Your VIP Founder subscription is now active. You have unlimited access to all features plus FREE AI tech service for life!'
+                  : 'Your subscription is now active. You have full access to all features.'}
+              </p>
+              <button onclick="window.history.replaceState({}, '', '/dashboard'); this.closest('.glass').remove();"
+                      class="text-sm text-green-400 hover:text-green-300 underline">
+                Dismiss
+              </button>
+            </div>
+          </div>
+        </div>
+      ` : ''}
       <div class="flex justify-between items-center mb-8">
         <div>
           <h1 class="font-display text-3xl font-bold">Dashboard</h1>

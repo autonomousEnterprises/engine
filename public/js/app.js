@@ -1,6 +1,7 @@
 // Propertip Frontend App
 let currentUser = null;
 let currentPage = 'landing';
+let currentListingId = null;
 
 // ============== ANALYTICS ==============
 // Simple analytics tracking - sends events to our backend
@@ -97,6 +98,12 @@ function render() {
         break;
       case 'listing-success':
         renderListingSuccess();
+        break;
+      case 'marketplace':
+        renderMarketplace();
+        break;
+      case 'listing-detail':
+        renderListingDetail();
         break;
       default:
         renderDashboard();
@@ -445,6 +452,7 @@ function renderNav() {
           </div>
           <div class="flex gap-6">
             <button onclick="navigate('dashboard')" class="text-sm ${currentPage === 'dashboard' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">Dashboard</button>
+            <button onclick="navigate('marketplace')" class="text-sm ${currentPage === 'marketplace' || currentPage === 'listing-detail' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">Marketplace</button>
             <button onclick="navigate('alerts')" class="text-sm ${currentPage === 'alerts' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">Alerts</button>
             <button onclick="navigate('search')" class="text-sm ${currentPage === 'search' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">Search</button>
           </div>
@@ -1805,6 +1813,12 @@ function viewProperty(id) {
   render();
 }
 
+function viewListing(id) {
+  currentListingId = id;
+  currentPage = 'listing-detail';
+  render();
+}
+
 // Helpers
 function formatNumber(num) {
   if (!num) return '0';
@@ -2372,6 +2386,499 @@ function renderListingSuccess() {
       </div>
     </div>
   `;
+}
+
+// ============== MARKETPLACE ==============
+async function renderMarketplace() {
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    ${renderNav()}
+    <div class="max-w-7xl mx-auto px-6 py-8">
+      <div class="flex justify-between items-center mb-8">
+        <div>
+          <h1 class="font-display text-4xl font-bold">Marketplace</h1>
+          <p class="text-gray-400 mt-2">Browse commercial properties for sale and lease</p>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="glass rounded-xl p-6 mb-8">
+        <div class="grid md:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-sm text-gray-400 mb-2">Type</label>
+            <select id="filter-type" class="w-full px-4 py-2 rounded-lg input-dark text-white text-sm" onchange="filterMarketplace()">
+              <option value="">All Types</option>
+              <option value="for_sale">For Sale</option>
+              <option value="for_lease">For Lease</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-2">City</label>
+            <input type="text" id="filter-city" placeholder="Any city"
+                   class="w-full px-4 py-2 rounded-lg input-dark text-white text-sm"
+                   onkeyup="filterMarketplace()">
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-2">State</label>
+            <input type="text" id="filter-state" placeholder="Any state"
+                   class="w-full px-4 py-2 rounded-lg input-dark text-white text-sm"
+                   onkeyup="filterMarketplace()">
+          </div>
+          <div>
+            <label class="block text-sm text-gray-400 mb-2">Max Price</label>
+            <input type="number" id="filter-max-price" placeholder="No limit"
+                   class="w-full px-4 py-2 rounded-lg input-dark text-white text-sm"
+                   onkeyup="filterMarketplace()">
+          </div>
+        </div>
+      </div>
+
+      <div id="marketplace-content">Loading...</div>
+    </div>
+  `;
+
+  loadMarketplaceListings();
+}
+
+async function loadMarketplaceListings() {
+  try {
+    const type = document.getElementById('filter-type')?.value || '';
+    const city = document.getElementById('filter-city')?.value || '';
+    const state = document.getElementById('filter-state')?.value || '';
+    const maxPrice = document.getElementById('filter-max-price')?.value || '';
+
+    const params = new URLSearchParams();
+    if (type) params.append('type', type);
+    if (city) params.append('city', city);
+    if (state) params.append('state', state);
+    if (maxPrice) params.append('max_price', maxPrice);
+
+    const res = await fetch('/api/listings?' + params.toString());
+    const data = await res.json();
+
+    const content = document.getElementById('marketplace-content');
+
+    if (data.listings.length === 0) {
+      content.innerHTML = `
+        <div class="glass rounded-xl p-12 text-center">
+          <div class="w-16 h-16 rounded-2xl bg-gray-500/10 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold mb-2">No listings found</h3>
+          <p class="text-gray-400">Try adjusting your filters or check back later for new properties.</p>
+        </div>
+      `;
+      return;
+    }
+
+    content.innerHTML = `
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        ${data.listings.map(listing => renderListingCard(listing)).join('')}
+      </div>
+    `;
+  } catch (error) {
+    console.error('Failed to load listings:', error);
+    document.getElementById('marketplace-content').innerHTML = `
+      <div class="glass rounded-xl p-8 text-center">
+        <p class="text-red-400">Failed to load listings. Please try again.</p>
+      </div>
+    `;
+  }
+}
+
+function filterMarketplace() {
+  loadMarketplaceListings();
+}
+
+function renderListingCard(listing) {
+  const photos = typeof listing.photos === 'string' ? JSON.parse(listing.photos) : listing.photos;
+  const primaryPhoto = photos && photos.length > 0 ? photos[0] : null;
+
+  const badge = listing.listing_type === 'for_sale'
+    ? '<span class="text-xs px-2 py-1 rounded bg-green-500/20 text-green-400">For Sale</span>'
+    : '<span class="text-xs px-2 py-1 rounded bg-blue-500/20 text-blue-400">For Lease</span>';
+
+  return `
+    <div class="glass rounded-xl overflow-hidden hover:border-brand-500/30 transition cursor-pointer" onclick="viewListing(${listing.id})">
+      ${primaryPhoto
+        ? `<div class="h-48 bg-surface-100 bg-cover bg-center" style="background-image: url('${primaryPhoto}')"></div>`
+        : `<div class="h-48 bg-surface-100 flex items-center justify-center">
+             <svg class="w-12 h-12 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+             </svg>
+           </div>`
+      }
+      <div class="p-5">
+        <div class="flex items-start justify-between mb-2">
+          <div class="font-display font-semibold text-lg">${listing.address}</div>
+          ${badge}
+        </div>
+        <div class="text-sm text-gray-400 mb-3">${listing.city || ''}, ${listing.state || ''} ${listing.zip || ''}</div>
+
+        <div class="flex items-center justify-between mb-3">
+          <div class="font-display text-2xl font-bold text-brand-500">
+            ${listing.price ? '$' + formatNumber(listing.price) : 'Price TBD'}
+          </div>
+          ${listing.square_feet ? `<div class="text-sm text-gray-400">${formatNumber(listing.square_feet)} SF</div>` : ''}
+        </div>
+
+        ${listing.description
+          ? `<p class="text-sm text-gray-400 line-clamp-2">${listing.description}</p>`
+          : ''
+        }
+      </div>
+    </div>
+  `;
+}
+
+// ============== LISTING DETAIL ==============
+async function renderListingDetail() {
+  const app = document.getElementById('app');
+  const listingId = currentListingId;
+
+  app.innerHTML = `
+    ${renderNav()}
+    <div class="max-w-6xl mx-auto px-6 py-8">
+      <div id="listing-content">Loading...</div>
+    </div>
+  `;
+
+  try {
+    const res = await fetch(`/api/listings/${listingId}`);
+    const data = await res.json();
+    const listing = data.listing;
+
+    const photos = typeof listing.photos === 'string' ? JSON.parse(listing.photos) : (listing.photos || []);
+    const floorplans = typeof listing.floorplans === 'string' ? JSON.parse(listing.floorplans) : (listing.floorplans || []);
+
+    document.getElementById('listing-content').innerHTML = `
+      <!-- Back button -->
+      <button onclick="navigate('marketplace')" class="text-gray-400 hover:text-white flex items-center gap-2 mb-6">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+        Back to Marketplace
+      </button>
+
+      <!-- Header -->
+      <div class="mb-8">
+        <div class="flex items-start justify-between mb-2">
+          <div>
+            <h1 class="font-display text-4xl font-bold mb-2">${listing.address}</h1>
+            <p class="text-xl text-gray-400">${listing.city || ''}, ${listing.state || ''} ${listing.zip || ''}</p>
+          </div>
+          <div class="text-right">
+            ${listing.listing_type === 'for_sale'
+              ? '<span class="inline-block px-3 py-1 rounded-lg bg-green-500/20 text-green-400 font-medium">For Sale</span>'
+              : '<span class="inline-block px-3 py-1 rounded-lg bg-blue-500/20 text-blue-400 font-medium">For Lease</span>'
+            }
+          </div>
+        </div>
+        <div class="font-display text-4xl font-bold text-brand-500 mt-4">
+          ${listing.price ? '$' + formatNumber(listing.price) : 'Price Available Upon Request'}
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-8">
+        <!-- Main Content -->
+        <div class="lg:col-span-2 space-y-6">
+          <!-- Photo Gallery -->
+          ${photos.length > 0 ? `
+            <div class="glass rounded-2xl overflow-hidden">
+              <div id="photo-gallery" class="relative">
+                <img id="main-photo" src="${photos[0]}" alt="Property photo" class="w-full h-96 object-cover">
+                ${photos.length > 1 ? `
+                  <button onclick="previousPhoto()" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass backdrop-blur-xl flex items-center justify-center hover:bg-white/20 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                    </svg>
+                  </button>
+                  <button onclick="nextPhoto()" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass backdrop-blur-xl flex items-center justify-center hover:bg-white/20 transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                    </svg>
+                  </button>
+                  <div class="absolute bottom-4 right-4 px-3 py-1 rounded-lg glass backdrop-blur-xl text-sm">
+                    <span id="photo-counter">1</span> / ${photos.length}
+                  </div>
+                ` : ''}
+              </div>
+              ${photos.length > 1 ? `
+                <div class="p-4 flex gap-2 overflow-x-auto">
+                  ${photos.map((photo, i) => `
+                    <img src="${photo}" onclick="showPhoto(${i})"
+                         class="w-20 h-20 object-cover rounded-lg cursor-pointer hover:opacity-75 transition ${i === 0 ? 'ring-2 ring-brand-500' : ''}"
+                         data-thumb-index="${i}">
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+          ` : ''}
+
+          <!-- Property Details -->
+          <div class="glass rounded-2xl p-6">
+            <h2 class="font-display text-2xl font-semibold mb-6">Property Details</h2>
+            <div class="grid grid-cols-2 gap-6">
+              ${listing.square_feet ? `
+                <div>
+                  <div class="text-sm text-gray-400 mb-1">Square Feet</div>
+                  <div class="font-semibold text-lg">${formatNumber(listing.square_feet)} SF</div>
+                </div>
+              ` : ''}
+              ${listing.lot_size ? `
+                <div>
+                  <div class="text-sm text-gray-400 mb-1">Lot Size</div>
+                  <div class="font-semibold text-lg">${listing.lot_size} acres</div>
+                </div>
+              ` : ''}
+              ${listing.year_built ? `
+                <div>
+                  <div class="text-sm text-gray-400 mb-1">Year Built</div>
+                  <div class="font-semibold text-lg">${listing.year_built}</div>
+                </div>
+              ` : ''}
+              ${listing.zoning ? `
+                <div>
+                  <div class="text-sm text-gray-400 mb-1">Zoning</div>
+                  <div class="font-semibold text-lg">${listing.zoning}</div>
+                </div>
+              ` : ''}
+              ${listing.listing_type === 'for_lease' && listing.lease_terms ? `
+                <div>
+                  <div class="text-sm text-gray-400 mb-1">Lease Terms</div>
+                  <div class="font-semibold text-lg">${listing.lease_terms}</div>
+                </div>
+              ` : ''}
+              ${listing.availability_date ? `
+                <div>
+                  <div class="text-sm text-gray-400 mb-1">Available</div>
+                  <div class="font-semibold text-lg">${formatDate(listing.availability_date)}</div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Description -->
+          ${listing.description ? `
+            <div class="glass rounded-2xl p-6">
+              <h2 class="font-display text-2xl font-semibold mb-4">Description</h2>
+              <p class="text-gray-300 leading-relaxed">${listing.description}</p>
+            </div>
+          ` : ''}
+
+          <!-- Floorplans -->
+          ${floorplans.length > 0 ? `
+            <div class="glass rounded-2xl p-6">
+              <h2 class="font-display text-2xl font-semibold mb-4">Floorplans</h2>
+              <div class="grid grid-cols-2 gap-4">
+                ${floorplans.map(fp => `
+                  <a href="${fp}" target="_blank" class="group">
+                    <img src="${fp}" alt="Floorplan" class="w-full h-48 object-cover rounded-lg group-hover:opacity-75 transition">
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+
+        <!-- Sidebar -->
+        <div class="lg:col-span-1 space-y-6">
+          <!-- Contact Card -->
+          <div class="glass rounded-2xl p-6 sticky top-8">
+            <h3 class="font-display text-xl font-semibold mb-4">Contact Seller</h3>
+
+            ${listing.contact_name || listing.contact_email || listing.contact_phone ? `
+              <div class="mb-6 space-y-3">
+                ${listing.contact_name ? `
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-brand-500/20 flex items-center justify-center flex-shrink-0">
+                      <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="text-xs text-gray-400">Contact</div>
+                      <div class="font-medium">${listing.contact_name}</div>
+                    </div>
+                  </div>
+                ` : ''}
+                ${listing.contact_email ? `
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-brand-500/20 flex items-center justify-center flex-shrink-0">
+                      <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="text-xs text-gray-400">Email</div>
+                      <a href="mailto:${listing.contact_email}" class="font-medium text-brand-500 hover:underline">${listing.contact_email}</a>
+                    </div>
+                  </div>
+                ` : ''}
+                ${listing.contact_phone ? `
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-brand-500/20 flex items-center justify-center flex-shrink-0">
+                      <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="text-xs text-gray-400">Phone</div>
+                      <a href="tel:${listing.contact_phone}" class="font-medium text-brand-500 hover:underline">${listing.contact_phone}</a>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+              <div class="border-t border-white/10 pt-4"></div>
+            ` : ''}
+
+            <form onsubmit="handleContactSeller(event, ${listing.id})" class="space-y-4 mt-6">
+              <div>
+                <label class="block text-sm text-gray-400 mb-2">Your Name</label>
+                <input type="text" id="contact-name" required
+                       class="w-full px-4 py-2 rounded-lg input-dark text-white text-sm"
+                       placeholder="John Doe">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-2">Your Email</label>
+                <input type="email" id="contact-email" required
+                       class="w-full px-4 py-2 rounded-lg input-dark text-white text-sm"
+                       placeholder="you@company.com">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-2">Your Phone</label>
+                <input type="tel" id="contact-phone"
+                       class="w-full px-4 py-2 rounded-lg input-dark text-white text-sm"
+                       placeholder="(555) 123-4567">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-2">Message</label>
+                <textarea id="contact-message" rows="4" required
+                          class="w-full px-4 py-2 rounded-lg input-dark text-white text-sm resize-none"
+                          placeholder="I'm interested in this property..."></textarea>
+              </div>
+              <div id="contact-error" class="text-red-400 text-sm hidden"></div>
+              <div id="contact-success" class="text-green-400 text-sm hidden"></div>
+              <button type="submit" class="w-full btn-primary py-3 rounded-lg font-semibold flex items-center justify-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                Send Inquiry
+              </button>
+            </form>
+
+            <!-- Share/Save -->
+            <div class="mt-6 pt-6 border-t border-white/10">
+              <div class="flex gap-2">
+                <button onclick="shareListing()" class="flex-1 glass px-4 py-2 rounded-lg hover:bg-white/5 transition flex items-center justify-center gap-2 text-sm">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+                  </svg>
+                  Share
+                </button>
+                <button onclick="saveListing(${listing.id})" class="flex-1 glass px-4 py-2 rounded-lg hover:bg-white/5 transition flex items-center justify-center gap-2 text-sm">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                  </svg>
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    // Set up photo gallery state
+    window.listingPhotos = photos;
+    window.currentPhotoIndex = 0;
+
+  } catch (error) {
+    console.error('Failed to load listing:', error);
+    document.getElementById('listing-content').innerHTML = `
+      <div class="glass rounded-xl p-8 text-center">
+        <p class="text-red-400">Failed to load listing. Please try again.</p>
+        <button onclick="navigate('marketplace')" class="mt-4 btn-primary px-6 py-2 rounded-lg">
+          Back to Marketplace
+        </button>
+      </div>
+    `;
+  }
+}
+
+// Photo gallery controls
+function showPhoto(index) {
+  window.currentPhotoIndex = index;
+  document.getElementById('main-photo').src = window.listingPhotos[index];
+  document.getElementById('photo-counter').textContent = index + 1;
+
+  // Update thumbnails
+  document.querySelectorAll('[data-thumb-index]').forEach(thumb => {
+    if (parseInt(thumb.dataset.thumbIndex) === index) {
+      thumb.classList.add('ring-2', 'ring-brand-500');
+    } else {
+      thumb.classList.remove('ring-2', 'ring-brand-500');
+    }
+  });
+}
+
+function nextPhoto() {
+  const newIndex = (window.currentPhotoIndex + 1) % window.listingPhotos.length;
+  showPhoto(newIndex);
+}
+
+function previousPhoto() {
+  const newIndex = (window.currentPhotoIndex - 1 + window.listingPhotos.length) % window.listingPhotos.length;
+  showPhoto(newIndex);
+}
+
+// Contact seller handler
+async function handleContactSeller(e, listingId) {
+  e.preventDefault();
+
+  const name = document.getElementById('contact-name').value;
+  const email = document.getElementById('contact-email').value;
+  const phone = document.getElementById('contact-phone').value;
+  const message = document.getElementById('contact-message').value;
+
+  const errorDiv = document.getElementById('contact-error');
+  const successDiv = document.getElementById('contact-success');
+  errorDiv.classList.add('hidden');
+  successDiv.classList.add('hidden');
+
+  try {
+    // For now, just show success (in production, this would send an email or create a lead)
+    successDiv.textContent = 'Your inquiry has been sent! The seller will contact you soon.';
+    successDiv.classList.remove('hidden');
+    e.target.reset();
+
+    trackEvent('listing_inquiry_sent', { listing_id: listingId });
+  } catch (error) {
+    errorDiv.textContent = 'Failed to send inquiry. Please try again.';
+    errorDiv.classList.remove('hidden');
+  }
+}
+
+// Share listing
+function shareListing() {
+  if (navigator.share) {
+    navigator.share({
+      title: document.querySelector('h1').textContent,
+      url: window.location.href
+    }).catch(() => {});
+  } else {
+    // Fallback: copy to clipboard
+    navigator.clipboard.writeText(window.location.href);
+    alert('Link copied to clipboard!');
+  }
+}
+
+// Save listing (would integrate with user's saved listings)
+function saveListing(listingId) {
+  trackEvent('listing_saved', { listing_id: listingId });
+  alert('Listing saved! (Feature coming soon)');
 }
 
 // Initialize

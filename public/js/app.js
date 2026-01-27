@@ -636,7 +636,7 @@ function renderDemoStep() {
 }
 
 function nextDemoStep() {
-  if (demoStep < 4) {
+  if (demoStep < 5) {
     demoStep++;
     trackEvent('demo_step_viewed', { step: demoStep + 1 });
     renderDemoStep();

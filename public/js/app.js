@@ -814,14 +814,19 @@ function renderDemoCompetitorView() {
           </div>
         </div>
 
-        <div class="mt-4 glass rounded-lg p-4 border-l-2 border-amber-500/50">
-          <div class="flex items-start gap-2">
-            <svg class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
-            <div>
-              <div class="font-semibold text-sm">Opportunity Alert</div>
-              <div class="text-sm text-gray-400">Pizza Palace's lease expires in 4 months. They're paying $5/SF more. Consider negotiating your renewal or expanding into their space.</div>
+        <div class="mt-4 glass rounded-lg p-4 border-l-4 border-amber-500 bg-amber-500/5">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <div class="font-semibold text-amber-400 mb-1">💡 Actionable Opportunity</div>
+              <div class="text-sm text-gray-300 mb-2">Pizza Palace's lease expires in <span class="font-semibold text-white">4 months</span>. They're paying <span class="font-semibold text-white">$5/SF more</span> than you (that's $16,000/month more!).</div>
+              <div class="text-sm text-gray-400">
+                <strong class="text-white">Your move:</strong> Negotiate your renewal now while you have leverage. If they don't renew, you could expand into their 3,200 SF space. If they do renew, use their rate as proof your rent is below market.
+              </div>
             </div>
           </div>
         </div>

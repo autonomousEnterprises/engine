@@ -136,10 +136,17 @@ function renderLanding() {
             Propertip uses AI to monitor commercial real estate deals, ownership changes, 
             and market movements. Get alerts when tracked properties change hands, secure new financing, or sign major tenants.
           </p>
-          <div class="flex gap-4 justify-center">
+          <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
             <button onclick="navigate('signup')" class="btn-primary px-8 py-3 rounded-lg font-semibold text-lg">Start Tracking Free</button>
-            <button onclick="showDemoModal()" class="px-8 py-3 rounded-lg font-medium glass hover:bg-white/5 transition">See Demo</button>
+            <button onclick="showDemoModal(); trackButtonClick('demo_button', {location: 'hero'})" class="px-8 py-3 rounded-lg font-medium glass hover:bg-white/5 transition flex items-center gap-2 group">
+              <svg class="w-5 h-5 group-hover:scale-110 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              Watch Demo
+            </button>
           </div>
+          <p class="text-center text-sm text-gray-500 mt-4">👉 <span class="text-gray-400">See real competitor intel in the demo</span></p>
         </div>
 
         <!-- Features -->

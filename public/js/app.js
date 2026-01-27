@@ -129,7 +129,8 @@ function renderLanding() {
             </div>
             <span class="font-display font-bold text-xl text-brand-500">Propertip</span>
           </div>
-          <div class="flex gap-4">
+          <div class="flex gap-4 items-center">
+            <button onclick="navigate('pricing')" class="px-4 py-2 text-gray-300 hover:text-white transition font-medium">Pricing</button>
             <button onclick="navigate('login')" class="px-4 py-2 text-gray-400 hover:text-white transition">Sign In</button>
             <button onclick="navigate('signup')" class="btn-primary px-5 py-2 rounded-lg font-medium">Get Started</button>
           </div>
@@ -152,7 +153,7 @@ function renderLanding() {
             and market movements. Get alerts when tracked properties change hands, secure new financing, or sign major tenants.
           </p>
           <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
-            <button onclick="navigate('signup')" class="btn-primary px-8 py-3 rounded-lg font-semibold text-lg">Start Tracking Free</button>
+            <button onclick="navigate('pricing')" class="btn-primary px-8 py-3 rounded-lg font-semibold text-lg">View Pricing</button>
             <button onclick="showDemoModal(); trackButtonClick('demo_button', {location: 'hero'})" class="px-8 py-3 rounded-lg font-medium glass hover:bg-white/5 transition flex items-center gap-2 group">
               <svg class="w-5 h-5 group-hover:scale-110 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>

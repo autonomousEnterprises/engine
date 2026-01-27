@@ -107,6 +107,12 @@ function render() {
       case 'listing-detail':
         renderListingDetail();
         break;
+      case 'my-listings':
+        renderMyListings();
+        break;
+      case 'my-leads':
+        renderMyLeads();
+        break;
       default:
         renderDashboard();
     }
@@ -688,6 +694,8 @@ function renderNav() {
           <div class="flex gap-6">
             <button onclick="navigate('dashboard')" class="text-sm ${currentPage === 'dashboard' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">Dashboard</button>
             <button onclick="navigate('marketplace')" class="text-sm ${currentPage === 'marketplace' || currentPage === 'listing-detail' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">Marketplace</button>
+            <button onclick="navigate('my-listings')" class="text-sm ${currentPage === 'my-listings' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">My Listings</button>
+            <button onclick="navigate('my-leads')" class="text-sm ${currentPage === 'my-leads' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">My Leads</button>
             <button onclick="navigate('alerts')" class="text-sm ${currentPage === 'alerts' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">Alerts</button>
             <button onclick="navigate('search')" class="text-sm ${currentPage === 'search' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">Search</button>
           </div>
@@ -3080,19 +3088,38 @@ async function handleContactSeller(e, listingId) {
 
   const errorDiv = document.getElementById('contact-error');
   const successDiv = document.getElementById('contact-success');
+  const submitBtn = e.target.querySelector('[type="submit"]');
+
   errorDiv.classList.add('hidden');
   successDiv.classList.add('hidden');
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<svg class="animate-spin w-5 h-5 mx-auto" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>';
 
   try {
-    // For now, just show success (in production, this would send an email or create a lead)
-    successDiv.textContent = 'Your inquiry has been sent! The seller will contact you soon.';
+    const response = await fetch(`/api/listings/${listingId}/inquiries`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, phone, message })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'Failed to send inquiry');
+    }
+
+    successDiv.textContent = 'Your inquiry has been sent! The broker will contact you soon.';
     successDiv.classList.remove('hidden');
     e.target.reset();
 
     trackEvent('listing_inquiry_sent', { listing_id: listingId });
   } catch (error) {
-    errorDiv.textContent = 'Failed to send inquiry. Please try again.';
+    console.error('Inquiry error:', error);
+    errorDiv.textContent = error.message || 'Failed to send inquiry. Please try again.';
     errorDiv.classList.remove('hidden');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = '<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg> Send Inquiry';
   }
 }
 

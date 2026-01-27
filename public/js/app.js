@@ -617,13 +617,13 @@ function renderDemoStep() {
           <!-- Navigation -->
           <div class="mt-6 pt-6 border-t border-white/10 flex justify-between items-center">
             <div class="flex gap-2">
-              ${[0, 1, 2, 3, 4].map(i => `
+              ${[0, 1, 2, 3, 4, 5].map(i => `
                 <div class="w-2 h-2 rounded-full ${i === demoStep ? 'bg-brand-500' : 'bg-gray-600'}"></div>
               `).join('')}
             </div>
             <div class="flex gap-3">
               ${demoStep > 0 ? '<button onclick="prevDemoStep()" class="px-4 py-2 rounded-lg glass hover:bg-white/5 transition">← Back</button>' : ''}
-              ${demoStep < 4
+              ${demoStep < 5
                 ? '<button onclick="nextDemoStep()" class="btn-primary px-6 py-2 rounded-lg font-medium">Next →</button>'
                 : '<button onclick="closeModal(); navigate(\'signup\');" class="btn-primary px-6 py-2 rounded-lg font-medium">Start Free Trial</button>'
               }

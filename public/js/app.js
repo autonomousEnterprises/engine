@@ -172,6 +172,26 @@ function renderLanding() {
             <p class="text-gray-400">Compare cap rates, track ownership patterns, and identify opportunities before they hit the market.</p>
           </div>
         </div>
+
+        <!-- 24/7 AI Assistant Callout -->
+        <div class="mt-12 glass rounded-2xl p-8 border border-brand-500/20">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-16 h-16 rounded-2xl bg-brand-500/20 flex items-center justify-center flex-shrink-0">
+              <svg class="w-8 h-8 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-display font-semibold text-xl mb-1">24/7 AI Assistance Included</h3>
+              <p class="text-gray-400">Like having a research analyst on speed dial</p>
+            </div>
+          </div>
+          <p class="text-gray-300">
+            Every founding member gets instant access to our AI assistant. Ask questions about properties,
+            interpret data, understand CRE metrics, or get help using Propertip features — anytime, anywhere.
+            No extra cost, no limits.
+          </p>
+        </div>
       </div>
     </div>
   `;

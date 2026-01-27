@@ -6,7 +6,7 @@ const router = express.Router();
 
 // Track a property (add to watchlist)
 router.post('/track', requireAuth, async (req, res) => {
-  const { address, city, state, zip, property_type, notes } = req.body;
+  const { address, city, state, zip, property_type, notes, lot_size, zoning, metadata } = req.body;
   const userId = req.user.id;
 
   if (!address) {
@@ -22,16 +22,27 @@ router.post('/track', requireAuth, async (req, res) => {
 
     let propertyId;
     if (property.rows.length === 0) {
-      // Create new property
+      // Create new property with land-specific fields
       const newProperty = await pool.query(
-        `INSERT INTO properties (address, city, state, zip, property_type)
-         VALUES ($1, $2, $3, $4, $5)
+        `INSERT INTO properties (address, city, state, zip, property_type, lot_size, zoning, metadata)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
          RETURNING id`,
-        [address, city, state, zip, property_type]
+        [address, city, state, zip, property_type, lot_size, zoning, metadata ? JSON.stringify(metadata) : '{}']
       );
       propertyId = newProperty.rows[0].id;
     } else {
       propertyId = property.rows[0].id;
+      // Update existing property with new land data if provided
+      if (lot_size || zoning || metadata) {
+        await pool.query(
+          `UPDATE properties SET
+            lot_size = COALESCE($1, lot_size),
+            zoning = COALESCE($2, zoning),
+            metadata = COALESCE($3::jsonb, metadata)
+           WHERE id = $4`,
+          [lot_size, zoning, metadata ? JSON.stringify(metadata) : null, propertyId]
+        );
+      }
     }
 
     // Add to watchlist

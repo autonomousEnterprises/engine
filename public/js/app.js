@@ -487,7 +487,7 @@ function showTrackModal() {
           </div>
           <div>
             <label class="block text-sm text-gray-400 mb-2">Property Type</label>
-            <select id="track-type" class="w-full px-4 py-3 rounded-lg input-dark text-white">
+            <select id="track-type" class="w-full px-4 py-3 rounded-lg input-dark text-white" onchange="toggleLandFields()">
               <option value="">Select type...</option>
               <option value="Office">Office</option>
               <option value="Retail">Retail</option>
@@ -495,14 +495,48 @@ function showTrackModal() {
               <option value="Multifamily">Multifamily</option>
               <option value="Mixed Use">Mixed Use</option>
               <option value="Hotel">Hotel</option>
-              <option value="Land">Land</option>
+              <option value="Commercial Land">Commercial Land</option>
+              <option value="Vacant Land">Vacant Land</option>
+              <option value="Development Site">Development Site</option>
               <option value="Other">Other</option>
             </select>
           </div>
+
+          <!-- Land-specific fields (shown when land type selected) -->
+          <div id="land-fields" style="display: none;" class="space-y-4 p-4 glass rounded-lg">
+            <div class="text-sm text-brand-500 font-medium mb-2">Land Details</div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">Acreage</label>
+                <input type="number" id="track-acreage" step="0.01"
+                       class="w-full px-3 py-2 rounded-lg input-dark text-white text-sm"
+                       placeholder="10.5">
+              </div>
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">Zoning</label>
+                <input type="text" id="track-zoning"
+                       class="w-full px-3 py-2 rounded-lg input-dark text-white text-sm"
+                       placeholder="C-2, Commercial">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Utilities Available</label>
+              <input type="text" id="track-utilities"
+                     class="w-full px-3 py-2 rounded-lg input-dark text-white text-sm"
+                     placeholder="Water, Sewer, Electric, Gas">
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Development Potential</label>
+              <textarea id="track-dev-potential" rows="2"
+                        class="w-full px-3 py-2 rounded-lg input-dark text-white text-sm resize-none"
+                        placeholder="Approved for 50,000 SF retail center"></textarea>
+            </div>
+          </div>
+
           <div>
             <label class="block text-sm text-gray-400 mb-2">Notes (optional)</label>
             <textarea id="track-notes" rows="2"
-                      class="w-full px-4 py-3 rounded-lg input-dark text-white resize-none" 
+                      class="w-full px-4 py-3 rounded-lg input-dark text-white resize-none"
                       placeholder="Why you're tracking this property..."></textarea>
           </div>
           <div id="track-error" class="text-red-400 text-sm hidden"></div>
@@ -853,7 +887,7 @@ function renderDemoSearchView() {
           AI-Powered Search
         </div>
         <h2 class="font-display text-2xl md:text-3xl font-bold mb-2">Find Any Property Instantly</h2>
-        <p class="text-gray-400">Search by address, owner, tenant, or neighborhood. AI fills in the blanks with public records, SEC filings, and market data.</p>
+        <p class="text-gray-400">Search commercial properties and open land across major metros and emerging markets like Kansas. AI fills in the blanks with public records, SEC filings, and market data.</p>
       </div>
 
       <div class="glass rounded-2xl p-4 md:p-6">
@@ -906,6 +940,25 @@ function renderDemoSearchView() {
               <div class="text-right">
                 <div class="font-display font-semibold text-brand-500 text-lg">$650M</div>
                 <div class="text-xs text-gray-500">Last Sale (2024)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass rounded-lg p-4 hover:border-brand-500/30 transition cursor-pointer border-l-2 border-green-500/30">
+            <div class="flex justify-between items-start">
+              <div>
+                <div class="font-semibold">Prairie Commerce Park Site</div>
+                <div class="text-sm text-gray-400">12500 W 87th St Pkwy, Lenexa, KS 66215</div>
+                <div class="text-xs text-gray-500 mt-1">Commercial Land • 18.5 acres • C-2 Zoning</div>
+                <div class="text-xs text-gray-400 mt-1">✓ All utilities • Approved for 125K SF retail center</div>
+                <div class="flex gap-2 mt-2">
+                  <span class="text-xs px-2 py-1 rounded-full bg-green-500/20 text-green-400">🌾 Development Ready</span>
+                  <span class="text-xs px-2 py-1 rounded-full bg-purple-500/20 text-purple-400">Kansas Market</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="font-display font-semibold text-brand-500 text-lg">$4.2M</div>
+                <div class="text-xs text-gray-500">$227K/acre</div>
               </div>
             </div>
           </div>
@@ -1430,19 +1483,45 @@ async function handleLogout() {
   render();
 }
 
+// Toggle land-specific fields based on property type
+function toggleLandFields() {
+  const propertyType = document.getElementById('track-type').value;
+  const landFields = document.getElementById('land-fields');
+  const isLand = propertyType.toLowerCase().includes('land') || propertyType.toLowerCase().includes('development');
+  landFields.style.display = isLand ? 'block' : 'none';
+}
+
 // Property actions
 async function handleTrackProperty(e) {
   e.preventDefault();
   const errorEl = document.getElementById('track-error');
+
+  const propertyType = document.getElementById('track-type').value;
+  const isLand = propertyType.toLowerCase().includes('land') || propertyType.toLowerCase().includes('development');
 
   const body = {
     address: document.getElementById('track-address').value,
     city: document.getElementById('track-city').value,
     state: document.getElementById('track-state').value,
     zip: document.getElementById('track-zip').value,
-    property_type: document.getElementById('track-type').value,
+    property_type: propertyType,
     notes: document.getElementById('track-notes').value
   };
+
+  // Add land-specific fields if land type selected
+  if (isLand) {
+    const acreage = document.getElementById('track-acreage')?.value;
+    const zoning = document.getElementById('track-zoning')?.value;
+    const utilities = document.getElementById('track-utilities')?.value;
+    const devPotential = document.getElementById('track-dev-potential')?.value;
+
+    body.lot_size = acreage ? parseFloat(acreage) : null;
+    body.zoning = zoning || null;
+    body.metadata = {
+      utilities_available: utilities || null,
+      development_potential: devPotential || null
+    };
+  }
 
   try {
     const res = await fetch('/api/properties/track', {

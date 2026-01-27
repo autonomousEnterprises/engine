@@ -14,6 +14,7 @@ const requiredFunctions = [
   'prevDemoStep',
   'renderDemoPropertyView',
   'renderDemoCompetitorView',
+  'renderDemoSearchView',
   'renderDemoDashboardView',
   'renderDemoAlertsView'
 ];
@@ -32,9 +33,9 @@ requiredFunctions.forEach(func => {
 const demoContent = [
   'The Paramount Building',
   'Pizza Palace',
-  'Competitor comparison',
+  'Spy on Your Competition',
   'Real-Time Alerts',
-  'Live Demo'
+  'Step 1 of 5'
 ];
 
 console.log('\nVerifying demo content...\n');
@@ -56,12 +57,12 @@ if (appJs.includes('demoStep') && appJs.includes('nextDemoStep') && appJs.includ
   allFound = false;
 }
 
-// Check for 4 demo steps
+// Check for 5 demo steps
 const stepCount = (appJs.match(/renderDemo\w+View\(\)/g) || []).length;
-if (stepCount >= 4) {
+if (stepCount >= 5) {
   console.log(`✓ Found ${stepCount} demo step renderers`);
 } else {
-  console.log(`✗ Only found ${stepCount} demo step renderers (need 4)`);
+  console.log(`✗ Only found ${stepCount} demo step renderers (need 5)`);
   allFound = false;
 }
 

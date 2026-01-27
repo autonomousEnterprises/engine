@@ -141,6 +141,25 @@
         "scheduler.js"
       ],
       "exampleFilesGeneratedAt": 1769514808960
+    },
+    "/tmp/polsia-workspaces/company-967/agent-30/exec-33206/proppulse": {
+      "allowedTools": [],
+      "mcpContextUris": [],
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "hasTrustDialogAccepted": false,
+      "projectOnboardingSeenCount": 0,
+      "hasClaudeMdExternalIncludesApproved": false,
+      "hasClaudeMdExternalIncludesWarningShown": false,
+      "exampleFiles": [
+        "app.js",
+        "server.js",
+        "properties.js",
+        "research-agent.js",
+        "verify-demo.js"
+      ],
+      "exampleFilesGeneratedAt": 1769515227238
     }
   }
 }

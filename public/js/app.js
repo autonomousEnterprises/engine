@@ -596,17 +596,17 @@ function prevDemoStep() {
   }
 }
 
-// Step 1: Sample property with full data
+// Step 1: Sample property with full data - ENHANCED
 function renderDemoPropertyView() {
   return `
     <div>
       <div class="mb-6">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-sm text-brand-500 mb-3">
           <span class="w-2 h-2 rounded-full bg-brand-500 pulse-dot"></span>
-          Live Demo
+          Step 1 of 5
         </div>
-        <h2 class="font-display text-2xl md:text-3xl font-bold mb-2">Full Property Intelligence</h2>
-        <p class="text-gray-400">See every detail about any commercial property - ownership, transactions, tenants, and market data.</p>
+        <h2 class="font-display text-2xl md:text-3xl font-bold mb-2">Deep Property Intelligence</h2>
+        <p class="text-gray-400 text-lg">Every property gets a full dossier: ownership structure, transaction history, tenant roster, financing details. What used to take analysts days to compile.</p>
       </div>
 
       <div class="glass rounded-2xl p-4 md:p-6 mb-4">

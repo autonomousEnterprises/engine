@@ -16,7 +16,8 @@ const requiredFunctions = [
   'renderDemoCompetitorView',
   'renderDemoSearchView',
   'renderDemoDashboardView',
-  'renderDemoAlertsView'
+  'renderDemoAlertsView',
+  'renderDemoSellerView'
 ];
 
 let allFound = true;
@@ -35,7 +36,8 @@ const demoContent = [
   'Pizza Palace',
   'Spy on Your Competition',
   'Real-Time Alerts',
-  'Step 1 of 5'
+  'List Your Property',
+  'Recent Inquiries'
 ];
 
 console.log('\nVerifying demo content...\n');
@@ -57,12 +59,12 @@ if (appJs.includes('demoStep') && appJs.includes('nextDemoStep') && appJs.includ
   allFound = false;
 }
 
-// Check for 5 demo steps
+// Check for 6 demo steps
 const stepCount = (appJs.match(/renderDemo\w+View\(\)/g) || []).length;
-if (stepCount >= 5) {
+if (stepCount >= 6) {
   console.log(`✓ Found ${stepCount} demo step renderers`);
 } else {
-  console.log(`✗ Only found ${stepCount} demo step renderers (need 5)`);
+  console.log(`✗ Only found ${stepCount} demo step renderers (need 6)`);
   allFound = false;
 }
 

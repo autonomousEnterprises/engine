@@ -596,7 +596,8 @@ function renderDemoStep() {
     renderDemoCompetitorView(),
     renderDemoSearchView(),
     renderDemoDashboardView(),
-    renderDemoAlertsView()
+    renderDemoAlertsView(),
+    renderDemoSellerView()
   ];
 
   modalContainer.innerHTML = `

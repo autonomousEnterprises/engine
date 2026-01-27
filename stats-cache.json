@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "lastComputedDate": "2026-01-26",
+  "dailyActivity": [
+    {
+      "date": "2026-01-22",
+      "messageCount": 178,
+      "sessionCount": 3,
+      "toolCallCount": 58
+    }
+  ],
+  "dailyModelTokens": [
+    {
+      "date": "2026-01-22",
+      "tokensByModel": {
+        "claude-opus-4-5-20251101": 10711
+      }
+    }
+  ],
+  "modelUsage": {
+    "claude-opus-4-5-20251101": {
+      "inputTokens": 5360,
+      "outputTokens": 5351,
+      "cacheReadInputTokens": 6800791,
+      "cacheCreationInputTokens": 743751,
+      "webSearchRequests": 0,
+      "costUSD": 0,
+      "contextWindow": 0,
+      "maxOutputTokens": 0
+    }
+  },
+  "totalSessions": 3,
+  "totalMessages": 178,
+  "longestSession": {
+    "sessionId": "57008cfd-7ff7-483e-b87a-10758f388712",
+    "duration": 132510,
+    "messageCount": 100,
+    "timestamp": "2026-01-22T12:27:43.069Z"
+  },
+  "firstSessionDate": "2026-01-22T11:11:04.058Z",
+  "hourCounts": {
+    "11": 1,
+    "12": 2
+  }
+}

@@ -2,10 +2,57 @@
 let currentUser = null;
 let currentPage = 'landing';
 
+// ============== ANALYTICS ==============
+// Simple analytics tracking - sends events to our backend
+async function trackEvent(eventName, eventData = {}) {
+  try {
+    const payload = {
+      event: eventName,
+      data: eventData,
+      page: currentPage,
+      url: window.location.href,
+      referrer: document.referrer,
+      timestamp: new Date().toISOString(),
+      user_id: currentUser?.id || null,
+      session_id: getSessionId()
+    };
+
+    // Fire and forget - don't block UI
+    fetch('/api/analytics/track', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(() => {}); // Silently fail
+
+    // Also log to console for debugging
+    console.log('[Analytics]', eventName, eventData);
+  } catch (e) {
+    // Analytics should never break the app
+  }
+}
+
+function getSessionId() {
+  let sessionId = sessionStorage.getItem('propertip_session');
+  if (!sessionId) {
+    sessionId = 'ses_' + Math.random().toString(36).substr(2, 9) + Date.now().toString(36);
+    sessionStorage.setItem('propertip_session', sessionId);
+  }
+  return sessionId;
+}
+
+function trackPageView(pageName) {
+  trackEvent('page_view', { page_name: pageName });
+}
+
+function trackButtonClick(buttonName, context = {}) {
+  trackEvent('button_click', { button: buttonName, ...context });
+}
+
 // Initialize app
 async function init() {
   await checkAuth();
   render();
+  trackPageView(currentPage);
 }
 
 // Check authentication status
@@ -91,7 +138,7 @@ function renderLanding() {
           </p>
           <div class="flex gap-4 justify-center">
             <button onclick="navigate('signup')" class="btn-primary px-8 py-3 rounded-lg font-semibold text-lg">Start Tracking Free</button>
-            <button class="px-8 py-3 rounded-lg font-medium glass hover:bg-white/5 transition">See Demo</button>
+            <button onclick="showDemoModal()" class="px-8 py-3 rounded-lg font-medium glass hover:bg-white/5 transition">See Demo</button>
           </div>
         </div>
 
@@ -448,6 +495,93 @@ function closeModal(event) {
   }
 }
 
+// Demo modal for landing page
+function showDemoModal() {
+  trackEvent('demo_viewed');
+
+  // Create modal container if it doesn't exist (for landing page)
+  let modalContainer = document.getElementById('modal');
+  if (!modalContainer) {
+    modalContainer = document.createElement('div');
+    modalContainer.id = 'modal';
+    document.body.appendChild(modalContainer);
+  }
+
+  modalContainer.innerHTML = `
+    <div class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-6" onclick="closeModal(event)">
+      <div class="glass rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
+        <div class="p-6">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="font-display text-2xl font-bold">How Propertip Works</h2>
+            <button onclick="closeModal()" class="text-gray-400 hover:text-white">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Demo steps -->
+          <div class="space-y-6">
+            <div class="flex gap-4 items-start">
+              <div class="w-10 h-10 rounded-xl bg-brand-500/20 flex items-center justify-center flex-shrink-0">
+                <span class="font-display font-bold text-brand-500">1</span>
+              </div>
+              <div>
+                <h3 class="font-semibold text-lg mb-1">Track Any Commercial Property</h3>
+                <p class="text-gray-400">Enter an address and we'll start monitoring it. Track office buildings, retail centers, industrial, multifamily - any CRE asset.</p>
+                <div class="mt-3 glass rounded-xl p-4 border-l-2 border-brand-500/50">
+                  <div class="text-sm text-gray-300">Example: "350 Park Avenue, New York, NY"</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-4 items-start">
+              <div class="w-10 h-10 rounded-xl bg-brand-500/20 flex items-center justify-center flex-shrink-0">
+                <span class="font-display font-bold text-brand-500">2</span>
+              </div>
+              <div>
+                <h3 class="font-semibold text-lg mb-1">AI Researches Automatically</h3>
+                <p class="text-gray-400">Our AI scours county records, SEC filings, news articles, and public data sources to build a comprehensive profile.</p>
+                <div class="mt-3 grid grid-cols-2 gap-2 text-sm">
+                  <div class="glass rounded-lg p-2 text-center">Ownership history</div>
+                  <div class="glass rounded-lg p-2 text-center">Transaction data</div>
+                  <div class="glass rounded-lg p-2 text-center">Tenant info</div>
+                  <div class="glass rounded-lg p-2 text-center">Market comps</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex gap-4 items-start">
+              <div class="w-10 h-10 rounded-xl bg-brand-500/20 flex items-center justify-center flex-shrink-0">
+                <span class="font-display font-bold text-brand-500">3</span>
+              </div>
+              <div>
+                <h3 class="font-semibold text-lg mb-1">Get Alerts on Changes</h3>
+                <p class="text-gray-400">When something changes - a sale, refinancing, new tenant, ownership transfer - you'll know immediately.</p>
+                <div class="mt-3 glass rounded-xl p-3 border-l-2 border-green-500/50">
+                  <div class="flex items-center gap-2">
+                    <div class="w-6 h-6 rounded bg-green-500/20 flex items-center justify-center">
+                      <svg class="w-3 h-3 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V7m0 1v8m0 0v1"/></svg>
+                    </div>
+                    <span class="text-sm">New transaction recorded: $42M sale</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-white/10">
+            <div class="flex gap-4 justify-center">
+              <button onclick="closeModal(); navigate('signup');" class="btn-primary px-8 py-3 rounded-lg font-semibold">Start Tracking Free</button>
+              <button onclick="closeModal()" class="px-6 py-3 rounded-lg glass hover:bg-white/5 transition">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 // Alerts page
 async function renderAlerts() {
   const app = document.getElementById('app');
@@ -674,15 +808,18 @@ async function handleLogin(e) {
     if (!res.ok) {
       errorEl.textContent = data.error;
       errorEl.classList.remove('hidden');
+      trackEvent('login_failed', { error: data.error });
       return;
     }
 
     currentUser = data.user;
+    trackEvent('login_success', { user_id: data.user.id });
     currentPage = 'dashboard';
     render();
   } catch (error) {
     errorEl.textContent = 'Login failed. Please try again.';
     errorEl.classList.remove('hidden');
+    trackEvent('login_failed', { error: 'network_error' });
   }
 }
 
@@ -705,15 +842,18 @@ async function handleSignup(e) {
     if (!res.ok) {
       errorEl.textContent = data.error;
       errorEl.classList.remove('hidden');
+      trackEvent('signup_failed', { error: data.error });
       return;
     }
 
     currentUser = data.user;
+    trackEvent('signup_success', { user_id: data.user.id });
     currentPage = 'dashboard';
     render();
   } catch (error) {
     errorEl.textContent = 'Signup failed. Please try again.';
     errorEl.classList.remove('hidden');
+    trackEvent('signup_failed', { error: 'network_error' });
   }
 }
 
@@ -749,14 +889,22 @@ async function handleTrackProperty(e) {
     if (!res.ok) {
       errorEl.textContent = data.error;
       errorEl.classList.remove('hidden');
+      trackEvent('track_property_failed', { error: data.error });
       return;
     }
 
+    trackEvent('property_tracked', {
+      property_id: data.property?.id,
+      property_type: body.property_type,
+      city: body.city,
+      state: body.state
+    });
     closeModal();
     renderDashboard();
   } catch (error) {
     errorEl.textContent = 'Failed to track property.';
     errorEl.classList.remove('hidden');
+    trackEvent('track_property_failed', { error: 'network_error' });
   }
 }
 
@@ -797,6 +945,7 @@ async function markAllRead() {
 function navigate(page) {
   currentPage = page;
   render();
+  trackPageView(page);
 }
 
 function viewProperty(id) {

@@ -495,9 +495,12 @@ function closeModal(event) {
   }
 }
 
-// Demo modal for landing page
+// Demo modal for landing page - Interactive walkthrough
+let demoStep = 0;
+
 function showDemoModal() {
   trackEvent('demo_viewed');
+  demoStep = 0;
 
   // Create modal container if it doesn't exist (for landing page)
   let modalContainer = document.getElementById('modal');
@@ -507,73 +510,508 @@ function showDemoModal() {
     document.body.appendChild(modalContainer);
   }
 
+  renderDemoStep();
+}
+
+function renderDemoStep() {
+  const modalContainer = document.getElementById('modal') || document.createElement('div');
+  modalContainer.id = 'modal';
+  if (!modalContainer.parentElement) document.body.appendChild(modalContainer);
+
+  const steps = [
+    renderDemoPropertyView(),
+    renderDemoCompetitorView(),
+    renderDemoDashboardView(),
+    renderDemoAlertsView()
+  ];
+
   modalContainer.innerHTML = `
-    <div class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-6" onclick="closeModal(event)">
-      <div class="glass rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto" onclick="event.stopPropagation()">
-        <div class="p-6">
-          <div class="flex justify-between items-center mb-6">
-            <h2 class="font-display text-2xl font-bold">How Propertip Works</h2>
-            <button onclick="closeModal()" class="text-gray-400 hover:text-white">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-              </svg>
-            </button>
-          </div>
+    <div class="fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-4 md:p-6" onclick="closeModal(event)">
+      <div class="glass rounded-2xl w-full max-w-5xl max-h-[95vh] overflow-y-auto relative" onclick="event.stopPropagation()">
+        <!-- Close button -->
+        <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white z-10">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
 
-          <!-- Demo steps -->
-          <div class="space-y-6">
-            <div class="flex gap-4 items-start">
-              <div class="w-10 h-10 rounded-xl bg-brand-500/20 flex items-center justify-center flex-shrink-0">
-                <span class="font-display font-bold text-brand-500">1</span>
-              </div>
-              <div>
-                <h3 class="font-semibold text-lg mb-1">Track Any Commercial Property</h3>
-                <p class="text-gray-400">Enter an address and we'll start monitoring it. Track office buildings, retail centers, industrial, multifamily - any CRE asset.</p>
-                <div class="mt-3 glass rounded-xl p-4 border-l-2 border-brand-500/50">
-                  <div class="text-sm text-gray-300">Example: "350 Park Avenue, New York, NY"</div>
-                </div>
-              </div>
+        <!-- Demo content -->
+        <div class="p-6 md:p-8">
+          ${steps[demoStep]}
+
+          <!-- Navigation -->
+          <div class="mt-6 pt-6 border-t border-white/10 flex justify-between items-center">
+            <div class="flex gap-2">
+              ${[0, 1, 2, 3].map(i => `
+                <div class="w-2 h-2 rounded-full ${i === demoStep ? 'bg-brand-500' : 'bg-gray-600'}"></div>
+              `).join('')}
             </div>
-
-            <div class="flex gap-4 items-start">
-              <div class="w-10 h-10 rounded-xl bg-brand-500/20 flex items-center justify-center flex-shrink-0">
-                <span class="font-display font-bold text-brand-500">2</span>
-              </div>
-              <div>
-                <h3 class="font-semibold text-lg mb-1">AI Researches Automatically</h3>
-                <p class="text-gray-400">Our AI scours county records, SEC filings, news articles, and public data sources to build a comprehensive profile.</p>
-                <div class="mt-3 grid grid-cols-2 gap-2 text-sm">
-                  <div class="glass rounded-lg p-2 text-center">Ownership history</div>
-                  <div class="glass rounded-lg p-2 text-center">Transaction data</div>
-                  <div class="glass rounded-lg p-2 text-center">Tenant info</div>
-                  <div class="glass rounded-lg p-2 text-center">Market comps</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex gap-4 items-start">
-              <div class="w-10 h-10 rounded-xl bg-brand-500/20 flex items-center justify-center flex-shrink-0">
-                <span class="font-display font-bold text-brand-500">3</span>
-              </div>
-              <div>
-                <h3 class="font-semibold text-lg mb-1">Get Alerts on Changes</h3>
-                <p class="text-gray-400">When something changes - a sale, refinancing, new tenant, ownership transfer - you'll know immediately.</p>
-                <div class="mt-3 glass rounded-xl p-3 border-l-2 border-green-500/50">
-                  <div class="flex items-center gap-2">
-                    <div class="w-6 h-6 rounded bg-green-500/20 flex items-center justify-center">
-                      <svg class="w-3 h-3 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V7m0 1v8m0 0v1"/></svg>
-                    </div>
-                    <span class="text-sm">New transaction recorded: $42M sale</span>
-                  </div>
-                </div>
-              </div>
+            <div class="flex gap-3">
+              ${demoStep > 0 ? '<button onclick="prevDemoStep()" class="px-4 py-2 rounded-lg glass hover:bg-white/5 transition">← Back</button>' : ''}
+              ${demoStep < 3
+                ? '<button onclick="nextDemoStep()" class="btn-primary px-6 py-2 rounded-lg font-medium">Next →</button>'
+                : '<button onclick="closeModal(); navigate(\'signup\');" class="btn-primary px-6 py-2 rounded-lg font-medium">Start Free Trial</button>'
+              }
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
 
-          <div class="mt-8 pt-6 border-t border-white/10">
-            <div class="flex gap-4 justify-center">
-              <button onclick="closeModal(); navigate('signup');" class="btn-primary px-8 py-3 rounded-lg font-semibold">Start Tracking Free</button>
-              <button onclick="closeModal()" class="px-6 py-3 rounded-lg glass hover:bg-white/5 transition">Close</button>
+function nextDemoStep() {
+  if (demoStep < 3) {
+    demoStep++;
+    trackEvent('demo_step_viewed', { step: demoStep + 1 });
+    renderDemoStep();
+  }
+}
+
+function prevDemoStep() {
+  if (demoStep > 0) {
+    demoStep--;
+    renderDemoStep();
+  }
+}
+
+// Step 1: Sample property with full data
+function renderDemoPropertyView() {
+  return `
+    <div>
+      <div class="mb-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-sm text-brand-500 mb-3">
+          <span class="w-2 h-2 rounded-full bg-brand-500 pulse-dot"></span>
+          Live Demo
+        </div>
+        <h2 class="font-display text-2xl md:text-3xl font-bold mb-2">Full Property Intelligence</h2>
+        <p class="text-gray-400">See every detail about any commercial property - ownership, transactions, tenants, and market data.</p>
+      </div>
+
+      <div class="glass rounded-2xl p-4 md:p-6 mb-4">
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <h3 class="font-display text-xl font-bold">The Paramount Building</h3>
+            <p class="text-gray-400">1501 Broadway, New York, NY 10036</p>
+          </div>
+          <div class="text-right">
+            <div class="text-sm text-gray-500">Est. Value</div>
+            <div class="font-display text-2xl font-bold text-brand-500">$287M</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+          <div class="glass rounded-lg p-3">
+            <div class="text-xs text-gray-500">Type</div>
+            <div class="font-medium">Office</div>
+          </div>
+          <div class="glass rounded-lg p-3">
+            <div class="text-xs text-gray-500">Size</div>
+            <div class="font-medium">320,000 SF</div>
+          </div>
+          <div class="glass rounded-lg p-3">
+            <div class="text-xs text-gray-500">Year Built</div>
+            <div class="font-medium">1927</div>
+          </div>
+          <div class="glass rounded-lg p-3">
+            <div class="text-xs text-gray-500">Cap Rate</div>
+            <div class="font-medium text-green-400">5.8%</div>
+          </div>
+        </div>
+
+        <!-- Ownership -->
+        <div class="mb-4">
+          <h4 class="font-semibold mb-2 flex items-center gap-2">
+            <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+            </svg>
+            Current Owner
+          </h4>
+          <div class="glass rounded-lg p-3">
+            <div class="font-medium">Paramount Properties LLC</div>
+            <div class="text-sm text-gray-400">100% ownership • Acquired Jan 2018 for $245M</div>
+          </div>
+        </div>
+
+        <!-- Transaction History -->
+        <div class="mb-4">
+          <h4 class="font-semibold mb-2 flex items-center gap-2">
+            <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1"/>
+            </svg>
+            Recent Transactions
+          </h4>
+          <div class="space-y-2">
+            <div class="glass rounded-lg p-3 flex justify-between items-start">
+              <div>
+                <div class="font-medium text-sm">Sale</div>
+                <div class="text-xs text-gray-400">Paramount Properties LLC ← Midtown Investors</div>
+              </div>
+              <div class="text-right">
+                <div class="font-display font-semibold text-brand-500">$245M</div>
+                <div class="text-xs text-gray-500">Jan 2018</div>
+              </div>
+            </div>
+            <div class="glass rounded-lg p-3 flex justify-between items-start">
+              <div>
+                <div class="font-medium text-sm">Refinancing</div>
+                <div class="text-xs text-gray-400">JPMorgan Chase • 10yr fixed @ 4.2%</div>
+              </div>
+              <div class="text-right">
+                <div class="font-display font-semibold text-brand-500">$180M</div>
+                <div class="text-xs text-gray-500">Mar 2023</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tenants -->
+        <div>
+          <h4 class="font-semibold mb-2 flex items-center gap-2">
+            <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+            </svg>
+            Major Tenants
+          </h4>
+          <div class="grid md:grid-cols-2 gap-2">
+            <div class="glass rounded-lg p-3">
+              <div class="font-medium text-sm">TechCorp HQ</div>
+              <div class="text-xs text-gray-400">Tech • 85,000 SF • Exp: Dec 2028</div>
+            </div>
+            <div class="glass rounded-lg p-3">
+              <div class="font-medium text-sm">Morgan & Partners</div>
+              <div class="text-xs text-gray-400">Finance • 45,000 SF • Exp: Jun 2027</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Step 2: Competitor comparison
+function renderDemoCompetitorView() {
+  return `
+    <div>
+      <div class="mb-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-sm text-brand-500 mb-3">
+          <span class="w-2 h-2 rounded-full bg-brand-500 pulse-dot"></span>
+          Competitive Intel
+        </div>
+        <h2 class="font-display text-2xl md:text-3xl font-bold mb-2">See Your Competitors' Properties</h2>
+        <p class="text-gray-400">Compare your business to competitors in the same building or neighborhood. Track their leases, expansions, and moves.</p>
+      </div>
+
+      <div class="glass rounded-2xl p-4 md:p-6">
+        <div class="text-center mb-4">
+          <div class="text-sm text-gray-500 mb-1">Comparison: Restaurant Row, Hell's Kitchen</div>
+          <h3 class="font-display text-lg font-bold">Your Restaurant vs. Pizza Palace Next Door</h3>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <!-- Your business -->
+          <div class="glass rounded-xl p-4 border-2 border-brand-500/50">
+            <div class="flex items-center gap-2 mb-3">
+              <div class="w-10 h-10 rounded-lg bg-brand-500/20 flex items-center justify-center">
+                <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                </svg>
+              </div>
+              <div>
+                <div class="font-semibold">Your Restaurant</div>
+                <div class="text-xs text-gray-400">684 9th Avenue</div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-400">Square Footage</span>
+                <span class="font-display font-semibold">2,800 SF</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-400">Monthly Rent</span>
+                <span class="font-display font-semibold">$18,500</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-400">Rent per SF</span>
+                <span class="font-display font-semibold text-brand-500">$79/SF</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-400">Lease Expires</span>
+                <span class="font-display font-semibold">Dec 2026</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-400">Est. Annual Revenue</span>
+                <span class="font-display font-semibold">$2.1M</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-400">Foot Traffic Score</span>
+                <span class="font-display font-semibold text-green-400">8.2/10</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Competitor -->
+          <div class="glass rounded-xl p-4 border border-white/10">
+            <div class="flex items-center gap-2 mb-3">
+              <div class="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center">
+                <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>
+                </svg>
+              </div>
+              <div>
+                <div class="font-semibold">Pizza Palace</div>
+                <div class="text-xs text-gray-400">686 9th Avenue</div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-400">Square Footage</span>
+                <span class="font-display font-semibold">3,200 SF</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-400">Monthly Rent</span>
+                <span class="font-display font-semibold">$22,400</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-400">Rent per SF</span>
+                <span class="font-display font-semibold">$84/SF</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-400">Lease Expires</span>
+                <span class="font-display font-semibold">Mar 2025</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-400">Est. Annual Revenue</span>
+                <span class="font-display font-semibold">$2.4M</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-sm text-gray-400">Foot Traffic Score</span>
+                <span class="font-display font-semibold">7.8/10</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 glass rounded-lg p-4 border-l-2 border-amber-500/50">
+          <div class="flex items-start gap-2">
+            <svg class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <div>
+              <div class="font-semibold text-sm">Opportunity Alert</div>
+              <div class="text-sm text-gray-400">Pizza Palace's lease expires in 4 months. They're paying $5/SF more. Consider negotiating your renewal or expanding into their space.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Step 3: Dashboard view
+function renderDemoDashboardView() {
+  return `
+    <div>
+      <div class="mb-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-sm text-brand-500 mb-3">
+          <span class="w-2 h-2 rounded-full bg-brand-500 pulse-dot"></span>
+          Your Dashboard
+        </div>
+        <h2 class="font-display text-2xl md:text-3xl font-bold mb-2">Monitor Everything in One Place</h2>
+        <p class="text-gray-400">Track multiple properties, get instant insights, and never miss an opportunity.</p>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Stats -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div class="glass rounded-xl p-4">
+            <div class="text-gray-400 text-xs mb-1">Tracked Properties</div>
+            <div class="font-display text-2xl font-bold text-brand-500">23</div>
+          </div>
+          <div class="glass rounded-xl p-4">
+            <div class="text-gray-400 text-xs mb-1">New Alerts</div>
+            <div class="font-display text-2xl font-bold text-amber-500">5</div>
+          </div>
+          <div class="glass rounded-xl p-4">
+            <div class="text-gray-400 text-xs mb-1">Transactions (30d)</div>
+            <div class="font-display text-2xl font-bold">12</div>
+          </div>
+          <div class="glass rounded-xl p-4">
+            <div class="text-gray-400 text-xs mb-1">Total Value</div>
+            <div class="font-display text-2xl font-bold">$1.2B</div>
+          </div>
+        </div>
+
+        <!-- Market trends -->
+        <div class="glass rounded-xl p-4">
+          <h4 class="font-semibold mb-3 flex items-center gap-2">
+            <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+            </svg>
+            Market Trends
+          </h4>
+          <div class="grid md:grid-cols-3 gap-3">
+            <div class="glass rounded-lg p-3">
+              <div class="text-xs text-gray-500 mb-1">Avg Cap Rate (Office)</div>
+              <div class="font-display font-semibold text-lg">5.4%</div>
+              <div class="text-xs text-green-400">↑ 0.3% vs Q3</div>
+            </div>
+            <div class="glass rounded-lg p-3">
+              <div class="text-xs text-gray-500 mb-1">Vacancy Rate (Retail)</div>
+              <div class="font-display font-semibold text-lg">8.2%</div>
+              <div class="text-xs text-red-400">↓ 1.1% vs Q3</div>
+            </div>
+            <div class="glass rounded-lg p-3">
+              <div class="text-xs text-gray-500 mb-1">Avg Sale Price/SF</div>
+              <div class="font-display font-semibold text-lg">$892</div>
+              <div class="text-xs text-green-400">↑ 4.2% vs Q3</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Watchlist -->
+        <div class="glass rounded-xl p-4">
+          <h4 class="font-semibold mb-3">Your Watchlist</h4>
+          <div class="space-y-2">
+            <div class="glass rounded-lg p-3 flex justify-between items-center">
+              <div>
+                <div class="font-medium text-sm">The Paramount Building</div>
+                <div class="text-xs text-gray-400">1501 Broadway, NY • Office</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs px-2 py-1 rounded-full bg-green-500/20 text-green-400">Active</span>
+                <svg class="w-4 h-4 text-brand-500" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="glass rounded-lg p-3 flex justify-between items-center">
+              <div>
+                <div class="font-medium text-sm">Hudson Yards Complex</div>
+                <div class="text-xs text-gray-400">455 W 33rd St, NY • Mixed Use</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs px-2 py-1 rounded-full bg-amber-500/20 text-amber-400">Watching</span>
+                <svg class="w-4 h-4 text-brand-500" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Step 4: Alerts and tracking
+function renderDemoAlertsView() {
+  return `
+    <div>
+      <div class="mb-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-sm text-brand-500 mb-3">
+          <span class="w-2 h-2 rounded-full bg-brand-500 pulse-dot"></span>
+          Real-Time Alerts
+        </div>
+        <h2 class="font-display text-2xl md:text-3xl font-bold mb-2">Never Miss a Deal</h2>
+        <p class="text-gray-400">Get instant notifications when tracked properties change hands, refinance, sign new tenants, or hit the market.</p>
+      </div>
+
+      <div class="glass rounded-xl p-4 md:p-6">
+        <div class="space-y-3">
+          <!-- New transaction alert -->
+          <div class="glass rounded-lg p-4 border-l-2 border-green-500/50">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-lg bg-green-500/20 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1"/>
+                </svg>
+              </div>
+              <div class="flex-1">
+                <div class="font-semibold">New Sale Recorded</div>
+                <div class="text-sm text-gray-400">350 Park Avenue, New York, NY</div>
+                <div class="text-sm mt-1">
+                  <span class="text-gray-300">Sold for </span>
+                  <span class="font-display font-semibold text-brand-500">$127M</span>
+                  <span class="text-gray-400"> to Blackstone Group</span>
+                </div>
+                <div class="text-xs text-gray-500 mt-2">2 hours ago</div>
+              </div>
+              <span class="w-2 h-2 rounded-full bg-green-500 flex-shrink-0"></span>
+            </div>
+          </div>
+
+          <!-- Lease alert -->
+          <div class="glass rounded-lg p-4 border-l-2 border-blue-500/50">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                </svg>
+              </div>
+              <div class="flex-1">
+                <div class="font-semibold">New Lease Signed</div>
+                <div class="text-sm text-gray-400">The Paramount Building, New York, NY</div>
+                <div class="text-sm mt-1">
+                  <span class="text-gray-300">WeWork signed </span>
+                  <span class="font-semibold text-brand-500">62,000 SF</span>
+                  <span class="text-gray-400"> • 10-year lease</span>
+                </div>
+                <div class="text-xs text-gray-500 mt-2">5 hours ago</div>
+              </div>
+              <span class="w-2 h-2 rounded-full bg-blue-500 flex-shrink-0"></span>
+            </div>
+          </div>
+
+          <!-- Refinancing alert -->
+          <div class="glass rounded-lg p-4">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                </svg>
+              </div>
+              <div class="flex-1">
+                <div class="font-semibold">Refinancing Activity</div>
+                <div class="text-sm text-gray-400">Hudson Yards Complex, New York, NY</div>
+                <div class="text-sm mt-1">
+                  <span class="text-gray-300">Wells Fargo • </span>
+                  <span class="font-display font-semibold text-brand-500">$450M</span>
+                  <span class="text-gray-400"> • 7yr @ 4.8%</span>
+                </div>
+                <div class="text-xs text-gray-500 mt-2">1 day ago</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ownership change -->
+          <div class="glass rounded-lg p-4">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded-lg bg-amber-500/20 flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                </svg>
+              </div>
+              <div class="flex-1">
+                <div class="font-semibold">Ownership Transfer</div>
+                <div class="text-sm text-gray-400">432 Park Avenue, New York, NY</div>
+                <div class="text-sm mt-1 text-gray-300">CIM Group acquired 40% stake from SL Green</div>
+                <div class="text-xs text-gray-500 mt-2">2 days ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-white/10">
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
+            </svg>
+            <div>
+              <div class="font-semibold text-sm">Email & SMS Alerts</div>
+              <div class="text-xs text-gray-400">Get notified instantly via email, SMS, or Slack when properties you track change.</div>
             </div>
           </div>
         </div>

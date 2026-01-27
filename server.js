@@ -42,6 +42,10 @@ app.use('/api/analytics', analyticsRoutes);
 const chatRoutes = require('./routes/chat');
 app.use('/api/chat', chatRoutes);
 
+// Listing routes
+const listingRoutes = require('./routes/listings');
+app.use('/api/listings', listingRoutes);
+
 // Schedule daily property research at 6 AM
 cron.schedule('0 6 * * *', async () => {
   console.log('[Propertip] Running scheduled property research...');

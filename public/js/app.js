@@ -1213,6 +1213,199 @@ function renderDemoAlertsView() {
   `;
 }
 
+// Step 6: Seller/Listing Experience
+function renderDemoSellerView() {
+  return `
+    <div>
+      <div class="mb-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-sm text-emerald-500 mb-3">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 pulse-dot"></span>
+          💼 Seller Dashboard
+        </div>
+        <h2 class="font-display text-2xl md:text-3xl font-bold mb-2">List Your Property, Get Quality Inquiries</h2>
+        <p class="text-gray-400">Create professional listings in minutes. Your property gets maximum visibility to qualified buyers and tenants actively searching.</p>
+      </div>
+
+      <!-- Live listing preview -->
+      <div class="glass rounded-2xl p-4 md:p-6 mb-4">
+        <div class="flex items-center gap-2 mb-4 pb-3 border-b border-white/10">
+          <div class="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center">
+            <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-semibold">Your Live Listing</div>
+            <div class="text-xs text-gray-400">Posted 3 days ago • 847 views • 24 inquiries</div>
+          </div>
+          <div class="ml-auto">
+            <span class="px-2 py-1 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-400">Active</span>
+          </div>
+        </div>
+
+        <!-- Property images grid -->
+        <div class="grid grid-cols-3 gap-2 mb-4">
+          <div class="col-span-2 aspect-video bg-gradient-to-br from-brand-500/20 to-purple-500/20 rounded-lg flex items-center justify-center">
+            <svg class="w-12 h-12 text-white/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <div class="grid grid-rows-2 gap-2">
+            <div class="aspect-video bg-gradient-to-br from-blue-500/20 to-brand-500/20 rounded-lg flex items-center justify-center text-xs text-gray-400">Floor Plan</div>
+            <div class="aspect-video bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-lg flex items-center justify-center text-xs text-gray-400">Building</div>
+          </div>
+        </div>
+
+        <!-- Property details -->
+        <div>
+          <h3 class="font-display text-xl font-bold mb-1">Premium Retail Space - Times Square</h3>
+          <p class="text-gray-400 mb-4">1585 Broadway, New York, NY 10036</p>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+            <div class="glass rounded-lg p-3">
+              <div class="text-xs text-gray-500">Type</div>
+              <div class="font-medium">Retail</div>
+            </div>
+            <div class="glass rounded-lg p-3">
+              <div class="text-xs text-gray-500">Size</div>
+              <div class="font-medium">4,200 SF</div>
+            </div>
+            <div class="glass rounded-lg p-3">
+              <div class="text-xs text-gray-500">Available</div>
+              <div class="font-medium text-emerald-400">Now</div>
+            </div>
+            <div class="glass rounded-lg p-3">
+              <div class="text-xs text-gray-500">Asking Rent</div>
+              <div class="font-display font-semibold text-brand-500">$42K/mo</div>
+            </div>
+          </div>
+
+          <!-- Lease terms -->
+          <div class="glass rounded-lg p-4 mb-4">
+            <h4 class="font-semibold mb-3 flex items-center gap-2">
+              <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+              Lease Terms
+            </h4>
+            <div class="grid md:grid-cols-3 gap-3">
+              <div>
+                <div class="text-xs text-gray-500">Term Length</div>
+                <div class="text-sm font-medium">5-10 years</div>
+              </div>
+              <div>
+                <div class="text-xs text-gray-500">Security Deposit</div>
+                <div class="text-sm font-medium">3 months</div>
+              </div>
+              <div>
+                <div class="text-xs text-gray-500">Move-in Date</div>
+                <div class="text-sm font-medium">Flexible</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Highlights -->
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full text-xs glass">Corner Unit</span>
+            <span class="px-3 py-1 rounded-full text-xs glass">High Foot Traffic</span>
+            <span class="px-3 py-1 rounded-full text-xs glass">Recently Renovated</span>
+            <span class="px-3 py-1 rounded-full text-xs glass">Loading Dock</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Incoming inquiries -->
+      <div class="glass rounded-xl p-4 md:p-6">
+        <h3 class="font-semibold mb-4 flex items-center gap-2">
+          <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          Recent Inquiries (24)
+        </h3>
+
+        <div class="space-y-3">
+          <!-- High-quality inquiry -->
+          <div class="glass rounded-lg p-4 border-l-2 border-emerald-500/50">
+            <div class="flex items-start justify-between mb-2">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                  <span class="text-sm font-semibold">JC</span>
+                </div>
+                <div class="flex-1">
+                  <div class="font-semibold">James Chen</div>
+                  <div class="text-xs text-gray-400">Restaurant Group Owner • Verified</div>
+                  <div class="text-sm text-gray-300 mt-2">
+                    "Looking for flagship location in Times Square. Very interested in your space - perfect for our upscale concept. Can we schedule a tour this week?"
+                  </div>
+                  <div class="flex items-center gap-3 mt-2 text-xs text-gray-400">
+                    <span>📞 Provided</span>
+                    <span>💰 Budget: $35-50K/mo</span>
+                    <span>⏱️ 2 hours ago</span>
+                  </div>
+                </div>
+              </div>
+              <button class="btn-primary px-3 py-1 text-xs rounded whitespace-nowrap">Reply</button>
+            </div>
+          </div>
+
+          <!-- Another inquiry -->
+          <div class="glass rounded-lg p-4">
+            <div class="flex items-start justify-between mb-2">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+                  <span class="text-sm font-semibold">MR</span>
+                </div>
+                <div class="flex-1">
+                  <div class="font-semibold">Maria Rodriguez</div>
+                  <div class="text-xs text-gray-400">Retail Broker • Century 21</div>
+                  <div class="text-sm text-gray-300 mt-2">
+                    "Representing a national fashion retailer. Client loves the corner exposure and foot traffic. Can you share more details on buildout allowance?"
+                  </div>
+                  <div class="flex items-center gap-3 mt-2 text-xs text-gray-400">
+                    <span>📧 Email only</span>
+                    <span>⏱️ 5 hours ago</span>
+                  </div>
+                </div>
+              </div>
+              <button class="glass px-3 py-1 text-xs rounded whitespace-nowrap hover:bg-white/5">Reply</button>
+            </div>
+          </div>
+
+          <!-- Third inquiry -->
+          <div class="glass rounded-lg p-4">
+            <div class="flex items-start justify-between mb-2">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                  <span class="text-sm font-semibold">DP</span>
+                </div>
+                <div class="flex-1">
+                  <div class="font-semibold">David Park</div>
+                  <div class="text-xs text-gray-400">Tech Startup Founder</div>
+                  <div class="text-sm text-gray-300 mt-2">
+                    "Opening first flagship store. Timeline is tight - need to move in by Q2. Is early occupancy possible?"
+                  </div>
+                  <div class="flex items-center gap-3 mt-2 text-xs text-gray-400">
+                    <span>📞 Provided</span>
+                    <span>⏱️ 1 day ago</span>
+                  </div>
+                </div>
+              </div>
+              <button class="glass px-3 py-1 text-xs rounded whitespace-nowrap hover:bg-white/5">Reply</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-4 border-t border-white/10">
+          <div class="flex items-center justify-between text-sm">
+            <div class="text-gray-400">All inquiries pre-qualified based on budget and business type</div>
+            <button class="text-brand-500 hover:underline">View All →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 // Alerts page
 async function renderAlerts() {
   const app = document.getElementById('app');

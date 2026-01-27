@@ -541,6 +541,7 @@ function renderDemoStep() {
   const steps = [
     renderDemoPropertyView(),
     renderDemoCompetitorView(),
+    renderDemoSearchView(),
     renderDemoDashboardView(),
     renderDemoAlertsView()
   ];
@@ -562,13 +563,13 @@ function renderDemoStep() {
           <!-- Navigation -->
           <div class="mt-6 pt-6 border-t border-white/10 flex justify-between items-center">
             <div class="flex gap-2">
-              ${[0, 1, 2, 3].map(i => `
+              ${[0, 1, 2, 3, 4].map(i => `
                 <div class="w-2 h-2 rounded-full ${i === demoStep ? 'bg-brand-500' : 'bg-gray-600'}"></div>
               `).join('')}
             </div>
             <div class="flex gap-3">
               ${demoStep > 0 ? '<button onclick="prevDemoStep()" class="px-4 py-2 rounded-lg glass hover:bg-white/5 transition">← Back</button>' : ''}
-              ${demoStep < 3
+              ${demoStep < 4
                 ? '<button onclick="nextDemoStep()" class="btn-primary px-6 py-2 rounded-lg font-medium">Next →</button>'
                 : '<button onclick="closeModal(); navigate(\'signup\');" class="btn-primary px-6 py-2 rounded-lg font-medium">Start Free Trial</button>'
               }
@@ -581,7 +582,7 @@ function renderDemoStep() {
 }
 
 function nextDemoStep() {
-  if (demoStep < 3) {
+  if (demoStep < 4) {
     demoStep++;
     trackEvent('demo_step_viewed', { step: demoStep + 1 });
     renderDemoStep();
@@ -835,7 +836,102 @@ function renderDemoCompetitorView() {
   `;
 }
 
-// Step 3: Dashboard view
+// Step 3: Property Search
+function renderDemoSearchView() {
+  return `
+    <div>
+      <div class="mb-6">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-sm text-brand-500 mb-3">
+          <span class="w-2 h-2 rounded-full bg-brand-500 pulse-dot"></span>
+          AI-Powered Search
+        </div>
+        <h2 class="font-display text-2xl md:text-3xl font-bold mb-2">Find Any Property Instantly</h2>
+        <p class="text-gray-400">Search by address, owner, tenant, or neighborhood. AI fills in the blanks with public records, SEC filings, and market data.</p>
+      </div>
+
+      <div class="glass rounded-2xl p-4 md:p-6">
+        <!-- Search bar -->
+        <div class="mb-6">
+          <div class="flex gap-3 mb-2">
+            <div class="flex-1 relative">
+              <input type="text" value="office buildings owned by Blackstone in Manhattan" readonly
+                     class="w-full px-4 py-3 rounded-lg input-dark text-white pr-10">
+              <svg class="w-5 h-5 text-brand-500 absolute right-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+          </div>
+          <div class="text-xs text-gray-500">💡 Try: "retail spaces under $50k/month in Brooklyn" or "who owns 1 World Trade Center"</div>
+        </div>
+
+        <!-- Search results -->
+        <div class="space-y-3">
+          <div class="text-sm text-gray-400 mb-3">Found 23 properties matching your search</div>
+
+          <div class="glass rounded-lg p-4 border-l-2 border-brand-500/50 hover:border-brand-500 transition cursor-pointer">
+            <div class="flex justify-between items-start">
+              <div>
+                <div class="font-semibold">One Bryant Park</div>
+                <div class="text-sm text-gray-400">1095 Avenue of the Americas, Manhattan</div>
+                <div class="text-xs text-gray-500 mt-1">Office • 2.1M SF • Built 2009 • LEED Platinum</div>
+                <div class="flex gap-2 mt-2">
+                  <span class="text-xs px-2 py-1 rounded-full bg-green-500/20 text-green-400">Active</span>
+                  <span class="text-xs px-2 py-1 rounded-full bg-blue-500/20 text-blue-400">Major Tenants</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="font-display font-semibold text-brand-500 text-lg">$2.1B</div>
+                <div class="text-xs text-gray-500">Est. Value</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass rounded-lg p-4 hover:border-brand-500/30 transition cursor-pointer">
+            <div class="flex justify-between items-start">
+              <div>
+                <div class="font-semibold">Park Avenue Tower</div>
+                <div class="text-sm text-gray-400">65 E 55th St, Manhattan</div>
+                <div class="text-xs text-gray-500 mt-1">Office • 550,000 SF • Built 1986</div>
+                <div class="flex gap-2 mt-2">
+                  <span class="text-xs px-2 py-1 rounded-full bg-amber-500/20 text-amber-400">Recently Sold</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="font-display font-semibold text-brand-500 text-lg">$650M</div>
+                <div class="text-xs text-gray-500">Last Sale (2024)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass rounded-lg p-4 hover:border-brand-500/30 transition cursor-pointer">
+            <div class="flex justify-between items-start">
+              <div>
+                <div class="font-semibold">The Seagram Building</div>
+                <div class="text-sm text-gray-400">375 Park Ave, Manhattan</div>
+                <div class="text-xs text-gray-500 mt-1">Office • 820,000 SF • Built 1958 • Historic</div>
+              </div>
+              <div class="text-right">
+                <div class="font-display font-semibold text-brand-500 text-lg">$1.4B</div>
+                <div class="text-xs text-gray-500">Est. Value</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-4 border-t border-white/10">
+          <div class="flex items-center justify-between text-sm">
+            <div class="text-gray-400">
+              <span class="font-semibold text-white">AI Research:</span> Automatically pulls ownership, financing, tenant, and transaction data for every result
+            </div>
+            <button class="text-brand-500 hover:underline flex-shrink-0">View all 23 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Step 4: Dashboard view
 function renderDemoDashboardView() {
   return `
     <div>

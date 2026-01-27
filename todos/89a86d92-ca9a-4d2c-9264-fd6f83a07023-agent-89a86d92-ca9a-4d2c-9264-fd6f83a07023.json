@@ -1,0 +1,27 @@
+[
+  {
+    "content": "Create database migration for founding member tracking",
+    "status": "completed",
+    "activeForm": "Creating database migration"
+  },
+  {
+    "content": "Build payment routes (success, webhook, subscription management)",
+    "status": "completed",
+    "activeForm": "Building payment routes"
+  },
+  {
+    "content": "Create pricing page with VIP founder offer",
+    "status": "completed",
+    "activeForm": "Creating pricing page with VIP offer"
+  },
+  {
+    "content": "Add subscription check middleware for protected routes",
+    "status": "completed",
+    "activeForm": "Adding subscription middleware"
+  },
+  {
+    "content": "Deploy and verify payment flow works",
+    "status": "in_progress",
+    "activeForm": "Deploying and verifying payment flow"
+  }
+]

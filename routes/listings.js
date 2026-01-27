@@ -312,4 +312,200 @@ router.delete('/:id', requireAuth, async (req, res) => {
   }
 });
 
+// Submit inquiry for a listing (public - no auth required)
+router.post('/:id/inquiries', async (req, res) => {
+  const listingId = req.params.id;
+  const { name, email, phone, message } = req.body;
+
+  // Validate required fields
+  if (!name || !email || !message) {
+    return res.status(400).json({
+      error: 'Name, email, and message are required'
+    });
+  }
+
+  // Basic email validation
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailRegex.test(email)) {
+    return res.status(400).json({ error: 'Invalid email address' });
+  }
+
+  try {
+    // Get listing and owner info
+    const listingResult = await pool.query(
+      `SELECT l.*, u.email as owner_email, u.name as owner_name
+       FROM listings l
+       JOIN users u ON l.user_id = u.id
+       WHERE l.id = $1`,
+      [listingId]
+    );
+
+    if (listingResult.rows.length === 0) {
+      return res.status(404).json({ error: 'Listing not found' });
+    }
+
+    const listing = listingResult.rows[0];
+
+    // Insert inquiry
+    const inquiryResult = await pool.query(`
+      INSERT INTO inquiries (
+        listing_id,
+        listing_owner_id,
+        name,
+        email,
+        phone,
+        message,
+        status
+      ) VALUES ($1, $2, $3, $4, $5, $6, 'new')
+      RETURNING *
+    `, [listingId, listing.user_id, name, email, phone, message]);
+
+    const inquiry = inquiryResult.rows[0];
+
+    // Send email notification to listing owner
+    try {
+      const emailBody = `New inquiry for your listing: ${listing.address}
+
+From: ${name}
+Email: ${email}
+${phone ? `Phone: ${phone}` : ''}
+
+Message:
+${message}
+
+---
+View all your leads: https://proppulse-an0x.polsia.app
+
+Reply to this email to respond directly to ${name}.`;
+
+      const emailHtml = `
+        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
+          <h2 style="color: #3b82f6;">New Inquiry for Your Listing</h2>
+          <div style="background: #f3f4f6; padding: 16px; border-radius: 8px; margin: 16px 0;">
+            <p style="margin: 0; color: #6b7280; font-size: 14px;">Property</p>
+            <p style="margin: 4px 0 0 0; font-weight: 600;">${listing.address}</p>
+          </div>
+          <div style="margin: 24px 0;">
+            <p style="margin: 0 0 8px 0;"><strong>From:</strong> ${name}</p>
+            <p style="margin: 0 0 8px 0;"><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
+            ${phone ? `<p style="margin: 0 0 8px 0;"><strong>Phone:</strong> ${phone}</p>` : ''}
+            <div style="margin-top: 16px; padding: 16px; background: #f9fafb; border-left: 3px solid #3b82f6;">
+              <p style="margin: 0 0 4px 0; font-weight: 600; color: #374151;">Message:</p>
+              <p style="margin: 0; white-space: pre-wrap;">${message}</p>
+            </div>
+          </div>
+          <div style="margin: 24px 0; padding: 16px; background: #eff6ff; border-radius: 8px;">
+            <p style="margin: 0 0 8px 0;">Reply to this email to respond directly to ${name}.</p>
+            <a href="https://proppulse-an0x.polsia.app" style="display: inline-block; padding: 10px 20px; background: #3b82f6; color: white; text-decoration: none; border-radius: 6px; margin-top: 8px;">View All Leads</a>
+          </div>
+        </div>
+      `;
+
+      await fetch('https://polsia.com/api/proxy/email/send', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${process.env.POLSIA_API_KEY}`
+        },
+        body: JSON.stringify({
+          to: listing.owner_email,
+          subject: `New Inquiry: ${listing.address}`,
+          body: emailBody,
+          html: emailHtml,
+          transactional: true
+        })
+      });
+    } catch (emailError) {
+      console.error('Failed to send email notification:', emailError);
+      // Don't fail the inquiry if email fails
+    }
+
+    res.json({
+      success: true,
+      inquiry,
+      message: 'Inquiry submitted successfully'
+    });
+  } catch (error) {
+    console.error('Submit inquiry error:', error);
+    res.status(500).json({
+      error: 'Failed to submit inquiry',
+      details: error.message
+    });
+  }
+});
+
+// Get all inquiries/leads for authenticated user (My Leads)
+router.get('/leads/mine', requireAuth, async (req, res) => {
+  const userId = req.user.id;
+
+  try {
+    const result = await pool.query(`
+      SELECT
+        i.*,
+        l.address,
+        l.city,
+        l.state,
+        l.listing_type,
+        l.price
+      FROM inquiries i
+      JOIN listings l ON i.listing_id = l.id
+      WHERE i.listing_owner_id = $1
+      ORDER BY i.created_at DESC
+    `, [userId]);
+
+    res.json({ leads: result.rows });
+  } catch (error) {
+    console.error('Get leads error:', error);
+    res.status(500).json({ error: 'Failed to fetch leads' });
+  }
+});
+
+// Update lead status
+router.patch('/leads/:id/status', requireAuth, async (req, res) => {
+  const inquiryId = req.params.id;
+  const userId = req.user.id;
+  const { status, notes } = req.body;
+
+  const validStatuses = ['new', 'contacted', 'follow_up', 'archived'];
+  if (!validStatuses.includes(status)) {
+    return res.status(400).json({
+      error: 'Invalid status. Must be one of: ' + validStatuses.join(', ')
+    });
+  }
+
+  try {
+    // Verify ownership
+    const inquiry = await pool.query(
+      `SELECT listing_owner_id FROM inquiries WHERE id = $1`,
+      [inquiryId]
+    );
+
+    if (inquiry.rows.length === 0) {
+      return res.status(404).json({ error: 'Inquiry not found' });
+    }
+
+    if (inquiry.rows[0].listing_owner_id !== userId) {
+      return res.status(403).json({ error: 'Not authorized' });
+    }
+
+    // Update status
+    const updateResult = await pool.query(
+      `UPDATE inquiries
+       SET status = $1, notes = COALESCE($2, notes), updated_at = NOW()
+       WHERE id = $3
+       RETURNING *`,
+      [status, notes, inquiryId]
+    );
+
+    res.json({
+      success: true,
+      inquiry: updateResult.rows[0],
+      message: 'Lead status updated'
+    });
+  } catch (error) {
+    console.error('Update lead status error:', error);
+    res.status(500).json({ error: 'Failed to update lead status' });
+  }
+});
+
 module.exports = router;

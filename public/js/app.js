@@ -709,23 +709,23 @@ function renderDemoPropertyView() {
   `;
 }
 
-// Step 2: Competitor comparison
+// Step 2: Competitor comparison - ENHANCED
 function renderDemoCompetitorView() {
   return `
     <div>
       <div class="mb-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-sm text-brand-500 mb-3">
-          <span class="w-2 h-2 rounded-full bg-brand-500 pulse-dot"></span>
-          Competitive Intel
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-sm text-amber-500 mb-3">
+          <span class="w-2 h-2 rounded-full bg-amber-500 pulse-dot"></span>
+          🔥 Competitive Intel
         </div>
-        <h2 class="font-display text-2xl md:text-3xl font-bold mb-2">See Your Competitors' Properties</h2>
-        <p class="text-gray-400">Compare your business to competitors in the same building or neighborhood. Track their leases, expansions, and moves.</p>
+        <h2 class="font-display text-2xl md:text-3xl font-bold mb-2">Spy on Your Competition (Legally)</h2>
+        <p class="text-gray-400">See exactly what your competitors are paying, when their leases expire, and how their revenue compares to yours. Real intel that gives you negotiating power.</p>
       </div>
 
       <div class="glass rounded-2xl p-4 md:p-6">
         <div class="text-center mb-4">
-          <div class="text-sm text-gray-500 mb-1">Comparison: Restaurant Row, Hell's Kitchen</div>
-          <h3 class="font-display text-lg font-bold">Your Restaurant vs. Pizza Palace Next Door</h3>
+          <div class="text-sm text-gray-500 mb-1">📍 Restaurant Row, Hell's Kitchen, NYC</div>
+          <h3 class="font-display text-xl font-bold">Your Restaurant vs. Pizza Palace Next Door</h3>
         </div>
 
         <div class="grid md:grid-cols-2 gap-4">

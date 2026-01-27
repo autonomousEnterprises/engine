@@ -618,24 +618,42 @@ async function renderDashboard() {
         </div>
       </div>
 
-      <div class="grid lg:grid-cols-2 gap-6">
+      <div class="grid lg:grid-cols-3 gap-6 mb-6">
+        <!-- My Listings Summary -->
+        <div class="glass rounded-2xl p-6">
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="font-display font-semibold text-lg">My Listings</h2>
+            <button onclick="navigate('my-listings')" class="text-brand-500 text-sm hover:underline">View all</button>
+          </div>
+          <div id="dashboard-listings">Loading...</div>
+        </div>
+
+        <!-- My Leads Summary -->
+        <div class="glass rounded-2xl p-6">
+          <div class="flex justify-between items-center mb-4">
+            <h2 class="font-display font-semibold text-lg">My Leads</h2>
+            <button onclick="navigate('my-leads')" class="text-brand-500 text-sm hover:underline">View all</button>
+          </div>
+          <div id="dashboard-leads">Loading...</div>
+        </div>
+
         <!-- Recent Alerts -->
         <div class="glass rounded-2xl p-6">
           <div class="flex justify-between items-center mb-4">
             <h2 class="font-display font-semibold text-lg">Recent Alerts</h2>
             <button onclick="navigate('alerts')" class="text-brand-500 text-sm hover:underline">View all</button>
           </div>
-          ${data.recent_alerts.length === 0 
-            ? '<p class="text-gray-500">No alerts yet. Track a property to get started.</p>'
-            : data.recent_alerts.map(alert => `
+          ${data.recent_alerts.length === 0
+            ? '<p class="text-gray-500 text-sm">No alerts yet. Track a property to get started.</p>'
+            : data.recent_alerts.slice(0, 3).map(alert => `
               <div class="border-b border-white/5 py-3 last:border-0">
                 <div class="flex items-start gap-3">
                   <div class="w-8 h-8 rounded-lg ${getAlertColor(alert.alert_type)} flex items-center justify-center flex-shrink-0 mt-0.5">
                     ${getAlertIcon(alert.alert_type)}
                   </div>
                   <div class="flex-1 min-w-0">
-                    <div class="font-medium">${alert.title}</div>
-                    <div class="text-sm text-gray-400 truncate">${alert.address}, ${alert.city}</div>
+                    <div class="font-medium text-sm">${alert.title}</div>
+                    <div class="text-xs text-gray-400 truncate">${alert.address}, ${alert.city}</div>
                     <div class="text-xs text-gray-500 mt-1">${formatDate(alert.created_at)}</div>
                   </div>
                 </div>
@@ -643,7 +661,9 @@ async function renderDashboard() {
             `).join('')
           }
         </div>
+      </div>
 
+      <div class="grid lg:grid-cols-2 gap-6">
         <!-- Recent Transactions -->
         <div class="glass rounded-2xl p-6">
           <h2 class="font-display font-semibold text-lg mb-4">Recent Transactions</h2>
@@ -665,7 +685,114 @@ async function renderDashboard() {
             `).join('')
           }
         </div>
+
+        <!-- Quick Actions -->
+        <div class="glass rounded-2xl p-6">
+          <h2 class="font-display font-semibold text-lg mb-4">Quick Actions</h2>
+          <div class="space-y-3">
+            <button onclick="navigate('create-listing')" class="w-full btn-primary py-3 rounded-lg font-medium flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+              </svg>
+              Create New Listing
+            </button>
+            <button onclick="showTrackModal()" class="w-full glass py-3 rounded-lg font-medium hover:bg-white/5 transition flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+              Track Property
+            </button>
+            <button onclick="navigate('marketplace')" class="w-full glass py-3 rounded-lg font-medium hover:bg-white/5 transition flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+              Browse Marketplace
+            </button>
+          </div>
+        </div>
       </div>
+    `;
+
+    // Load listings and leads summaries
+    loadDashboardListingsAndLeads();
+  } catch (error) {
+    document.getElementById('dashboard-content').innerHTML = `
+      <div class="glass rounded-xl p-8 text-center">
+        <p class="text-red-400">Failed to load dashboard. Please try again.</p>
+      </div>
+    `;
+  }
+}
+
+// Load listings and leads for dashboard
+async function loadDashboardListingsAndLeads() {
+  // Load listings
+  try {
+    const res = await fetch('/api/listings/user/mine');
+    const data = await res.json();
+    const listingsContainer = document.getElementById('dashboard-listings');
+
+    if (data.listings.length === 0) {
+      listingsContainer.innerHTML = '<p class="text-gray-500 text-sm">No listings yet. <button onclick="navigate(\'create-listing\')" class="text-brand-500 hover:underline">Create one</button></p>';
+    } else {
+      listingsContainer.innerHTML = `
+        <div class="space-y-3">
+          ${data.listings.slice(0, 3).map(listing => `
+            <div class="border-b border-white/5 py-2 last:border-0">
+              <div class="flex justify-between items-start">
+                <div class="flex-1 min-w-0">
+                  <div class="font-medium text-sm truncate">${listing.address}</div>
+                  <div class="text-xs text-gray-400">${listing.city || ''}</div>
+                </div>
+                <span class="text-xs px-2 py-1 rounded ${listing.status === 'active' ? 'bg-green-500/20 text-green-400' : 'bg-gray-500/20 text-gray-400'} ml-2 flex-shrink-0">${listing.status}</span>
+              </div>
+            </div>
+          `).join('')}
+          ${data.listings.length > 3 ? `<div class="text-xs text-gray-500 text-center pt-2">+${data.listings.length - 3} more</div>` : ''}
+        </div>
+      `;
+    }
+  } catch (error) {
+    document.getElementById('dashboard-listings').innerHTML = '<p class="text-red-400 text-sm">Failed to load listings</p>';
+  }
+
+  // Load leads
+  try {
+    const res = await fetch('/api/listings/leads/mine');
+    const data = await res.json();
+    const leadsContainer = document.getElementById('dashboard-leads');
+
+    if (data.leads.length === 0) {
+      leadsContainer.innerHTML = '<p class="text-gray-500 text-sm">No leads yet. Create listings to start receiving inquiries.</p>';
+    } else {
+      const newLeads = data.leads.filter(l => l.status === 'new').length;
+      leadsContainer.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between p-3 rounded-lg bg-brand-500/10 border border-brand-500/20">
+            <div>
+              <div class="text-2xl font-display font-bold text-brand-500">${newLeads}</div>
+              <div class="text-xs text-gray-400">New Inquiries</div>
+            </div>
+            <svg class="w-8 h-8 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          ${data.leads.slice(0, 2).map(lead => `
+            <div class="border-b border-white/5 py-2 last:border-0">
+              <div class="font-medium text-sm">${lead.name}</div>
+              <div class="text-xs text-gray-400 truncate">${lead.address}</div>
+              <div class="text-xs text-gray-500 mt-1">${formatDate(lead.created_at)}</div>
+            </div>
+          `).join('')}
+          ${data.leads.length > 2 ? `<div class="text-xs text-gray-500 text-center pt-2">+${data.leads.length - 2} more</div>` : ''}
+        </div>
+      `;
+    }
+  } catch (error) {
+    document.getElementById('dashboard-leads').innerHTML = '<p class="text-red-400 text-sm">Failed to load leads</p>';
+  }
+}
     `;
   } catch (error) {
     document.getElementById('dashboard-content').innerHTML = `

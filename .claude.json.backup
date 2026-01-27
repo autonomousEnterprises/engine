@@ -122,6 +122,25 @@
         "008_add_company_to_users.js"
       ],
       "exampleFilesGeneratedAt": 1769514463252
+    },
+    "/tmp/polsia-workspaces/company-967/agent-30/exec-33198/proppulse": {
+      "allowedTools": [],
+      "mcpContextUris": [],
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "hasTrustDialogAccepted": false,
+      "projectOnboardingSeenCount": 0,
+      "hasClaudeMdExternalIncludesApproved": false,
+      "hasClaudeMdExternalIncludesWarningShown": false,
+      "exampleFiles": [
+        "app.js",
+        "server.js",
+        "properties.js",
+        "research-agent.js",
+        "scheduler.js"
+      ],
+      "exampleFilesGeneratedAt": 1769514808960
     }
   }
 }

@@ -92,6 +92,12 @@ function render() {
       case 'search':
         renderSearch();
         break;
+      case 'create-listing':
+        renderCreateListing();
+        break;
+      case 'listing-success':
+        renderListingSuccess();
+        break;
       default:
         renderDashboard();
     }
@@ -1824,6 +1830,348 @@ function escapeHtml(text) {
   const div = document.createElement('div');
   div.textContent = text;
   return div.innerHTML;
+}
+
+// ============== CREATE LISTING ==============
+function renderCreateListing() {
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    <div class="min-h-screen">
+      ${renderNav()}
+      <div class="max-w-4xl mx-auto px-6 py-12">
+        <div class="mb-8">
+          <button onclick="navigate('dashboard')" class="text-gray-400 hover:text-white flex items-center gap-2 mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+            </svg>
+            Back to Dashboard
+          </button>
+          <h1 class="font-display text-4xl font-bold mb-2">Create Listing</h1>
+          <p class="text-gray-400">List your commercial property for sale or lease</p>
+        </div>
+
+        <form id="listing-form" onsubmit="handleCreateListing(event)" class="space-y-8">
+          <!-- Property Details -->
+          <div class="glass rounded-2xl p-6">
+            <h2 class="font-display text-xl font-semibold mb-4">Property Details</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="md:col-span-2">
+                <label class="block text-sm text-gray-400 mb-2">Address *</label>
+                <input type="text" name="address" required
+                       class="w-full px-4 py-3 rounded-lg input-dark text-white"
+                       placeholder="123 Main St">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-2">City</label>
+                <input type="text" name="city"
+                       class="w-full px-4 py-3 rounded-lg input-dark text-white"
+                       placeholder="San Francisco">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-2">State</label>
+                <input type="text" name="state"
+                       class="w-full px-4 py-3 rounded-lg input-dark text-white"
+                       placeholder="CA">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-2">ZIP Code</label>
+                <input type="text" name="zip"
+                       class="w-full px-4 py-3 rounded-lg input-dark text-white"
+                       placeholder="94105">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-2">Square Feet</label>
+                <input type="number" name="square_feet"
+                       class="w-full px-4 py-3 rounded-lg input-dark text-white"
+                       placeholder="5000">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-2">Lot Size (acres)</label>
+                <input type="number" step="0.01" name="lot_size"
+                       class="w-full px-4 py-3 rounded-lg input-dark text-white"
+                       placeholder="0.5">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-2">Zoning</label>
+                <input type="text" name="zoning"
+                       class="w-full px-4 py-3 rounded-lg input-dark text-white"
+                       placeholder="C-3">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-2">Year Built</label>
+                <input type="number" name="year_built"
+                       class="w-full px-4 py-3 rounded-lg input-dark text-white"
+                       placeholder="1995">
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-sm text-gray-400 mb-2">Description</label>
+                <textarea name="description" rows="4"
+                          class="w-full px-4 py-3 rounded-lg input-dark text-white"
+                          placeholder="Describe the property, key features, amenities..."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Listing Type & Pricing -->
+          <div class="glass rounded-2xl p-6">
+            <h2 class="font-display text-xl font-semibold mb-4">Listing Details</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm text-gray-400 mb-2">Listing Type *</label>
+                <select name="listing_type" required onchange="handleListingTypeChange()"
+                        class="w-full px-4 py-3 rounded-lg input-dark text-white">
+                  <option value="for_sale">For Sale</option>
+                  <option value="for_lease">For Lease</option>
+                </select>
+              </div>
+              <div id="price-field">
+                <label class="block text-sm text-gray-400 mb-2">Price ($)</label>
+                <input type="number" name="price" step="0.01"
+                       class="w-full px-4 py-3 rounded-lg input-dark text-white"
+                       placeholder="1500000">
+              </div>
+              <div id="lease-terms-field" style="display: none;" class="md:col-span-2">
+                <label class="block text-sm text-gray-400 mb-2">Lease Terms</label>
+                <textarea name="lease_terms" rows="3"
+                          class="w-full px-4 py-3 rounded-lg input-dark text-white"
+                          placeholder="Monthly rent, term length, escalations, etc."></textarea>
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-2">Availability Date</label>
+                <input type="date" name="availability_date"
+                       class="w-full px-4 py-3 rounded-lg input-dark text-white">
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="glass rounded-2xl p-6">
+            <h2 class="font-display text-xl font-semibold mb-4">Contact Information</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm text-gray-400 mb-2">Contact Name</label>
+                <input type="text" name="contact_name"
+                       class="w-full px-4 py-3 rounded-lg input-dark text-white"
+                       placeholder="John Smith">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-2">Email</label>
+                <input type="email" name="contact_email"
+                       class="w-full px-4 py-3 rounded-lg input-dark text-white"
+                       placeholder="john@company.com">
+              </div>
+              <div>
+                <label class="block text-sm text-gray-400 mb-2">Phone</label>
+                <input type="tel" name="contact_phone"
+                       class="w-full px-4 py-3 rounded-lg input-dark text-white"
+                       placeholder="(415) 555-0100">
+              </div>
+            </div>
+          </div>
+
+          <!-- Photos Upload -->
+          <div class="glass rounded-2xl p-6">
+            <h2 class="font-display text-xl font-semibold mb-4">Property Photos</h2>
+            <p class="text-sm text-gray-400 mb-4">Upload up to 20 photos (JPEG, PNG, max 20MB each)</p>
+            <input type="file" name="photos" multiple accept="image/jpeg,image/png,image/webp"
+                   id="photos-input" class="hidden" onchange="handlePhotoPreview(event)">
+            <button type="button" onclick="document.getElementById('photos-input').click()"
+                    class="w-full px-4 py-8 rounded-lg input-dark hover:border-brand-500 transition flex flex-col items-center justify-center gap-2">
+              <svg class="w-12 h-12 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+              </svg>
+              <span class="text-gray-400">Click to upload photos</span>
+            </button>
+            <div id="photo-previews" class="grid grid-cols-3 md:grid-cols-4 gap-4 mt-4"></div>
+          </div>
+
+          <!-- Floorplans Upload -->
+          <div class="glass rounded-2xl p-6">
+            <h2 class="font-display text-xl font-semibold mb-4">Floorplans / Building Layout</h2>
+            <p class="text-sm text-gray-400 mb-4">Upload floorplans or building diagrams (up to 10 files)</p>
+            <input type="file" name="floorplans" multiple accept="image/*,application/pdf"
+                   id="floorplans-input" class="hidden" onchange="handleFloorplanPreview(event)">
+            <button type="button" onclick="document.getElementById('floorplans-input').click()"
+                    class="w-full px-4 py-8 rounded-lg input-dark hover:border-brand-500 transition flex flex-col items-center justify-center gap-2">
+              <svg class="w-12 h-12 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+              <span class="text-gray-400">Click to upload floorplans</span>
+            </button>
+            <div id="floorplan-previews" class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-4"></div>
+          </div>
+
+          <!-- Submit -->
+          <div class="flex gap-4">
+            <button type="button" onclick="navigate('dashboard')"
+                    class="px-6 py-3 rounded-lg glass hover:bg-white/5 transition">
+              Cancel
+            </button>
+            <button type="submit"
+                    class="flex-1 btn-primary py-3 rounded-lg font-semibold flex items-center justify-center gap-2">
+              <span id="submit-text">Create Listing</span>
+              <svg id="submit-spinner" class="hidden animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div id="listing-error" class="text-red-400 text-sm hidden"></div>
+        </form>
+      </div>
+    </div>
+  `;
+}
+
+function handleListingTypeChange() {
+  const listingType = document.querySelector('[name="listing_type"]').value;
+  const leaseTermsField = document.getElementById('lease-terms-field');
+
+  if (listingType === 'for_lease') {
+    leaseTermsField.style.display = 'block';
+  } else {
+    leaseTermsField.style.display = 'none';
+  }
+}
+
+function handlePhotoPreview(event) {
+  const files = Array.from(event.target.files);
+  const container = document.getElementById('photo-previews');
+  container.innerHTML = '';
+
+  files.forEach((file, index) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const div = document.createElement('div');
+      div.className = 'relative group';
+      div.innerHTML = `
+        <img src="${e.target.result}" class="w-full h-24 object-cover rounded-lg">
+        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center rounded-lg">
+          <span class="text-xs text-white">${file.name}</span>
+        </div>
+      `;
+      container.appendChild(div);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function handleFloorplanPreview(event) {
+  const files = Array.from(event.target.files);
+  const container = document.getElementById('floorplan-previews');
+  container.innerHTML = '';
+
+  files.forEach((file) => {
+    const div = document.createElement('div');
+    div.className = 'glass rounded-lg p-4 flex items-center gap-3';
+    div.innerHTML = `
+      <svg class="w-8 h-8 text-brand-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+      </svg>
+      <div class="flex-1 min-w-0">
+        <p class="text-sm text-white truncate">${file.name}</p>
+        <p class="text-xs text-gray-500">${(file.size / 1024 / 1024).toFixed(2)} MB</p>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+async function handleCreateListing(event) {
+  event.preventDefault();
+
+  const submitBtn = event.target.querySelector('[type="submit"]');
+  const submitText = document.getElementById('submit-text');
+  const submitSpinner = document.getElementById('submit-spinner');
+  const errorDiv = document.getElementById('listing-error');
+
+  // Show loading state
+  submitBtn.disabled = true;
+  submitText.classList.add('hidden');
+  submitSpinner.classList.remove('hidden');
+  errorDiv.classList.add('hidden');
+
+  try {
+    const formData = new FormData(event.target);
+
+    // Add photo files
+    const photoInput = document.getElementById('photos-input');
+    if (photoInput.files.length > 0) {
+      Array.from(photoInput.files).forEach(file => {
+        formData.append('photos', file);
+      });
+    }
+
+    // Add floorplan files
+    const floorplanInput = document.getElementById('floorplans-input');
+    if (floorplanInput.files.length > 0) {
+      Array.from(floorplanInput.files).forEach(file => {
+        formData.append('floorplans', file);
+      });
+    }
+
+    const response = await fetch('/api/listings', {
+      method: 'POST',
+      body: formData
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'Failed to create listing');
+    }
+
+    // Store listing ID and navigate to success page
+    window.currentListingId = data.listing.id;
+    navigate('listing-success');
+
+  } catch (error) {
+    console.error('Create listing error:', error);
+    errorDiv.textContent = error.message;
+    errorDiv.classList.remove('hidden');
+
+    // Reset button state
+    submitBtn.disabled = false;
+    submitText.classList.remove('hidden');
+    submitSpinner.classList.add('hidden');
+  }
+}
+
+function renderListingSuccess() {
+  const listingId = window.currentListingId;
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    <div class="min-h-screen flex items-center justify-center p-6">
+      <div class="max-w-2xl w-full text-center">
+        <div class="glass rounded-3xl p-12">
+          <div class="w-20 h-20 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-6">
+            <svg class="w-10 h-10 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <h1 class="font-display text-4xl font-bold mb-4">Listing Created!</h1>
+          <p class="text-xl text-gray-400 mb-8">
+            Your property listing has been published successfully.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <button onclick="window.open('https://proppulse-an0x.polsia.app/listings/${listingId}', '_blank')"
+                    class="btn-primary px-6 py-3 rounded-lg font-semibold flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+              </svg>
+              View Listing
+            </button>
+            <button onclick="navigate('dashboard')"
+                    class="px-6 py-3 rounded-lg glass hover:bg-white/5 transition font-semibold">
+              Back to Dashboard
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 // Initialize

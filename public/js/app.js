@@ -116,6 +116,15 @@ function render() {
       case 'saved-searches':
         renderSavedSearches();
         break;
+      case 'broker-profile':
+        renderBrokerProfile();
+        break;
+      case 'edit-profile':
+        renderEditProfile();
+        break;
+      case 'messages':
+        renderMessages();
+        break;
       default:
         renderDashboard();
     }
@@ -826,8 +835,13 @@ function renderNav() {
             <button onclick="navigate('marketplace')" class="text-sm ${currentPage === 'marketplace' || currentPage === 'listing-detail' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">Marketplace</button>
             <button onclick="navigate('my-listings')" class="text-sm ${currentPage === 'my-listings' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">My Listings</button>
             <button onclick="navigate('my-leads')" class="text-sm ${currentPage === 'my-leads' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">My Leads</button>
+            <button onclick="navigate('messages')" class="text-sm ${currentPage === 'messages' ? 'text-white' : 'text-gray-400 hover:text-white'} transition flex items-center gap-1">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+              </svg>
+              Messages
+            </button>
             <button onclick="navigate('saved-searches')" class="text-sm ${currentPage === 'saved-searches' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">Saved Searches</button>
-            <button onclick="navigate('alerts')" class="text-sm ${currentPage === 'alerts' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">Alerts</button>
             <button onclick="navigate('search')" class="text-sm ${currentPage === 'search' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">Search</button>
           </div>
         </div>
@@ -838,7 +852,12 @@ function renderNav() {
             </svg>
             Create Listing
           </button>
-          <span class="text-sm text-gray-400">${currentUser.email}</span>
+          <button onclick="viewBrokerProfile(${currentUser.id})" class="text-sm text-gray-400 hover:text-white transition flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+            </svg>
+            My Profile
+          </button>
           <button onclick="handleLogout()" class="text-sm text-gray-400 hover:text-white transition">Sign Out</button>
         </div>
       </div>

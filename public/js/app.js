@@ -3270,6 +3270,269 @@ function saveListing(listingId) {
   alert('Listing saved! (Feature coming soon)');
 }
 
+// ============== SAVED SEARCHES ==============
+async function renderSavedSearches() {
+  const app = document.getElementById('app');
+  app.innerHTML = `
+    ${renderNav()}
+    <div class="max-w-7xl mx-auto px-6 py-8">
+      <div class="flex justify-between items-center mb-8">
+        <div>
+          <h1 class="font-display text-4xl font-bold">Saved Searches</h1>
+          <p class="text-gray-400 mt-2">Manage your saved searches and email alerts</p>
+        </div>
+      </div>
+
+      <div id="saved-searches-content">Loading...</div>
+    </div>
+  `;
+
+  loadSavedSearches();
+}
+
+async function loadSavedSearches() {
+  try {
+    const res = await fetch('/api/saved-searches');
+    const data = await res.json();
+
+    const content = document.getElementById('saved-searches-content');
+
+    if (data.saved_searches.length === 0) {
+      content.innerHTML = `
+        <div class="glass rounded-xl p-12 text-center">
+          <div class="w-16 h-16 rounded-2xl bg-gray-500/10 flex items-center justify-center mx-auto mb-4">
+            <svg class="w-8 h-8 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold mb-2">No saved searches yet</h3>
+          <p class="text-gray-400 mb-4">Save a search from the marketplace to get email alerts for new listings</p>
+          <button onclick="navigate('marketplace')" class="btn-primary px-6 py-2 rounded-lg font-medium">
+            Browse Marketplace
+          </button>
+        </div>
+      `;
+      return;
+    }
+
+    content.innerHTML = `
+      <div class="space-y-4">
+        ${data.saved_searches.map(search => renderSavedSearchCard(search)).join('')}
+      </div>
+    `;
+  } catch (error) {
+    console.error('Failed to load saved searches:', error);
+    document.getElementById('saved-searches-content').innerHTML = `
+      <div class="glass rounded-xl p-8 text-center">
+        <p class="text-red-400">Failed to load saved searches. Please try again.</p>
+      </div>
+    `;
+  }
+}
+
+function renderSavedSearchCard(search) {
+  const criteria = search.search_criteria;
+
+  // Build search description
+  const parts = [];
+  if (criteria.type) {
+    parts.push(criteria.type === 'for_sale' ? 'For Sale' : 'For Lease');
+  }
+  if (criteria.city) parts.push(criteria.city);
+  if (criteria.state) parts.push(criteria.state);
+  if (criteria.min_price || criteria.max_price) {
+    const min = criteria.min_price ? `$${formatNumber(criteria.min_price)}` : '';
+    const max = criteria.max_price ? `$${formatNumber(criteria.max_price)}` : '';
+    if (min && max) parts.push(`${min} - ${max}`);
+    else if (min) parts.push(`${min}+`);
+    else if (max) parts.push(`up to ${max}`);
+  }
+
+  const searchDesc = parts.join(' • ') || 'All properties';
+
+  const alertBadge = search.alerts_enabled
+    ? `<span class="text-xs px-2 py-1 rounded bg-green-500/20 text-green-400 flex items-center gap-1">
+         <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+           <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/>
+         </svg>
+         ${search.alert_frequency} alerts
+       </span>`
+    : `<span class="text-xs px-2 py-1 rounded bg-gray-500/20 text-gray-400">Alerts off</span>`;
+
+  return `
+    <div class="glass rounded-xl p-6">
+      <div class="flex items-start justify-between mb-4">
+        <div class="flex-1">
+          <h3 class="font-display text-xl font-semibold mb-1">${search.name}</h3>
+          <p class="text-gray-400 text-sm">${searchDesc}</p>
+        </div>
+        ${alertBadge}
+      </div>
+
+      <div class="flex items-center gap-3 text-sm">
+        <button onclick="viewSavedSearch(${search.id})" class="text-brand-500 hover:text-brand-400 font-medium">
+          View Matches
+        </button>
+        <button onclick="toggleAlerts(${search.id}, ${!search.alerts_enabled})" class="text-gray-400 hover:text-white">
+          ${search.alerts_enabled ? 'Disable Alerts' : 'Enable Alerts'}
+        </button>
+        <button onclick="editSavedSearchFrequency(${search.id}, '${search.alert_frequency}')" class="text-gray-400 hover:text-white">
+          Change Frequency
+        </button>
+        <button onclick="deleteSavedSearch(${search.id})" class="text-red-400 hover:text-red-300 ml-auto">
+          Delete
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+async function viewSavedSearch(searchId) {
+  try {
+    const res = await fetch(`/api/saved-searches/${searchId}/matches`);
+    const data = await res.json();
+
+    // Navigate to marketplace with the criteria pre-filled
+    const criteria = data.saved_search.search_criteria;
+    navigate('marketplace');
+
+    // Wait for marketplace to render, then apply filters
+    setTimeout(() => {
+      if (criteria.type) document.getElementById('filter-type').value = criteria.type;
+      if (criteria.city) document.getElementById('filter-city').value = criteria.city;
+      if (criteria.state) document.getElementById('filter-state').value = criteria.state;
+      if (criteria.max_price) document.getElementById('filter-max-price').value = criteria.max_price;
+      filterMarketplace();
+    }, 100);
+  } catch (error) {
+    console.error('Failed to view saved search:', error);
+    alert('Failed to load search. Please try again.');
+  }
+}
+
+async function toggleAlerts(searchId, enabled) {
+  try {
+    const res = await fetch(`/api/saved-searches/${searchId}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ alerts_enabled: enabled })
+    });
+
+    const data = await res.json();
+    if (data.success) {
+      loadSavedSearches();
+    } else {
+      alert('Failed to update alerts');
+    }
+  } catch (error) {
+    console.error('Failed to toggle alerts:', error);
+    alert('Failed to update alerts. Please try again.');
+  }
+}
+
+async function editSavedSearchFrequency(searchId, currentFrequency) {
+  const frequency = prompt(
+    'Email alert frequency:\n\nEnter "daily", "weekly", or "never"',
+    currentFrequency
+  );
+
+  if (!frequency) return;
+
+  const validFrequencies = ['daily', 'weekly', 'never'];
+  if (!validFrequencies.includes(frequency.toLowerCase())) {
+    alert('Invalid frequency. Please enter "daily", "weekly", or "never"');
+    return;
+  }
+
+  try {
+    const res = await fetch(`/api/saved-searches/${searchId}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ alert_frequency: frequency.toLowerCase() })
+    });
+
+    const data = await res.json();
+    if (data.success) {
+      loadSavedSearches();
+    } else {
+      alert('Failed to update frequency');
+    }
+  } catch (error) {
+    console.error('Failed to update frequency:', error);
+    alert('Failed to update frequency. Please try again.');
+  }
+}
+
+async function deleteSavedSearch(searchId) {
+  if (!confirm('Are you sure you want to delete this saved search?')) {
+    return;
+  }
+
+  try {
+    const res = await fetch(`/api/saved-searches/${searchId}`, {
+      method: 'DELETE'
+    });
+
+    const data = await res.json();
+    if (data.success) {
+      loadSavedSearches();
+    } else {
+      alert('Failed to delete search');
+    }
+  } catch (error) {
+    console.error('Failed to delete search:', error);
+    alert('Failed to delete search. Please try again.');
+  }
+}
+
+async function saveCurrentSearch() {
+  const type = document.getElementById('filter-type')?.value || '';
+  const city = document.getElementById('filter-city')?.value || '';
+  const state = document.getElementById('filter-state')?.value || '';
+  const maxPrice = document.getElementById('filter-max-price')?.value || '';
+
+  // Build search name
+  const parts = [];
+  if (type) parts.push(type === 'for_sale' ? 'For Sale' : 'For Lease');
+  if (city) parts.push(city);
+  if (state) parts.push(state);
+
+  const defaultName = parts.length > 0 ? parts.join(' in ') : 'All Properties';
+  const name = prompt('Name this saved search:', defaultName);
+
+  if (!name) return;
+
+  const criteria = {};
+  if (type) criteria.type = type;
+  if (city) criteria.city = city;
+  if (state) criteria.state = state;
+  if (maxPrice) criteria.max_price = maxPrice;
+
+  try {
+    const res = await fetch('/api/saved-searches', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name,
+        search_criteria: criteria,
+        alert_frequency: 'daily',
+        alerts_enabled: true
+      })
+    });
+
+    const data = await res.json();
+    if (data.success) {
+      alert('Search saved! You\'ll receive daily email alerts for new matching listings.');
+      trackEvent('saved_search_created', { name, criteria });
+    } else {
+      alert('Failed to save search: ' + (data.error || 'Unknown error'));
+    }
+  } catch (error) {
+    console.error('Failed to save search:', error);
+    alert('Failed to save search. Please try again.');
+  }
+}
+
 // Initialize
 init();
 initChatWidget();

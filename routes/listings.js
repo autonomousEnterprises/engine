@@ -157,42 +157,53 @@ router.post('/', requireAuth, upload.fields([
   }
 });
 
-// Get all listings (public)
+// Get all listings (public) - includes broker info
 router.get('/', async (req, res) => {
   const { type, city, state, min_price, max_price, limit = 50 } = req.query;
 
   try {
-    let query = `SELECT * FROM listings WHERE status = 'active'`;
+    let query = `
+      SELECT
+        l.*,
+        u.name as broker_name,
+        u.email as broker_email,
+        u.phone as broker_phone,
+        u.company as broker_company,
+        u.photo_url as broker_photo
+      FROM listings l
+      JOIN users u ON l.user_id = u.id
+      WHERE l.status = 'active'
+    `;
     const params = [];
     let paramIndex = 1;
 
     if (type) {
-      query += ` AND listing_type = $${paramIndex}`;
+      query += ` AND l.listing_type = $${paramIndex}`;
       params.push(type);
       paramIndex++;
     }
     if (city) {
-      query += ` AND LOWER(city) = $${paramIndex}`;
+      query += ` AND LOWER(l.city) = $${paramIndex}`;
       params.push(city.toLowerCase());
       paramIndex++;
     }
     if (state) {
-      query += ` AND LOWER(state) = $${paramIndex}`;
+      query += ` AND LOWER(l.state) = $${paramIndex}`;
       params.push(state.toLowerCase());
       paramIndex++;
     }
     if (min_price) {
-      query += ` AND price >= $${paramIndex}`;
+      query += ` AND l.price >= $${paramIndex}`;
       params.push(parseFloat(min_price));
       paramIndex++;
     }
     if (max_price) {
-      query += ` AND price <= $${paramIndex}`;
+      query += ` AND l.price <= $${paramIndex}`;
       params.push(parseFloat(max_price));
       paramIndex++;
     }
 
-    query += ` ORDER BY created_at DESC LIMIT $${paramIndex}`;
+    query += ` ORDER BY l.created_at DESC LIMIT $${paramIndex}`;
     params.push(parseInt(limit));
 
     const result = await pool.query(query, params);
@@ -203,13 +214,25 @@ router.get('/', async (req, res) => {
   }
 });
 
-// Get a single listing
+// Get a single listing - includes broker info
 router.get('/:id', async (req, res) => {
   const listingId = req.params.id;
 
   try {
     const result = await pool.query(
-      `SELECT * FROM listings WHERE id = $1`,
+      `SELECT
+        l.*,
+        u.name as broker_name,
+        u.email as broker_email,
+        u.phone as broker_phone,
+        u.company as broker_company,
+        u.photo_url as broker_photo,
+        u.bio as broker_bio,
+        u.license_number as broker_license,
+        u.specialties as broker_specialties
+      FROM listings l
+      JOIN users u ON l.user_id = u.id
+      WHERE l.id = $1`,
       [listingId]
     );
 

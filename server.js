@@ -54,6 +54,14 @@ app.use('/api/payments', paymentRoutes);
 const savedSearchRoutes = require('./routes/saved-searches');
 app.use('/api/saved-searches', savedSearchRoutes);
 
+// Broker routes
+const brokerRoutes = require('./routes/brokers');
+app.use('/api/brokers', brokerRoutes);
+
+// Message routes
+const messageRoutes = require('./routes/messages');
+app.use('/api/messages', messageRoutes);
+
 // Schedule daily property research at 6 AM
 cron.schedule('0 6 * * *', async () => {
   console.log('[Propertip] Running scheduled property research...');

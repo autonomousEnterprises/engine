@@ -113,6 +113,9 @@ function render() {
       case 'my-leads':
         renderMyLeads();
         break;
+      case 'saved-searches':
+        renderSavedSearches();
+        break;
       default:
         renderDashboard();
     }
@@ -823,6 +826,7 @@ function renderNav() {
             <button onclick="navigate('marketplace')" class="text-sm ${currentPage === 'marketplace' || currentPage === 'listing-detail' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">Marketplace</button>
             <button onclick="navigate('my-listings')" class="text-sm ${currentPage === 'my-listings' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">My Listings</button>
             <button onclick="navigate('my-leads')" class="text-sm ${currentPage === 'my-leads' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">My Leads</button>
+            <button onclick="navigate('saved-searches')" class="text-sm ${currentPage === 'saved-searches' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">Saved Searches</button>
             <button onclick="navigate('alerts')" class="text-sm ${currentPage === 'alerts' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">Alerts</button>
             <button onclick="navigate('search')" class="text-sm ${currentPage === 'search' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">Search</button>
           </div>
@@ -2772,7 +2776,7 @@ async function renderMarketplace() {
       </div>
 
       <!-- Filters -->
-      <div class="glass rounded-xl p-6 mb-8">
+      <div class="glass rounded-xl p-6 mb-6">
         <div class="grid md:grid-cols-4 gap-4">
           <div>
             <label class="block text-sm text-gray-400 mb-2">Type</label>
@@ -2801,6 +2805,16 @@ async function renderMarketplace() {
                    onkeyup="filterMarketplace()">
           </div>
         </div>
+      </div>
+
+      <!-- Save Search Button -->
+      <div class="flex justify-end mb-6">
+        <button onclick="saveCurrentSearch()" class="flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-500/10 text-brand-500 hover:bg-brand-500/20 transition font-medium">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+          </svg>
+          Save This Search
+        </button>
       </div>
 
       <div id="marketplace-content">Loading...</div>

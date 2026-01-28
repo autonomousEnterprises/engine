@@ -1,12 +1,18 @@
 {
   "version": 1,
-  "lastComputedDate": "2026-01-26",
+  "lastComputedDate": "2026-01-27",
   "dailyActivity": [
     {
       "date": "2026-01-22",
       "messageCount": 178,
       "sessionCount": 3,
       "toolCallCount": 58
+    },
+    {
+      "date": "2026-01-27",
+      "messageCount": 1046,
+      "sessionCount": 11,
+      "toolCallCount": 355
     }
   ],
   "dailyModelTokens": [
@@ -15,31 +21,53 @@
       "tokensByModel": {
         "claude-opus-4-5-20251101": 10711
       }
+    },
+    {
+      "date": "2026-01-27",
+      "tokensByModel": {
+        "claude-opus-4-5-20251101": 6806,
+        "claude-sonnet-4-5-20250929": 194735
+      }
     }
   ],
   "modelUsage": {
     "claude-opus-4-5-20251101": {
-      "inputTokens": 5360,
-      "outputTokens": 5351,
-      "cacheReadInputTokens": 6800791,
-      "cacheCreationInputTokens": 743751,
+      "inputTokens": 8702,
+      "outputTokens": 8815,
+      "cacheReadInputTokens": 10172407,
+      "cacheCreationInputTokens": 1004299,
+      "webSearchRequests": 0,
+      "costUSD": 0,
+      "contextWindow": 0,
+      "maxOutputTokens": 0
+    },
+    "claude-sonnet-4-5-20250929": {
+      "inputTokens": 99141,
+      "outputTokens": 95594,
+      "cacheReadInputTokens": 42502216,
+      "cacheCreationInputTokens": 2603182,
       "webSearchRequests": 0,
       "costUSD": 0,
       "contextWindow": 0,
       "maxOutputTokens": 0
     }
   },
-  "totalSessions": 3,
-  "totalMessages": 178,
+  "totalSessions": 14,
+  "totalMessages": 1224,
   "longestSession": {
-    "sessionId": "57008cfd-7ff7-483e-b87a-10758f388712",
-    "duration": 132510,
-    "messageCount": 100,
-    "timestamp": "2026-01-22T12:27:43.069Z"
+    "sessionId": "aad62ee1-321d-4f44-9e7c-a9ab25a17f07",
+    "duration": 359895,
+    "messageCount": 82,
+    "timestamp": "2026-01-27T14:05:25.212Z"
   },
   "firstSessionDate": "2026-01-22T11:11:04.058Z",
   "hourCounts": {
-    "11": 1,
-    "12": 2
+    "3": 2,
+    "11": 5,
+    "12": 3,
+    "14": 1,
+    "19": 1,
+    "20": 1,
+    "21": 1
   }
 }

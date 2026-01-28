@@ -61,6 +61,20 @@ cron.schedule('0 6 * * *', async () => {
   await runScheduledResearch();
 });
 
+// Schedule daily saved search alerts at 8 AM
+cron.schedule('0 8 * * *', async () => {
+  console.log('[PropPulse] Running daily saved search alerts...');
+  const { sendSavedSearchAlerts } = require('./services/alert-emails');
+  await sendSavedSearchAlerts('daily');
+});
+
+// Schedule weekly saved search alerts on Monday at 9 AM
+cron.schedule('0 9 * * 1', async () => {
+  console.log('[PropPulse] Running weekly saved search alerts...');
+  const { sendSavedSearchAlerts } = require('./services/alert-emails');
+  await sendSavedSearchAlerts('weekly');
+});
+
 // Serve frontend
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));

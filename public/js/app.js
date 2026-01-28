@@ -3088,89 +3088,101 @@ async function renderListingDetail() {
 
         <!-- Sidebar -->
         <div class="lg:col-span-1 space-y-6">
-          <!-- Contact Card -->
+          <!-- Broker Card -->
           <div class="glass rounded-2xl p-6 sticky top-8">
-            <h3 class="font-display text-xl font-semibold mb-4">Contact Seller</h3>
+            <h3 class="font-display text-xl font-semibold mb-4">Listing Broker</h3>
 
-            ${listing.contact_name || listing.contact_email || listing.contact_phone ? `
-              <div class="mb-6 space-y-3">
-                ${listing.contact_name ? `
-                  <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-lg bg-brand-500/20 flex items-center justify-center flex-shrink-0">
-                      <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                      </svg>
-                    </div>
-                    <div>
-                      <div class="text-xs text-gray-400">Contact</div>
-                      <div class="font-medium">${listing.contact_name}</div>
-                    </div>
-                  </div>
-                ` : ''}
-                ${listing.contact_email ? `
-                  <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-lg bg-brand-500/20 flex items-center justify-center flex-shrink-0">
-                      <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                      </svg>
-                    </div>
-                    <div>
-                      <div class="text-xs text-gray-400">Email</div>
-                      <a href="mailto:${listing.contact_email}" class="font-medium text-brand-500 hover:underline">${listing.contact_email}</a>
-                    </div>
-                  </div>
-                ` : ''}
-                ${listing.contact_phone ? `
-                  <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-lg bg-brand-500/20 flex items-center justify-center flex-shrink-0">
-                      <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
-                      </svg>
-                    </div>
-                    <div>
-                      <div class="text-xs text-gray-400">Phone</div>
-                      <a href="tel:${listing.contact_phone}" class="font-medium text-brand-500 hover:underline">${listing.contact_phone}</a>
-                    </div>
-                  </div>
-                ` : ''}
+            <div class="mb-6">
+              <div class="flex items-center gap-4 mb-4">
+                ${listing.broker_photo
+                  ? `<img src="${listing.broker_photo}" class="w-16 h-16 rounded-full object-cover cursor-pointer" onclick="viewBrokerProfile(${listing.user_id})">`
+                  : `<div class="w-16 h-16 rounded-full bg-brand-500/20 flex items-center justify-center cursor-pointer" onclick="viewBrokerProfile(${listing.user_id})">
+                       <svg class="w-8 h-8 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                       </svg>
+                     </div>`
+                }
+                <div class="flex-1">
+                  <button onclick="viewBrokerProfile(${listing.user_id})" class="font-semibold hover:text-brand-500 transition text-left">${listing.broker_name || 'Broker'}</button>
+                  ${listing.broker_company ? `<p class="text-sm text-gray-400">${listing.broker_company}</p>` : ''}
+                  ${listing.broker_license ? `<p class="text-xs text-gray-500">Lic: ${listing.broker_license}</p>` : ''}
+                </div>
               </div>
-              <div class="border-t border-white/10 pt-4"></div>
-            ` : ''}
 
-            <form onsubmit="handleContactSeller(event, ${listing.id})" class="space-y-4 mt-6">
-              <div>
-                <label class="block text-sm text-gray-400 mb-2">Your Name</label>
-                <input type="text" id="contact-name" required
-                       class="w-full px-4 py-2 rounded-lg input-dark text-white text-sm"
-                       placeholder="John Doe">
+              ${listing.broker_bio ? `<p class="text-sm text-gray-400 mb-4">${listing.broker_bio.substring(0, 150)}${listing.broker_bio.length > 150 ? '...' : ''}</p>` : ''}
+
+              <div class="space-y-3">
+                ${listing.broker_email ? `
+                  <a href="mailto:${listing.broker_email}" class="flex items-center gap-3 text-sm text-gray-400 hover:text-brand-500 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    ${listing.broker_email}
+                  </a>
+                ` : ''}
+                ${listing.broker_phone ? `
+                  <a href="tel:${listing.broker_phone}" class="flex items-center gap-3 text-sm text-gray-400 hover:text-brand-500 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                    </svg>
+                    ${listing.broker_phone}
+                  </a>
+                ` : ''}
               </div>
-              <div>
-                <label class="block text-sm text-gray-400 mb-2">Your Email</label>
-                <input type="email" id="contact-email" required
-                       class="w-full px-4 py-2 rounded-lg input-dark text-white text-sm"
-                       placeholder="you@company.com">
-              </div>
-              <div>
-                <label class="block text-sm text-gray-400 mb-2">Your Phone</label>
-                <input type="tel" id="contact-phone"
-                       class="w-full px-4 py-2 rounded-lg input-dark text-white text-sm"
-                       placeholder="(555) 123-4567">
-              </div>
-              <div>
-                <label class="block text-sm text-gray-400 mb-2">Message</label>
-                <textarea id="contact-message" rows="4" required
-                          class="w-full px-4 py-2 rounded-lg input-dark text-white text-sm resize-none"
-                          placeholder="I'm interested in this property..."></textarea>
-              </div>
-              <div id="contact-error" class="text-red-400 text-sm hidden"></div>
-              <div id="contact-success" class="text-green-400 text-sm hidden"></div>
-              <button type="submit" class="w-full btn-primary py-3 rounded-lg font-semibold flex items-center justify-center gap-2">
+            </div>
+
+            <div class="border-t border-white/10 pt-4 mb-4"></div>
+
+            <!-- Contact Buttons -->
+            ${currentUser && currentUser.id !== listing.user_id ? `
+              <button onclick="contactBroker(${listing.user_id}, ${listing.id})" class="w-full btn-primary py-3 rounded-lg font-semibold flex items-center justify-center gap-2 mb-3">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
                 </svg>
-                Send Inquiry
+                Message Broker
               </button>
-            </form>
+              <button onclick="viewBrokerProfile(${listing.user_id})" class="w-full glass px-4 py-3 rounded-lg hover:bg-white/5 transition flex items-center justify-center gap-2 text-sm">
+                View Full Profile
+              </button>
+            ` : !currentUser ? `
+              <form onsubmit="handleContactSeller(event, ${listing.id})" class="space-y-4">
+                <p class="text-sm text-gray-400 mb-3">Fill out this form to contact the broker</p>
+                <div>
+                  <label class="block text-sm text-gray-400 mb-2">Your Name</label>
+                  <input type="text" id="contact-name" required
+                         class="w-full px-4 py-2 rounded-lg input-dark text-white text-sm"
+                         placeholder="John Doe">
+                </div>
+                <div>
+                  <label class="block text-sm text-gray-400 mb-2">Your Email</label>
+                  <input type="email" id="contact-email" required
+                         class="w-full px-4 py-2 rounded-lg input-dark text-white text-sm"
+                         placeholder="you@company.com">
+                </div>
+                <div>
+                  <label class="block text-sm text-gray-400 mb-2">Your Phone</label>
+                  <input type="tel" id="contact-phone"
+                         class="w-full px-4 py-2 rounded-lg input-dark text-white text-sm"
+                         placeholder="(555) 123-4567">
+                </div>
+                <div>
+                  <label class="block text-sm text-gray-400 mb-2">Message</label>
+                  <textarea id="contact-message" rows="4" required
+                            class="w-full px-4 py-2 rounded-lg input-dark text-white text-sm resize-none"
+                            placeholder="I'm interested in this property..."></textarea>
+                </div>
+                <div id="contact-error" class="text-red-400 text-sm hidden"></div>
+                <div id="contact-success" class="text-green-400 text-sm hidden"></div>
+                <button type="submit" class="w-full btn-primary py-3 rounded-lg font-semibold flex items-center justify-center gap-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                  Send Inquiry
+                </button>
+              </form>
+            ` : `
+              <div class="text-center text-sm text-gray-400">This is your listing</div>
+            `}
 
             <!-- Share/Save -->
             <div class="mt-6 pt-6 border-t border-white/10">

@@ -245,4 +245,91 @@ router.get('/:id/matches', requireAuth, async (req, res) => {
   }
 });
 
+// Unsubscribe from email alerts (public endpoint via email link)
+router.get('/:id/unsubscribe', async (req, res) => {
+  const searchId = req.params.id;
+
+  try {
+    // Disable alerts for this search
+    const result = await pool.query(`
+      UPDATE saved_searches
+      SET alerts_enabled = false, updated_at = NOW()
+      WHERE id = $1
+      RETURNING *
+    `, [searchId]);
+
+    if (result.rows.length === 0) {
+      return res.status(404).send(`
+        <html>
+          <head><title>Not Found</title></head>
+          <body style="font-family: sans-serif; text-align: center; padding: 50px;">
+            <h1>Saved search not found</h1>
+            <p>This saved search may have been deleted.</p>
+          </body>
+        </html>
+      `);
+    }
+
+    const savedSearch = result.rows[0];
+
+    res.send(`
+      <html>
+        <head>
+          <title>Unsubscribed</title>
+          <style>
+            body {
+              font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+              background: linear-gradient(180deg, #0a0a0a 0%, #0f0f0f 100%);
+              color: white;
+              text-align: center;
+              padding: 50px 20px;
+              min-height: 100vh;
+              margin: 0;
+            }
+            .container {
+              max-width: 500px;
+              margin: 0 auto;
+              background: rgba(255, 255, 255, 0.03);
+              border: 1px solid rgba(255, 255, 255, 0.08);
+              border-radius: 12px;
+              padding: 40px;
+            }
+            h1 { color: #3b82f6; margin: 0 0 16px 0; }
+            p { color: #9ca3af; line-height: 1.6; margin: 0 0 24px 0; }
+            a {
+              display: inline-block;
+              padding: 12px 24px;
+              background: #3b82f6;
+              color: white;
+              text-decoration: none;
+              border-radius: 8px;
+              font-weight: 600;
+            }
+            a:hover { background: #2563eb; }
+          </style>
+        </head>
+        <body>
+          <div class="container">
+            <h1>✓ Alerts Disabled</h1>
+            <p>You've been unsubscribed from email alerts for "<strong>${savedSearch.name}</strong>".</p>
+            <p style="font-size: 14px;">Your saved search is still active. You can re-enable alerts anytime from your dashboard.</p>
+            <a href="https://proppulse-an0x.polsia.app">Back to PropPulse</a>
+          </div>
+        </body>
+      </html>
+    `);
+  } catch (error) {
+    console.error('Unsubscribe error:', error);
+    res.status(500).send(`
+      <html>
+        <head><title>Error</title></head>
+        <body style="font-family: sans-serif; text-align: center; padding: 50px;">
+          <h1>Something went wrong</h1>
+          <p>Please try again later.</p>
+        </body>
+      </html>
+    `);
+  }
+});
+
 module.exports = router;

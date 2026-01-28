@@ -805,15 +805,6 @@ async function loadDashboardListingsAndLeads() {
     document.getElementById('dashboard-leads').innerHTML = '<p class="text-red-400 text-sm">Failed to load leads</p>';
   }
 }
-    `;
-  } catch (error) {
-    document.getElementById('dashboard-content').innerHTML = `
-      <div class="glass rounded-xl p-8 text-center">
-        <p class="text-red-400">Failed to load dashboard. Please try again.</p>
-      </div>
-    `;
-  }
-}
 
 // Navigation
 function renderNav() {

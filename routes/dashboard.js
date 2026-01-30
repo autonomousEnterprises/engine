@@ -74,4 +74,69 @@ router.get('/summary', requireAuth, async (req, res) => {
   }
 });
 
+// Check if user should see onboarding
+router.get('/onboarding-status', requireAuth, async (req, res) => {
+  const userId = req.user.id;
+
+  try {
+    // Get user's onboarding status
+    const userResult = await pool.query(
+      'SELECT onboarding_dismissed FROM users WHERE id = $1',
+      [userId]
+    );
+
+    if (userResult.rows.length === 0) {
+      return res.status(404).json({ error: 'User not found' });
+    }
+
+    const user = userResult.rows[0];
+
+    // If user already dismissed onboarding, don't show it
+    if (user.onboarding_dismissed) {
+      return res.json({ show_onboarding: false });
+    }
+
+    // Check if user has any listings or saved searches
+    const listingsCount = await pool.query(
+      'SELECT COUNT(*) as count FROM listings WHERE broker_id = $1',
+      [userId]
+    );
+
+    const savedSearchesCount = await pool.query(
+      'SELECT COUNT(*) as count FROM saved_searches WHERE user_id = $1',
+      [userId]
+    );
+
+    const hasContent =
+      parseInt(listingsCount.rows[0].count) > 0 ||
+      parseInt(savedSearchesCount.rows[0].count) > 0;
+
+    res.json({
+      show_onboarding: !hasContent,
+      has_listings: parseInt(listingsCount.rows[0].count) > 0,
+      has_saved_searches: parseInt(savedSearchesCount.rows[0].count) > 0
+    });
+  } catch (error) {
+    console.error('Onboarding status error:', error);
+    res.status(500).json({ error: 'Failed to check onboarding status' });
+  }
+});
+
+// Dismiss onboarding
+router.post('/dismiss-onboarding', requireAuth, async (req, res) => {
+  const userId = req.user.id;
+
+  try {
+    await pool.query(
+      'UPDATE users SET onboarding_dismissed = true WHERE id = $1',
+      [userId]
+    );
+
+    res.json({ success: true });
+  } catch (error) {
+    console.error('Dismiss onboarding error:', error);
+    res.status(500).json({ error: 'Failed to dismiss onboarding' });
+  }
+});
+
 module.exports = router;

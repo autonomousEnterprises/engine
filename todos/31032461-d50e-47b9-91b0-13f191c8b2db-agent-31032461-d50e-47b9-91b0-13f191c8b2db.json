@@ -1,0 +1,22 @@
+[
+  {
+    "content": "Create welcome email service",
+    "status": "in_progress",
+    "activeForm": "Creating welcome email service"
+  },
+  {
+    "content": "Add Stripe webhook handler to trigger welcome email",
+    "status": "pending",
+    "activeForm": "Adding Stripe webhook handler"
+  },
+  {
+    "content": "Add first-login onboarding modal to frontend",
+    "status": "pending",
+    "activeForm": "Adding first-login onboarding modal"
+  },
+  {
+    "content": "Test and deploy changes",
+    "status": "pending",
+    "activeForm": "Testing and deploying changes"
+  }
+]

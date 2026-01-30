@@ -6,12 +6,12 @@
   },
   {
     "content": "Add Stripe webhook handler to trigger welcome email",
-    "status": "in_progress",
+    "status": "completed",
     "activeForm": "Adding Stripe webhook handler"
   },
   {
     "content": "Add first-login onboarding modal to frontend",
-    "status": "pending",
+    "status": "in_progress",
     "activeForm": "Adding first-login onboarding modal"
   },
   {

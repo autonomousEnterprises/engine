@@ -11,12 +11,12 @@
   },
   {
     "content": "Add first-login onboarding modal to frontend",
-    "status": "in_progress",
+    "status": "completed",
     "activeForm": "Adding first-login onboarding modal"
   },
   {
     "content": "Test and deploy changes",
-    "status": "pending",
+    "status": "in_progress",
     "activeForm": "Testing and deploying changes"
   }
 ]

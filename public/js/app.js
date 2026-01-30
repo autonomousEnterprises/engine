@@ -728,6 +728,9 @@ async function renderDashboard() {
 
     // Load listings and leads summaries
     loadDashboardListingsAndLeads();
+
+    // Check if user should see onboarding
+    checkOnboardingStatus();
   } catch (error) {
     document.getElementById('dashboard-content').innerHTML = `
       <div class="glass rounded-xl p-8 text-center">
@@ -956,6 +959,112 @@ function showTrackModal() {
 
 function closeModal(event) {
   if (!event || event.target === event.currentTarget) {
+    document.getElementById('modal').innerHTML = '';
+  }
+}
+
+// Check and show onboarding modal for new users
+async function checkOnboardingStatus() {
+  try {
+    const res = await fetch('/api/dashboard/onboarding-status');
+    const data = await res.json();
+
+    if (data.show_onboarding) {
+      showOnboardingModal();
+    }
+  } catch (error) {
+    console.error('Failed to check onboarding status:', error);
+  }
+}
+
+// Show onboarding modal
+function showOnboardingModal() {
+  document.getElementById('modal').innerHTML = `
+    <div class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-6" onclick="dismissOnboarding(event)">
+      <div class="glass rounded-2xl p-8 w-full max-w-2xl" onclick="event.stopPropagation()">
+        <div class="text-center mb-6">
+          <h2 class="font-display text-2xl font-bold mb-2">🚀 Welcome to PropPulse!</h2>
+          <p class="text-gray-400">Let's get you started with these quick steps</p>
+        </div>
+
+        <div class="space-y-6 mb-8">
+          <!-- Step 1 -->
+          <div class="glass rounded-xl p-6 hover:bg-white/5 transition group">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-full bg-brand-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-500/30 transition">
+                <span class="text-brand-500 font-display font-bold text-lg">1</span>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-display font-semibold text-lg mb-2">Add Your First Listing</h3>
+                <p class="text-gray-400 text-sm mb-3">Showcase your properties to thousands of brokers nationwide</p>
+                <button onclick="dismissOnboarding(); navigate('create-listing');" class="text-brand-500 text-sm font-medium hover:underline flex items-center gap-1">
+                  Create Listing
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="glass rounded-xl p-6 hover:bg-white/5 transition group">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-full bg-brand-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-500/30 transition">
+                <span class="text-brand-500 font-display font-bold text-lg">2</span>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-display font-semibold text-lg mb-2">Set Up a Saved Search</h3>
+                <p class="text-gray-400 text-sm mb-3">Get instant alerts when properties matching your criteria hit the market</p>
+                <button onclick="dismissOnboarding(); navigate('saved-searches');" class="text-brand-500 text-sm font-medium hover:underline flex items-center gap-1">
+                  Create Saved Search
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="glass rounded-xl p-6 hover:bg-white/5 transition group">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-full bg-brand-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-brand-500/30 transition">
+                <span class="text-brand-500 font-display font-bold text-lg">3</span>
+              </div>
+              <div class="flex-1">
+                <h3 class="font-display font-semibold text-lg mb-2">Explore the Marketplace</h3>
+                <p class="text-gray-400 text-sm mb-3">Browse thousands of commercial properties nationwide</p>
+                <button onclick="dismissOnboarding(); navigate('marketplace');" class="text-brand-500 text-sm font-medium hover:underline flex items-center gap-1">
+                  Browse Marketplace
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center">
+          <button onclick="dismissOnboarding()" class="btn-primary px-8 py-3 rounded-lg font-medium">
+            Got it, let's go!
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// Dismiss onboarding modal
+async function dismissOnboarding(event) {
+  if (event && event.target !== event.currentTarget) return;
+
+  try {
+    await fetch('/api/dashboard/dismiss-onboarding', { method: 'POST' });
+    document.getElementById('modal').innerHTML = '';
+  } catch (error) {
+    console.error('Failed to dismiss onboarding:', error);
     document.getElementById('modal').innerHTML = '';
   }
 }

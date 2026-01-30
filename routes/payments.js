@@ -1,6 +1,7 @@
 const express = require('express');
 const { pool } = require('../lib/db');
 const fetch = require('node-fetch');
+const { sendWelcomeEmail } = require('../services/welcome-email');
 
 const router = express.Router();
 
@@ -47,6 +48,11 @@ router.get('/success', async (req, res) => {
       }
 
       const user = result.rows[0];
+
+      // Send welcome email asynchronously (don't block redirect)
+      sendWelcomeEmail(user).catch(err => {
+        console.error('[Payment Success] Failed to send welcome email:', err);
+      });
 
       // Update auth token cookie for the user
       const authToken = await pool.query(

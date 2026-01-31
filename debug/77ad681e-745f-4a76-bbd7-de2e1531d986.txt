@@ -718,3 +718,139 @@
 2026-01-31T22:46:11.391Z [DEBUG] [API:auth] OAuth token check complete
 2026-01-31T22:46:11.928Z [DEBUG] Stream started - received first chunk
 2026-01-31T22:46:13.028Z [DEBUG] Stream started - received first chunk
+2026-01-31T22:46:14.836Z [DEBUG] executePreToolHooks called for tool: mcp__polsia_infra__push_to_remote
+2026-01-31T22:46:14.836Z [DEBUG] Getting matching hook commands for PreToolUse with query: mcp__polsia_infra__push_to_remote
+2026-01-31T22:46:14.836Z [DEBUG] Found 1 hook matchers in settings
+2026-01-31T22:46:14.836Z [DEBUG] Matched 4 unique hooks for query "mcp__polsia_infra__push_to_remote" (4 before deduplication)
+2026-01-31T22:46:14.841Z [DEBUG] Hook result has permissionBehavior=allow
+2026-01-31T22:46:14.841Z [DEBUG] Hook result has permissionBehavior=allow
+2026-01-31T22:46:14.841Z [DEBUG] Hook result has permissionBehavior=allow
+2026-01-31T22:46:14.841Z [DEBUG] Hook result has permissionBehavior=allow
+2026-01-31T22:46:14.841Z [DEBUG] Hook approved tool use for mcp__polsia_infra__push_to_remote, bypassing permission check
+2026-01-31T22:46:14.841Z [DEBUG] MCP server "polsia_infra": Calling MCP tool: push_to_remote
+2026-01-31T22:46:14.842Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 195s uptime
+2026-01-31T22:46:14.842Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected token 'I', "[Infra MCP]"... is not valid JSON
+2026-01-31T22:46:14.842Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 195s uptime
+2026-01-31T22:46:14.842Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected token 'I', "[Infra MCP]"... is not valid JSON
+2026-01-31T22:46:14.842Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 195s uptime
+2026-01-31T22:46:14.843Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected token 'I', "[Infra MCP]"... is not valid JSON
+2026-01-31T22:46:14.843Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 195s uptime
+2026-01-31T22:46:14.843Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected token 'I', "[Infra MCP]"... is not valid JSON
+2026-01-31T22:46:14.853Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 195s uptime
+2026-01-31T22:46:14.853Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)
+2026-01-31T22:46:15.076Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 195s uptime
+2026-01-31T22:46:15.076Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)
+2026-01-31T22:46:15.087Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 195s uptime
+2026-01-31T22:46:15.087Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)
+2026-01-31T22:46:15.109Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 195s uptime
+2026-01-31T22:46:15.109Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)
+2026-01-31T22:46:15.109Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 195s uptime
+2026-01-31T22:46:15.109Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)
+2026-01-31T22:46:15.109Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 195s uptime
+2026-01-31T22:46:15.109Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)
+2026-01-31T22:46:15.710Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 195s uptime
+2026-01-31T22:46:15.710Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)
+2026-01-31T22:46:17.226Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 197s uptime
+2026-01-31T22:46:17.226Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)
+2026-01-31T22:46:17.230Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 197s uptime
+2026-01-31T22:46:17.231Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)
+2026-01-31T22:46:17.843Z [ERROR] "MCP server \"polsia_infra\" Server stderr: From https://github.com/Polsia-Inc/proppulse\n * branch            main       -> FETCH_HEAD\n   c98dcdb..31f3b60  main       -> origin/main"
+2026-01-31T22:46:17.849Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 198s uptime
+2026-01-31T22:46:17.849Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)
+2026-01-31T22:46:18.529Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 198s uptime
+2026-01-31T22:46:18.529Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)
+2026-01-31T22:46:18.536Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 198s uptime
+2026-01-31T22:46:18.536Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)
+2026-01-31T22:46:18.536Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 198s uptime
+2026-01-31T22:46:18.536Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)
+2026-01-31T22:46:44.841Z [DEBUG] MCP server "polsia_infra": Tool 'push_to_remote' still running (30s elapsed)
+2026-01-31T22:47:14.846Z [DEBUG] MCP server "polsia_infra": Tool 'push_to_remote' still running (60s elapsed)
+2026-01-31T22:47:32.464Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 272s uptime
+2026-01-31T22:47:32.464Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)
+2026-01-31T22:47:32.464Z [DEBUG] MCP server "polsia_infra": Tool 'push_to_remote' completed successfully in 1m 17s
+2026-01-31T22:47:32.465Z [DEBUG] Getting matching hook commands for PostToolUse with query: mcp__polsia_infra__push_to_remote
+2026-01-31T22:47:32.465Z [DEBUG] Found 0 hook matchers in settings
+2026-01-31T22:47:32.465Z [DEBUG] Matched 0 unique hooks for query "mcp__polsia_infra__push_to_remote" (0 before deduplication)
+2026-01-31T22:47:32.478Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-31T22:47:32.478Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-31T22:47:32.478Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-31T22:47:32.478Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-31T22:47:32.482Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-01-31T22:47:32.488Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-01-31T22:47:32.488Z [DEBUG] [API:auth] OAuth token check starting
+2026-01-31T22:47:32.489Z [DEBUG] [API:auth] OAuth token check complete
+2026-01-31T22:47:34.917Z [DEBUG] Stream started - received first chunk
+2026-01-31T22:47:54.984Z [DEBUG] executePreToolHooks called for tool: Write
+2026-01-31T22:47:54.985Z [DEBUG] Getting matching hook commands for PreToolUse with query: Write
+2026-01-31T22:47:54.985Z [DEBUG] Found 1 hook matchers in settings
+2026-01-31T22:47:54.985Z [DEBUG] Matched 4 unique hooks for query "Write" (4 before deduplication)
+2026-01-31T22:47:54.994Z [DEBUG] Hook result has permissionBehavior=allow
+2026-01-31T22:47:54.994Z [DEBUG] Hook result has permissionBehavior=allow
+2026-01-31T22:47:54.994Z [DEBUG] Hook result has permissionBehavior=allow
+2026-01-31T22:47:54.994Z [DEBUG] Hook result has permissionBehavior=allow
+2026-01-31T22:47:54.994Z [DEBUG] Hook approved tool use for Write, bypassing permission check
+2026-01-31T22:47:54.994Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-43354/proppulse/SCRAPER_README.md.tmp.24847.1769899674994
+2026-01-31T22:47:54.994Z [DEBUG] Temp file written successfully, size: 2815 bytes
+2026-01-31T22:47:54.994Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-43354/proppulse/SCRAPER_README.md.tmp.24847.1769899674994 to /tmp/polsia-workspaces/company-967/agent-30/exec-43354/proppulse/SCRAPER_README.md
+2026-01-31T22:47:54.994Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-43354/proppulse/SCRAPER_README.md written atomically
+2026-01-31T22:47:54.997Z [DEBUG] Getting matching hook commands for PostToolUse with query: Write
+2026-01-31T22:47:54.997Z [DEBUG] Found 0 hook matchers in settings
+2026-01-31T22:47:54.997Z [DEBUG] Matched 0 unique hooks for query "Write" (0 before deduplication)
+2026-01-31T22:47:55.014Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-31T22:47:55.014Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-31T22:47:55.014Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-31T22:47:55.014Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-31T22:47:55.019Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-01-31T22:47:55.025Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-01-31T22:47:55.025Z [DEBUG] [API:auth] OAuth token check starting
+2026-01-31T22:47:55.026Z [DEBUG] [API:auth] OAuth token check complete
+2026-01-31T22:47:57.212Z [DEBUG] Stream started - received first chunk
+2026-01-31T22:47:59.349Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-01-31T22:47:59.350Z [DEBUG] Getting matching hook commands for PreToolUse with query: Bash
+2026-01-31T22:47:59.350Z [DEBUG] Found 1 hook matchers in settings
+2026-01-31T22:47:59.350Z [DEBUG] Matched 4 unique hooks for query "Bash" (4 before deduplication)
+2026-01-31T22:47:59.357Z [DEBUG] Hook result has permissionBehavior=allow
+2026-01-31T22:47:59.357Z [DEBUG] Hook result has permissionBehavior=allow
+2026-01-31T22:47:59.357Z [DEBUG] Hook result has permissionBehavior=allow
+2026-01-31T22:47:59.357Z [DEBUG] Hook result has permissionBehavior=allow
+2026-01-31T22:47:59.357Z [DEBUG] Hook approved tool use for Bash, bypassing permission check
+2026-01-31T22:47:59.451Z [DEBUG] Tool search disabled for model 'claude-haiku-4-5-20251001': model does not support tool_reference blocks. This feature is only available on Claude Sonnet 4+, Opus 4+, and newer models.
+2026-01-31T22:47:59.452Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-01-31T22:47:59.452Z [DEBUG] [API:auth] OAuth token check starting
+2026-01-31T22:47:59.452Z [DEBUG] [API:auth] OAuth token check complete
+2026-01-31T22:47:59.452Z [DEBUG] Getting matching hook commands for PostToolUse with query: Bash
+2026-01-31T22:47:59.452Z [DEBUG] Found 0 hook matchers in settings
+2026-01-31T22:47:59.452Z [DEBUG] Matched 0 unique hooks for query "Bash" (0 before deduplication)
+2026-01-31T22:47:59.466Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-01-31T22:47:59.466Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-01-31T22:47:59.466Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-01-31T22:47:59.466Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-01-31T22:47:59.471Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-01-31T22:47:59.476Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-01-31T22:47:59.476Z [DEBUG] [API:auth] OAuth token check starting
+2026-01-31T22:47:59.477Z [DEBUG] [API:auth] OAuth token check complete
+2026-01-31T22:48:00.040Z [DEBUG] Stream started - received first chunk
+2026-01-31T22:48:01.069Z [DEBUG] Stream started - received first chunk
+2026-01-31T22:48:01.706Z [DEBUG] Metrics opt-out API response: enabled=true, vcsLinking=false
+2026-01-31T22:48:02.014Z [DEBUG] executePreToolHooks called for tool: mcp__polsia_infra__push_to_remote
+2026-01-31T22:48:02.014Z [DEBUG] Getting matching hook commands for PreToolUse with query: mcp__polsia_infra__push_to_remote
+2026-01-31T22:48:02.014Z [DEBUG] Found 1 hook matchers in settings
+2026-01-31T22:48:02.014Z [DEBUG] Matched 4 unique hooks for query "mcp__polsia_infra__push_to_remote" (4 before deduplication)
+2026-01-31T22:48:02.020Z [DEBUG] Hook result has permissionBehavior=allow
+2026-01-31T22:48:02.020Z [DEBUG] Hook result has permissionBehavior=allow
+2026-01-31T22:48:02.020Z [DEBUG] Hook result has permissionBehavior=allow
+2026-01-31T22:48:02.020Z [DEBUG] Hook result has permissionBehavior=allow
+2026-01-31T22:48:02.020Z [DEBUG] Hook approved tool use for mcp__polsia_infra__push_to_remote, bypassing permission check
+2026-01-31T22:48:02.020Z [DEBUG] MCP server "polsia_infra": Calling MCP tool: push_to_remote
+2026-01-31T22:48:02.023Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 302s uptime
+2026-01-31T22:48:02.023Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected token 'I', "[Infra MCP]"... is not valid JSON
+2026-01-31T22:48:02.023Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 302s uptime
+2026-01-31T22:48:02.023Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected token 'I', "[Infra MCP]"... is not valid JSON
+2026-01-31T22:48:02.023Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 302s uptime
+2026-01-31T22:48:02.023Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected token 'I', "[Infra MCP]"... is not valid JSON
+2026-01-31T22:48:02.023Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 302s uptime
+2026-01-31T22:48:02.023Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected token 'I', "[Infra MCP]"... is not valid JSON
+2026-01-31T22:48:02.029Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 302s uptime
+2026-01-31T22:48:02.029Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)
+2026-01-31T22:48:02.052Z [DEBUG] BigQuery metrics exported successfully
+2026-01-31T22:48:02.052Z [DEBUG] "BigQuery API Response: {\n  \"accepted_count\": 13,\n  \"rejected_count\": 0\n}"

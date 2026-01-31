@@ -62,6 +62,10 @@ app.use('/api/brokers', brokerRoutes);
 const messageRoutes = require('./routes/messages');
 app.use('/api/messages', messageRoutes);
 
+// Scraper routes
+const scraperRoutes = require('./routes/scraper');
+app.use('/api/scraper', scraperRoutes);
+
 // Schedule daily property research at 6 AM
 cron.schedule('0 6 * * *', async () => {
   console.log('[Propertip] Running scheduled property research...');

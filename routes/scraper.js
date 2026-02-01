@@ -3,8 +3,49 @@ const { requireAuth } = require('../lib/auth');
 const { scrapeLoopNetBrokers } = require('../scrape-loopnet');
 const fs = require('fs');
 const path = require('path');
+const puppeteer = require('puppeteer-core');
+const chromium = require('@sparticuz/chromium');
 
 const router = express.Router();
+
+// Test browser launch (for debugging)
+router.get('/test-browser', async (req, res) => {
+  console.log('[Scraper] Testing browser launch...');
+  try {
+    const execPath = await chromium.executablePath();
+    console.log('[Scraper] Chromium path:', execPath);
+
+    const browser = await puppeteer.launch({
+      args: chromium.args,
+      defaultViewport: chromium.defaultViewport,
+      executablePath: execPath,
+      headless: chromium.headless
+    });
+
+    console.log('[Scraper] Browser launched successfully!');
+
+    const page = await browser.newPage();
+    await page.goto('https://example.com', { waitUntil: 'networkidle2', timeout: 30000 });
+    const title = await page.title();
+
+    await browser.close();
+    console.log('[Scraper] Browser test passed!');
+
+    res.json({
+      success: true,
+      message: 'Browser launch test passed!',
+      chromiumPath: execPath,
+      testPageTitle: title
+    });
+  } catch (error) {
+    console.error('[Scraper] Browser test failed:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message,
+      stack: error.stack
+    });
+  }
+});
 
 // Trigger LoopNet scraper
 router.post('/loopnet/run', requireAuth, async (req, res) => {

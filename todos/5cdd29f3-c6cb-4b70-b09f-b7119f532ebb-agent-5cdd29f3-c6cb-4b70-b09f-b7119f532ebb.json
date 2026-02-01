@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "content": "Create database migration for referral system",
+    "status": "completed",
+    "activeForm": "Creating database migration"
+  },
+  {
+    "content": "Build referral API routes",
+    "status": "completed",
+    "activeForm": "Building referral API routes"
+  },
+  {
+    "content": "Update signup flow to handle referral codes",
+    "status": "in_progress",
+    "activeForm": "Updating signup flow for referral codes"
+  },
+  {
+    "content": "Add referral dashboard UI component",
+    "status": "pending",
+    "activeForm": "Adding referral dashboard UI"
+  },
+  {
+    "content": "Update landing page for /r/ redirect handling",
+    "status": "pending",
+    "activeForm": "Updating landing page redirect handling"
+  },
+  {
+    "content": "Test referral flow end-to-end",
+    "status": "pending",
+    "activeForm": "Testing referral flow"
+  }
+]

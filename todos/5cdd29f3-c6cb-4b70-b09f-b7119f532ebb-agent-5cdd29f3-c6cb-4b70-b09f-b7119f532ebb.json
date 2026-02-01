@@ -16,13 +16,13 @@
   },
   {
     "content": "Add referral dashboard UI component",
-    "status": "in_progress",
+    "status": "completed",
     "activeForm": "Adding referral dashboard UI component"
   },
   {
-    "content": "Update landing page for /r/ redirect handling",
-    "status": "pending",
-    "activeForm": "Updating landing page redirect handling"
+    "content": "Run database migration and verify deployment",
+    "status": "in_progress",
+    "activeForm": "Running database migration and verifying deployment"
   },
   {
     "content": "Test referral flow end-to-end",

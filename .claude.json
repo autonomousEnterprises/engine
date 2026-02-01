@@ -331,6 +331,25 @@
         "payments.js"
       ],
       "exampleFilesGeneratedAt": 1769899380352
+    },
+    "/tmp/polsia-workspaces/company-967/agent-30/exec-44221/proppulse": {
+      "allowedTools": [],
+      "mcpContextUris": [],
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "hasTrustDialogAccepted": false,
+      "projectOnboardingSeenCount": 0,
+      "hasClaudeMdExternalIncludesApproved": false,
+      "hasClaudeMdExternalIncludesWarningShown": false,
+      "exampleFiles": [
+        "app.js",
+        "server.js",
+        "listings.js",
+        "dashboard.js",
+        "payments.js"
+      ],
+      "exampleFilesGeneratedAt": 1769954636891
     }
   }
 }

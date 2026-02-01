@@ -66,6 +66,10 @@ app.use('/api/messages', messageRoutes);
 const scraperRoutes = require('./routes/scraper');
 app.use('/api/scraper', scraperRoutes);
 
+// Referral routes
+const referralRoutes = require('./routes/referrals');
+app.use('/api/referrals', referralRoutes);
+
 // Schedule daily property research at 6 AM
 cron.schedule('0 6 * * *', async () => {
   console.log('[Propertip] Running scheduled property research...');

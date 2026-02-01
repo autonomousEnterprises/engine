@@ -51,6 +51,11 @@ function trackButtonClick(buttonName, context = {}) {
 
 // Initialize app
 async function init() {
+  // Handle /r/:code redirects first
+  if (typeof handleReferralRedirect === 'function') {
+    handleReferralRedirect();
+  }
+
   await checkAuth();
   render();
   trackPageView(currentPage);

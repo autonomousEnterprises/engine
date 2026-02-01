@@ -695,28 +695,9 @@ async function renderDashboard() {
         </div>
       </div>
 
-      <div class="grid lg:grid-cols-2 gap-6">
-        <!-- Recent Transactions -->
-        <div class="glass rounded-2xl p-6">
-          <h2 class="font-display font-semibold text-lg mb-4">Recent Transactions</h2>
-          ${data.recent_transactions.length === 0
-            ? '<p class="text-gray-500">No transactions found on tracked properties.</p>'
-            : data.recent_transactions.map(tx => `
-              <div class="border-b border-white/5 py-3 last:border-0">
-                <div class="flex justify-between items-start">
-                  <div>
-                    <div class="font-medium">${tx.address}</div>
-                    <div class="text-sm text-gray-400">${tx.city}, ${tx.state}</div>
-                  </div>
-                  <div class="text-right">
-                    <div class="font-display font-semibold text-brand-500">$${formatNumber(tx.price)}</div>
-                    <div class="text-xs text-gray-500">${tx.transaction_type} • ${formatDate(tx.transaction_date)}</div>
-                  </div>
-                </div>
-              </div>
-            `).join('')
-          }
-        </div>
+      <div class="grid lg:grid-cols-2 gap-6 mb-6">
+        <!-- Referral Card -->
+        <div id="referral-card-container">Loading referral info...</div>
 
         <!-- Quick Actions -->
         <div class="glass rounded-2xl p-6">
@@ -744,10 +725,40 @@ async function renderDashboard() {
           </div>
         </div>
       </div>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <!-- Recent Transactions -->
+        <div class="glass rounded-2xl p-6">
+          <h2 class="font-display font-semibold text-lg mb-4">Recent Transactions</h2>
+          ${data.recent_transactions.length === 0
+            ? '<p class="text-gray-500">No transactions found on tracked properties.</p>'
+            : data.recent_transactions.map(tx => `
+              <div class="border-b border-white/5 py-3 last:border-0">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <div class="font-medium">${tx.address}</div>
+                    <div class="text-sm text-gray-400">${tx.city}, ${tx.state}</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="font-display font-semibold text-brand-500">$${formatNumber(tx.price)}</div>
+                    <div class="text-xs text-gray-500">${tx.transaction_type} • ${formatDate(tx.transaction_date)}</div>
+                  </div>
+                </div>
+              </div>
+            `).join('')
+          }
+        </div>
+      </div>
     `;
 
     // Load listings and leads summaries
     loadDashboardListingsAndLeads();
+
+    // Load referral card
+    loadReferralCard().then(html => {
+      const container = document.getElementById('referral-card-container');
+      if (container) container.innerHTML = html;
+    });
 
     // Check if user should see onboarding
     checkOnboardingStatus();

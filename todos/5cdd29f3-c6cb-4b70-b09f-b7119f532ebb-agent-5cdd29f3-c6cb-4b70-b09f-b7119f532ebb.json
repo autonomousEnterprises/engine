@@ -11,13 +11,13 @@
   },
   {
     "content": "Update signup flow to handle referral codes",
-    "status": "in_progress",
+    "status": "completed",
     "activeForm": "Updating signup flow for referral codes"
   },
   {
     "content": "Add referral dashboard UI component",
-    "status": "pending",
-    "activeForm": "Adding referral dashboard UI"
+    "status": "in_progress",
+    "activeForm": "Adding referral dashboard UI component"
   },
   {
     "content": "Update landing page for /r/ redirect handling",

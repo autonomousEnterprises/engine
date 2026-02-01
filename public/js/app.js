@@ -494,6 +494,9 @@ function renderPricing() {
 
 // Signup page
 function renderSignup() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const refCode = urlParams.get('ref') || sessionStorage.getItem('referral_code') || '';
+
   return `
     <div class="min-h-screen flex items-center justify-center p-6">
       <div class="w-full max-w-md">
@@ -511,39 +514,51 @@ function renderSignup() {
           <p class="text-gray-400">Create your free account</p>
         </div>
 
+        ${refCode ? `
+          <div class="mb-4 glass rounded-xl p-4 border-2 border-green-500/50 bg-green-500/10">
+            <div class="flex items-center gap-2">
+              <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+              </svg>
+              <span class="text-green-400 font-medium">Referral applied! Get 10% off first 3 months</span>
+            </div>
+          </div>
+        ` : ''}
+
         <form onsubmit="handleSignup(event)" class="glass rounded-2xl p-6 space-y-4">
           <div class="grid grid-cols-2 gap-4">
             <div>
               <label class="block text-sm text-gray-400 mb-2">Name</label>
-              <input type="text" id="signup-name" required 
-                     class="w-full px-4 py-3 rounded-lg input-dark text-white" 
+              <input type="text" id="signup-name" required
+                     class="w-full px-4 py-3 rounded-lg input-dark text-white"
                      placeholder="Your name">
             </div>
             <div>
               <label class="block text-sm text-gray-400 mb-2">Company</label>
-              <input type="text" id="signup-company" 
-                     class="w-full px-4 py-3 rounded-lg input-dark text-white" 
+              <input type="text" id="signup-company"
+                     class="w-full px-4 py-3 rounded-lg input-dark text-white"
                      placeholder="Company name">
             </div>
           </div>
           <div>
             <label class="block text-sm text-gray-400 mb-2">Email</label>
-            <input type="email" id="signup-email" required 
-                   class="w-full px-4 py-3 rounded-lg input-dark text-white" 
+            <input type="email" id="signup-email" required
+                   class="w-full px-4 py-3 rounded-lg input-dark text-white"
                    placeholder="you@company.com">
           </div>
           <div>
             <label class="block text-sm text-gray-400 mb-2">Password</label>
             <input type="password" id="signup-password" required minlength="8"
-                   class="w-full px-4 py-3 rounded-lg input-dark text-white" 
+                   class="w-full px-4 py-3 rounded-lg input-dark text-white"
                    placeholder="Min. 8 characters">
           </div>
+          <input type="hidden" id="signup-referral-code" value="${refCode}">
           <div id="signup-error" class="text-red-400 text-sm hidden"></div>
           <button type="submit" class="w-full btn-primary py-3 rounded-lg font-semibold">Create Account</button>
         </form>
 
         <p class="text-center text-gray-400 mt-6">
-          Already have an account? 
+          Already have an account?
           <button onclick="navigate('login')" class="text-brand-500 hover:underline">Sign in</button>
         </p>
         <p class="text-center mt-2">
@@ -2160,13 +2175,14 @@ async function handleSignup(e) {
   const company = document.getElementById('signup-company').value;
   const email = document.getElementById('signup-email').value;
   const password = document.getElementById('signup-password').value;
+  const referral_code = document.getElementById('signup-referral-code')?.value || '';
   const errorEl = document.getElementById('signup-error');
 
   try {
     const res = await fetch('/api/auth/signup', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, company, email, password })
+      body: JSON.stringify({ name, company, email, password, referral_code })
     });
     const data = await res.json();
 
@@ -2178,7 +2194,14 @@ async function handleSignup(e) {
     }
 
     currentUser = data.user;
-    trackEvent('signup_success', { user_id: data.user.id });
+    trackEvent('signup_success', {
+      user_id: data.user.id,
+      referral_applied: data.referral_applied || false
+    });
+
+    // Clear referral code from session
+    sessionStorage.removeItem('referral_code');
+
     currentPage = 'dashboard';
     render();
   } catch (error) {

@@ -98,7 +98,7 @@ router.get('/onboarding-status', requireAuth, async (req, res) => {
 
     // Check if user has any listings or saved searches
     const listingsCount = await pool.query(
-      'SELECT COUNT(*) as count FROM listings WHERE broker_id = $1',
+      'SELECT COUNT(*) as count FROM listings WHERE user_id = $1',
       [userId]
     );
 

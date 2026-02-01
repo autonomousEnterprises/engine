@@ -393,3 +393,29 @@
 2026-02-01T19:27:41.442Z [DEBUG] [API:auth] OAuth token check starting
 2026-02-01T19:27:41.443Z [DEBUG] [API:auth] OAuth token check complete
 2026-02-01T19:27:43.360Z [DEBUG] Stream started - received first chunk
+2026-02-01T19:27:47.174Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-02-01T19:27:47.175Z [DEBUG] Getting matching hook commands for PreToolUse with query: Bash
+2026-02-01T19:27:47.175Z [DEBUG] Found 1 hook matchers in settings
+2026-02-01T19:27:47.175Z [DEBUG] Matched 4 unique hooks for query "Bash" (4 before deduplication)
+2026-02-01T19:27:47.181Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-01T19:27:47.181Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-01T19:27:47.181Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-01T19:27:47.181Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-01T19:27:47.182Z [DEBUG] Hook approved tool use for Bash, bypassing permission check
+2026-02-01T19:27:47.288Z [DEBUG] Tool search disabled for model 'claude-haiku-4-5-20251001': model does not support tool_reference blocks. This feature is only available on Claude Sonnet 4+, Opus 4+, and newer models.
+2026-02-01T19:27:47.290Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-01T19:27:47.290Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-01T19:27:47.290Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-01T19:27:47.290Z [DEBUG] Getting matching hook commands for PostToolUse with query: Bash
+2026-02-01T19:27:47.290Z [DEBUG] Found 0 hook matchers in settings
+2026-02-01T19:27:47.290Z [DEBUG] Matched 0 unique hooks for query "Bash" (0 before deduplication)
+2026-02-01T19:27:47.305Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-01T19:27:47.305Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-01T19:27:47.305Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-01T19:27:47.305Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-01T19:27:47.312Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-01T19:27:47.316Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-01T19:27:47.316Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-01T19:27:47.317Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-01T19:27:47.833Z [DEBUG] Stream started - received first chunk
+2026-02-01T19:27:49.561Z [DEBUG] Stream started - received first chunk

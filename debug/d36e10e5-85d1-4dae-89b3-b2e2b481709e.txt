@@ -1,0 +1,1054 @@
+2026-02-04T00:07:02.145Z [DEBUG] Watching for changes in setting files /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/.claude...
+2026-02-04T00:07:02.147Z [DEBUG] [init] configureGlobalMTLS starting
+2026-02-04T00:07:02.147Z [DEBUG] [init] configureGlobalMTLS complete
+2026-02-04T00:07:02.147Z [DEBUG] [init] configureGlobalAgents starting
+2026-02-04T00:07:02.147Z [DEBUG] [init] configureGlobalAgents complete
+2026-02-04T00:07:02.150Z [DEBUG] [LSP MANAGER] initializeLspServerManager() called
+2026-02-04T00:07:02.150Z [DEBUG] [LSP MANAGER] Created manager instance, state=pending
+2026-02-04T00:07:02.150Z [DEBUG] [LSP MANAGER] Starting async initialization (generation 1)
+2026-02-04T00:07:02.154Z [DEBUG] [STARTUP] Loading MCP configs...
+2026-02-04T00:07:02.155Z [DEBUG] Found 0 plugins (0 enabled, 0 disabled)
+2026-02-04T00:07:02.155Z [DEBUG] Total LSP servers loaded: 0
+2026-02-04T00:07:02.155Z [DEBUG] [LSP SERVER MANAGER] getAllLspServers returned 0 server(s)
+2026-02-04T00:07:02.155Z [DEBUG] LSP manager initialized with 0 servers
+2026-02-04T00:07:02.155Z [DEBUG] LSP server manager initialized successfully
+2026-02-04T00:07:02.155Z [DEBUG] LSP notification handlers registered successfully for all 0 server(s)
+2026-02-04T00:07:02.155Z [DEBUG] [STARTUP] MCP configs loaded in 1ms
+2026-02-04T00:07:02.156Z [DEBUG] [STARTUP] Running setup()...
+2026-02-04T00:07:02.159Z [DEBUG] Stats cache stale (2026-01-31), processing 2026-02-01 to 2026-02-03 in background
+2026-02-04T00:07:02.178Z [DEBUG] Loading skills from: managed=/etc/claude-code/.claude/skills, user=/tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/skills, project=[/tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/.claude/skills]
+2026-02-04T00:07:02.201Z [DEBUG] installed_plugins.json doesn't exist, returning empty V2 object
+2026-02-04T00:07:02.217Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/todos/d36e10e5-85d1-4dae-89b3-b2e2b481709e-agent-d36e10e5-85d1-4dae-89b3-b2e2b481709e.json.tmp.128.1770163622217
+2026-02-04T00:07:02.217Z [DEBUG] Temp file written successfully, size: 2 bytes
+2026-02-04T00:07:02.217Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/todos/d36e10e5-85d1-4dae-89b3-b2e2b481709e-agent-d36e10e5-85d1-4dae-89b3-b2e2b481709e.json.tmp.128.1770163622217 to /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/todos/d36e10e5-85d1-4dae-89b3-b2e2b481709e-agent-d36e10e5-85d1-4dae-89b3-b2e2b481709e.json
+2026-02-04T00:07:02.217Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/todos/d36e10e5-85d1-4dae-89b3-b2e2b481709e-agent-d36e10e5-85d1-4dae-89b3-b2e2b481709e.json written atomically
+2026-02-04T00:07:02.219Z [DEBUG] getPluginSkills: Processing 0 enabled plugins
+2026-02-04T00:07:02.219Z [DEBUG] Total plugin skills loaded: 0
+2026-02-04T00:07:02.219Z [DEBUG] Total plugin commands loaded: 0
+2026-02-04T00:07:02.219Z [DEBUG] Registered 0 hooks from 0 plugins
+2026-02-04T00:07:02.230Z [DEBUG] [STARTUP] setup() completed in 74ms
+2026-02-04T00:07:02.230Z [DEBUG] [STARTUP] Loading commands and agents...
+2026-02-04T00:07:02.232Z [DEBUG] Total plugin agents loaded: 0
+2026-02-04T00:07:02.232Z [DEBUG] Loaded 8 unique skills (managed: 0, user: 0, project: 8, legacy commands: 0)
+2026-02-04T00:07:02.232Z [DEBUG] getSkills returning: 8 skill dir commands, 0 plugin skills, 0 bundled skills
+2026-02-04T00:07:02.233Z [DEBUG] [STARTUP] Commands and agents loaded in 3ms
+2026-02-04T00:07:02.244Z [DEBUG] MCP server "tasks": Starting connection with timeout of 30000ms
+2026-02-04T00:07:02.273Z [DEBUG] MCP server "reports": Starting connection with timeout of 30000ms
+2026-02-04T00:07:02.279Z [DEBUG] MCP server "polsia_infra": Starting connection with timeout of 30000ms
+2026-02-04T00:07:02.287Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/.claude.json.tmp.128.1770163622287
+2026-02-04T00:07:02.287Z [DEBUG] Preserving file permissions: 100644
+2026-02-04T00:07:02.287Z [DEBUG] Temp file written successfully, size: 12573 bytes
+2026-02-04T00:07:02.287Z [DEBUG] Applied original permissions to temp file
+2026-02-04T00:07:02.287Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/.claude.json.tmp.128.1770163622287 to /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/.claude.json
+2026-02-04T00:07:02.287Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/.claude.json written atomically
+2026-02-04T00:07:02.569Z [DEBUG] Creating shell snapshot for bash (/bin/bash)
+2026-02-04T00:07:02.569Z [DEBUG] Looking for shell config file: /opt/render/.bashrc
+2026-02-04T00:07:02.569Z [DEBUG] Shell config file not found: /opt/render/.bashrc, creating snapshot with Claude Code defaults only
+2026-02-04T00:07:02.569Z [DEBUG] Snapshots directory: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/shell-snapshots
+2026-02-04T00:07:02.570Z [DEBUG] Creating snapshot at: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/shell-snapshots/snapshot-bash-1770163622569-2vhxnq.sh
+2026-02-04T00:07:02.570Z [DEBUG] Shell binary exists: true
+2026-02-04T00:07:02.570Z [DEBUG] Execution timeout: 10000ms
+2026-02-04T00:07:02.577Z [DEBUG] Ripgrep first use test: PASSED (mode=builtin, path=/opt/render/project/src/node_modules/@anthropic-ai/claude-agent-sdk/vendor/ripgrep/x64-linux/rg)
+2026-02-04T00:07:02.678Z [DEBUG] Watching for changes in skill directories: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/.claude/skills...
+2026-02-04T00:07:02.874Z [DEBUG] Tool search disabled for model 'us.anthropic.claude-haiku-4-5-20251001-v1:0': model does not support tool_reference blocks. This feature is only available on Claude Sonnet 4+, Opus 4+, and newer models.
+2026-02-04T00:07:02.876Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:07:02.876Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:07:02.877Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:07:02.996Z [DEBUG] Shell snapshot created successfully (843 bytes)
+2026-02-04T00:07:03.132Z [DEBUG] Stats cache saved successfully (lastComputedDate: 2026-02-03)
+2026-02-04T00:07:03.132Z [DEBUG] Stats cache updated with 3 new sessions
+2026-02-04T00:07:03.179Z [DEBUG] Getting matching hook commands for SubagentStart with query: Explore
+2026-02-04T00:07:03.179Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:03.179Z [DEBUG] Matched 0 unique hooks for query "Explore" (0 before deduplication)
+2026-02-04T00:07:03.179Z [DEBUG] Getting matching hook commands for SubagentStart with query: Plan
+2026-02-04T00:07:03.179Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:03.179Z [DEBUG] Matched 0 unique hooks for query "Plan" (0 before deduplication)
+2026-02-04T00:07:03.179Z [DEBUG] Getting matching hook commands for SubagentStart with query: Bash
+2026-02-04T00:07:03.179Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:03.179Z [DEBUG] Matched 0 unique hooks for query "Bash" (0 before deduplication)
+2026-02-04T00:07:03.199Z [ERROR] MCP server "reports" Server stderr: [Reports MCP] Resilience handlers installed (with Sentry)
+2026-02-04T00:07:03.200Z [ERROR] MCP server "polsia_infra" Server stderr: [Polsia Infra MCP] Resilience handlers installed (with Sentry)
+2026-02-04T00:07:03.200Z [ERROR] MCP server "tasks" Server stderr: [Tasks MCP] Resilience handlers installed (with Sentry)
+2026-02-04T00:07:03.297Z [DEBUG] Tool search disabled for model 'us.anthropic.claude-haiku-4-5-20251001-v1:0': model does not support tool_reference blocks. This feature is only available on Claude Sonnet 4+, Opus 4+, and newer models.
+2026-02-04T00:07:03.297Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:07:03.297Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:07:03.375Z [DEBUG] Skills and commands included in Skill tool:
+2026-02-04T00:07:03.376Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:07:03.376Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:07:03.376Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:07:03.377Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:07:03.377Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:07:03.377Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:07:03.377Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:07:03.377Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:07:03.377Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:07:03.392Z [ERROR] MCP server "reports" Server stderr: [Reports MCP] Initialized for company 967
+[Reports MCP] Server running on stdio
+2026-02-04T00:07:03.395Z [DEBUG] MCP server "reports": Successfully connected to undefined server in 1123ms
+2026-02-04T00:07:03.395Z [DEBUG] MCP server "reports": Connection established with capabilities: {"hasTools":true,"hasPrompts":false,"hasResources":false,"serverVersion":{"name":"reports","version":"1.0.0"}}
+2026-02-04T00:07:03.395Z [ERROR] MCP server "tasks" Server stderr: [Tasks MCP] Initialized for company 967, agent 30, user 982
+[Tasks MCP] Server running on stdio
+2026-02-04T00:07:03.396Z [DEBUG] MCP server "tasks": Successfully connected to undefined server in 1157ms
+2026-02-04T00:07:03.396Z [DEBUG] MCP server "tasks": Connection established with capabilities: {"hasTools":true,"hasPrompts":false,"hasResources":false,"serverVersion":{"name":"task-management","version":"1.0.0"}}
+2026-02-04T00:07:03.544Z [ERROR] MCP server "polsia_infra" Server stderr: [Polsia Infra MCP] Initialized for company 967
+2026-02-04T00:07:03.546Z [ERROR] MCP server "polsia_infra" Server stderr: [Polsia Infra MCP] Server running on stdio
+2026-02-04T00:07:03.550Z [DEBUG] MCP server "polsia_infra": Successfully connected to undefined server in 1272ms
+2026-02-04T00:07:03.550Z [DEBUG] MCP server "polsia_infra": Connection established with capabilities: {"hasTools":true,"hasPrompts":false,"hasResources":false,"serverVersion":{"name":"polsia-infra","version":"1.0.0"}}
+2026-02-04T00:07:03.554Z [DEBUG] MCP server "polsia_support": Starting connection with timeout of 30000ms
+2026-02-04T00:07:03.561Z [DEBUG] MCP server "stripe": Starting connection with timeout of 30000ms
+2026-02-04T00:07:03.566Z [DEBUG] MCP server "context7": Starting connection with timeout of 30000ms
+2026-02-04T00:07:03.769Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:07:04.341Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/.claude.json.tmp.128.1770163624341
+2026-02-04T00:07:04.341Z [DEBUG] Preserving file permissions: 100644
+2026-02-04T00:07:04.341Z [DEBUG] Temp file written successfully, size: 13181 bytes
+2026-02-04T00:07:04.341Z [DEBUG] Applied original permissions to temp file
+2026-02-04T00:07:04.341Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/.claude.json.tmp.128.1770163624341 to /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/.claude.json
+2026-02-04T00:07:04.420Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/.claude.json written atomically
+2026-02-04T00:07:04.422Z [ERROR] MCP server "polsia_support" Server stderr: [Polsia Support MCP] Resilience handlers installed (with Sentry)
+[POLSIA Support MCP] Initialized for company 967, agent: Engineering
+[POLSIA Support MCP] Server running on stdio
+2026-02-04T00:07:04.422Z [ERROR] MCP server "stripe" Server stderr: [Stripe MCP] Resilience handlers installed (with Sentry)
+[Stripe MCP] Initialized for company 967
+[Stripe MCP] Server running on stdio
+2026-02-04T00:07:04.423Z [DEBUG] MCP server "polsia_support": Successfully connected to undefined server in 870ms
+2026-02-04T00:07:04.423Z [DEBUG] MCP server "polsia_support": Connection established with capabilities: {"hasTools":true,"hasPrompts":false,"hasResources":false,"serverVersion":{"name":"polsia_support","version":"1.0.0"}}
+2026-02-04T00:07:04.423Z [DEBUG] MCP server "stripe": Successfully connected to undefined server in 863ms
+2026-02-04T00:07:04.423Z [DEBUG] MCP server "stripe": Connection established with capabilities: {"hasTools":true,"hasPrompts":false,"hasResources":false,"serverVersion":{"name":"stripe","version":"1.0.0"}}
+2026-02-04T00:07:04.425Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:07:05.035Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:07:05.142Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:07:06.074Z [DEBUG] Getting matching hook commands for SubagentStop with query: undefined
+2026-02-04T00:07:06.074Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:06.074Z [DEBUG] Matched 0 unique hooks for query "no match query" (0 before deduplication)
+2026-02-04T00:07:06.387Z [DEBUG] Getting matching hook commands for SubagentStop with query: undefined
+2026-02-04T00:07:06.387Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:06.387Z [DEBUG] Matched 0 unique hooks for query "no match query" (0 before deduplication)
+2026-02-04T00:07:08.065Z [DEBUG] Getting matching hook commands for SubagentStop with query: undefined
+2026-02-04T00:07:08.065Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:08.065Z [DEBUG] Matched 0 unique hooks for query "no match query" (0 before deduplication)
+2026-02-04T00:07:11.841Z [ERROR] MCP server "context7" Server stderr: WARNING: Using default CLIENT_IP_ENCRYPTION_KEY.
+2026-02-04T00:07:11.946Z [ERROR] MCP server "context7" Server stderr: Context7 Documentation MCP Server v2.1.1 running on stdio
+2026-02-04T00:07:11.953Z [DEBUG] MCP server "context7": Successfully connected to undefined server in 8388ms
+2026-02-04T00:07:11.953Z [DEBUG] MCP server "context7": Connection established with capabilities: {"hasTools":true,"hasPrompts":false,"hasResources":false,"serverVersion":{"name":"Context7","version":"2.1.1"}}
+2026-02-04T00:07:11.958Z [DEBUG] MCP server "memory": Starting connection with timeout of 30000ms
+2026-02-04T00:07:11.964Z [DEBUG] MCP server "skills": Starting connection with timeout of 30000ms
+2026-02-04T00:07:11.969Z [DEBUG] MCP server "dashboard": Starting connection with timeout of 30000ms
+2026-02-04T00:07:12.069Z [ERROR] MCP server "memory" Server stderr: [Memory MCP] Initialized for company 967, agent type: engineering
+2026-02-04T00:07:12.070Z [ERROR] MCP server "memory" Server stderr: [Memory MCP] Server running on stdio
+2026-02-04T00:07:12.073Z [DEBUG] MCP server "memory": Successfully connected to undefined server in 115ms
+2026-02-04T00:07:12.073Z [DEBUG] MCP server "memory": Connection established with capabilities: {"hasTools":true,"hasPrompts":false,"hasResources":false,"serverVersion":{"name":"memory","version":"1.0.0"}}
+2026-02-04T00:07:12.076Z [ERROR] MCP server "skills" Server stderr: [Skills MCP] Initialized for agent type: engineering, model: claude-sonnet-4-5-20250929
+2026-02-04T00:07:12.078Z [ERROR] MCP server "skills" Server stderr: [Skills MCP] Server running on stdio
+2026-02-04T00:07:12.081Z [DEBUG] MCP server "skills": Successfully connected to undefined server in 117ms
+2026-02-04T00:07:12.081Z [DEBUG] MCP server "skills": Connection established with capabilities: {"hasTools":true,"hasPrompts":false,"hasResources":false,"serverVersion":{"name":"skills","version":"1.0.0"}}
+2026-02-04T00:07:12.081Z [ERROR] MCP server "dashboard" Server stderr: [Dashboard Actions MCP] Args received: --company-id=967 --agent-name=Engineering --allow-inbox-message
+[Dashboard Actions MCP] Initialized for company 967, agent: Engineering
+2026-02-04T00:07:12.082Z [ERROR] MCP server "dashboard" Server stderr: [Dashboard Actions MCP] Server running on stdio
+2026-02-04T00:07:12.085Z [DEBUG] MCP server "dashboard": Successfully connected to undefined server in 116ms
+2026-02-04T00:07:12.085Z [DEBUG] MCP server "dashboard": Connection established with capabilities: {"hasTools":true,"hasPrompts":false,"hasResources":false,"serverVersion":{"name":"dashboard-actions","version":"1.0.0"}}
+2026-02-04T00:07:12.089Z [DEBUG] MCP server "postmark": Starting connection with timeout of 30000ms
+2026-02-04T00:07:12.095Z [DEBUG] MCP server "capabilities": Starting connection with timeout of 30000ms
+2026-02-04T00:07:12.298Z [ERROR] MCP server "postmark" Server stderr: [Postmark MCP] Initialized for company 967 (PROD mode)
+2026-02-04T00:07:12.299Z [ERROR] MCP server "postmark" Server stderr: [Postmark MCP] Server running on stdio
+2026-02-04T00:07:12.306Z [DEBUG] MCP server "postmark": Successfully connected to undefined server in 218ms
+2026-02-04T00:07:12.306Z [DEBUG] MCP server "postmark": Connection established with capabilities: {"hasTools":true,"hasPrompts":false,"hasResources":false,"serverVersion":{"name":"postmark","version":"1.0.0"}}
+2026-02-04T00:07:12.447Z [ERROR] MCP server "capabilities" Server stderr: [Capabilities MCP] Resilience handlers installed (with Sentry)
+2026-02-04T00:07:12.508Z [ERROR] MCP server "capabilities" Server stderr: [Capabilities MCP] Initialized for company 967
+2026-02-04T00:07:12.509Z [ERROR] MCP server "capabilities" Server stderr: [Capabilities MCP] Server running on stdio
+2026-02-04T00:07:12.512Z [DEBUG] MCP server "capabilities": Successfully connected to undefined server in 418ms
+2026-02-04T00:07:12.512Z [DEBUG] MCP server "capabilities": Connection established with capabilities: {"hasTools":true,"hasPrompts":false,"hasResources":false,"serverVersion":{"name":"capabilities","version":"1.0.0"}}
+2026-02-04T00:07:12.520Z [DEBUG] Initialized versioned plugins system with 0 plugins
+2026-02-04T00:07:12.524Z [DEBUG] Getting matching hook commands for SessionStart with query: startup
+2026-02-04T00:07:12.524Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:12.524Z [DEBUG] Matched 0 unique hooks for query "startup" (0 before deduplication)
+2026-02-04T00:07:12.527Z [DEBUG] Total plugin output styles loaded: 0
+2026-02-04T00:07:12.539Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:07:12.539Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:07:12.540Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:07:12.540Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:07:12.541Z [DEBUG] Getting matching hook commands for UserPromptSubmit with query: undefined
+2026-02-04T00:07:12.541Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:12.541Z [DEBUG] Matched 0 unique hooks for query "no match query" (0 before deduplication)
+2026-02-04T00:07:12.542Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:07:12.545Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:07:12.545Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:07:12.545Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:07:15.156Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:07:24.984Z [DEBUG] executePreToolHooks called for tool: mcp__skills__search_skills
+2026-02-04T00:07:24.984Z [DEBUG] Getting matching hook commands for PreToolUse with query: mcp__skills__search_skills
+2026-02-04T00:07:24.984Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:07:24.984Z [DEBUG] Matched 4 unique hooks for query "mcp__skills__search_skills" (4 before deduplication)
+2026-02-04T00:07:24.987Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:24.988Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:24.988Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:24.988Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:24.988Z [DEBUG] Hook approved tool use for mcp__skills__search_skills, bypassing permission check
+2026-02-04T00:07:24.989Z [DEBUG] MCP server "skills": Calling MCP tool: search_skills
+2026-02-04T00:07:25.009Z [DEBUG] MCP server "skills": Tool 'search_skills' completed successfully in 20ms
+2026-02-04T00:07:25.011Z [DEBUG] Getting matching hook commands for PostToolUse with query: mcp__skills__search_skills
+2026-02-04T00:07:25.011Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:25.011Z [DEBUG] Matched 0 unique hooks for query "mcp__skills__search_skills" (0 before deduplication)
+2026-02-04T00:07:25.021Z [DEBUG] executePreToolHooks called for tool: mcp__tasks__start_task
+2026-02-04T00:07:25.021Z [DEBUG] Getting matching hook commands for PreToolUse with query: mcp__tasks__start_task
+2026-02-04T00:07:25.021Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:07:25.021Z [DEBUG] Matched 4 unique hooks for query "mcp__tasks__start_task" (4 before deduplication)
+2026-02-04T00:07:25.022Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:25.022Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:25.022Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:25.022Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:25.022Z [DEBUG] Hook approved tool use for mcp__tasks__start_task, bypassing permission check
+2026-02-04T00:07:25.022Z [DEBUG] MCP server "tasks": Calling MCP tool: start_task
+2026-02-04T00:07:25.049Z [DEBUG] MCP server "tasks": Tool 'start_task' completed successfully in 27ms
+2026-02-04T00:07:25.049Z [DEBUG] Getting matching hook commands for PostToolUse with query: mcp__tasks__start_task
+2026-02-04T00:07:25.049Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:25.049Z [DEBUG] Matched 0 unique hooks for query "mcp__tasks__start_task" (0 before deduplication)
+2026-02-04T00:07:25.058Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:07:25.058Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:07:25.058Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:07:25.058Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:07:25.058Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:07:25.060Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:07:25.060Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:07:25.060Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:07:27.784Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:07:31.188Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-02-04T00:07:31.188Z [DEBUG] executePreToolHooks called for tool: Glob
+2026-02-04T00:07:31.188Z [DEBUG] executePreToolHooks called for tool: Glob
+2026-02-04T00:07:31.188Z [DEBUG] Getting matching hook commands for PreToolUse with query: Bash
+2026-02-04T00:07:31.188Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:07:31.188Z [DEBUG] Matched 4 unique hooks for query "Bash" (4 before deduplication)
+2026-02-04T00:07:31.188Z [DEBUG] Getting matching hook commands for PreToolUse with query: Glob
+2026-02-04T00:07:31.188Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:07:31.188Z [DEBUG] Matched 4 unique hooks for query "Glob" (4 before deduplication)
+2026-02-04T00:07:31.188Z [DEBUG] Getting matching hook commands for PreToolUse with query: Glob
+2026-02-04T00:07:31.188Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:07:31.188Z [DEBUG] Matched 4 unique hooks for query "Glob" (4 before deduplication)
+2026-02-04T00:07:31.189Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:31.190Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:31.190Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:31.191Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:31.191Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:31.191Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:31.191Z [DEBUG] Hook approved tool use for Bash, bypassing permission check
+2026-02-04T00:07:31.194Z [DEBUG] No session environment scripts found
+2026-02-04T00:07:31.200Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:31.200Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:31.200Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:31.200Z [DEBUG] Hook approved tool use for Glob, bypassing permission check
+2026-02-04T00:07:31.205Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:31.205Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:31.205Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:31.205Z [DEBUG] Hook approved tool use for Glob, bypassing permission check
+2026-02-04T00:07:31.231Z [DEBUG] Getting matching hook commands for PostToolUse with query: Glob
+2026-02-04T00:07:31.231Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:31.231Z [DEBUG] Matched 0 unique hooks for query "Glob" (0 before deduplication)
+2026-02-04T00:07:31.237Z [DEBUG] Getting matching hook commands for PostToolUse with query: Glob
+2026-02-04T00:07:31.237Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:31.237Z [DEBUG] Matched 0 unique hooks for query "Glob" (0 before deduplication)
+2026-02-04T00:07:31.275Z [DEBUG] Tool search disabled for model 'us.anthropic.claude-haiku-4-5-20251001-v1:0': model does not support tool_reference blocks. This feature is only available on Claude Sonnet 4+, Opus 4+, and newer models.
+2026-02-04T00:07:31.276Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:07:31.276Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:07:31.276Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:07:31.276Z [DEBUG] Getting matching hook commands for PostToolUse with query: Bash
+2026-02-04T00:07:31.276Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:31.276Z [DEBUG] Matched 0 unique hooks for query "Bash" (0 before deduplication)
+2026-02-04T00:07:31.286Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:07:31.286Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:07:31.286Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:07:31.286Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:07:31.287Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:07:31.289Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:07:31.289Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:07:31.289Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:07:31.820Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:07:33.530Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:07:35.485Z [DEBUG] executePreToolHooks called for tool: Glob
+2026-02-04T00:07:35.485Z [DEBUG] executePreToolHooks called for tool: Read
+2026-02-04T00:07:35.485Z [DEBUG] Getting matching hook commands for PreToolUse with query: Glob
+2026-02-04T00:07:35.485Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:07:35.485Z [DEBUG] Matched 4 unique hooks for query "Glob" (4 before deduplication)
+2026-02-04T00:07:35.485Z [DEBUG] Getting matching hook commands for PreToolUse with query: Read
+2026-02-04T00:07:35.485Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:07:35.485Z [DEBUG] Matched 4 unique hooks for query "Read" (4 before deduplication)
+2026-02-04T00:07:35.486Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:35.486Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:35.486Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:35.486Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:35.486Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:35.486Z [DEBUG] Hook approved tool use for Glob, bypassing permission check
+2026-02-04T00:07:35.492Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:35.492Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:35.492Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:35.492Z [DEBUG] Hook approved tool use for Read, bypassing permission check
+2026-02-04T00:07:35.494Z [DEBUG] Getting matching hook commands for PostToolUse with query: Read
+2026-02-04T00:07:35.494Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:35.494Z [DEBUG] Matched 0 unique hooks for query "Read" (0 before deduplication)
+2026-02-04T00:07:35.517Z [DEBUG] Getting matching hook commands for PostToolUse with query: Glob
+2026-02-04T00:07:35.517Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:35.517Z [DEBUG] Matched 0 unique hooks for query "Glob" (0 before deduplication)
+2026-02-04T00:07:35.525Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:07:35.525Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:07:35.525Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:07:35.525Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:07:35.525Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:07:35.528Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:07:35.528Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:07:35.528Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:07:37.616Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:07:39.923Z [DEBUG] executePreToolHooks called for tool: Read
+2026-02-04T00:07:39.923Z [DEBUG] Getting matching hook commands for PreToolUse with query: Read
+2026-02-04T00:07:39.923Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:07:39.923Z [DEBUG] Matched 4 unique hooks for query "Read" (4 before deduplication)
+2026-02-04T00:07:39.924Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:39.924Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:39.924Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:39.924Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:39.924Z [DEBUG] Hook approved tool use for Read, bypassing permission check
+2026-02-04T00:07:40.632Z [DEBUG] Getting matching hook commands for PostToolUseFailure with query: Read
+2026-02-04T00:07:40.632Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:40.632Z [DEBUG] Matched 0 unique hooks for query "Read" (0 before deduplication)
+2026-02-04T00:07:40.640Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:07:40.640Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:07:40.640Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:07:40.640Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:07:40.641Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:07:40.643Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:07:40.643Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:07:40.643Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:07:42.761Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:07:45.212Z [DEBUG] executePreToolHooks called for tool: Grep
+2026-02-04T00:07:45.212Z [DEBUG] executePreToolHooks called for tool: Grep
+2026-02-04T00:07:45.212Z [DEBUG] Getting matching hook commands for PreToolUse with query: Grep
+2026-02-04T00:07:45.212Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:07:45.212Z [DEBUG] Matched 4 unique hooks for query "Grep" (4 before deduplication)
+2026-02-04T00:07:45.213Z [DEBUG] Getting matching hook commands for PreToolUse with query: Grep
+2026-02-04T00:07:45.213Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:07:45.213Z [DEBUG] Matched 4 unique hooks for query "Grep" (4 before deduplication)
+2026-02-04T00:07:45.214Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:45.214Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:45.214Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:45.214Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:45.214Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:45.214Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:45.214Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:45.214Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:45.214Z [DEBUG] Hook approved tool use for Grep, bypassing permission check
+2026-02-04T00:07:45.219Z [DEBUG] Hook approved tool use for Grep, bypassing permission check
+2026-02-04T00:07:45.224Z [DEBUG] Getting matching hook commands for PostToolUse with query: Grep
+2026-02-04T00:07:45.224Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:45.224Z [DEBUG] Matched 0 unique hooks for query "Grep" (0 before deduplication)
+2026-02-04T00:07:45.228Z [DEBUG] Getting matching hook commands for PostToolUse with query: Grep
+2026-02-04T00:07:45.228Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:45.228Z [DEBUG] Matched 0 unique hooks for query "Grep" (0 before deduplication)
+2026-02-04T00:07:45.236Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:07:45.236Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:07:45.236Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:07:45.236Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:07:45.236Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:07:45.238Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:07:45.238Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:07:45.238Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:07:47.175Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:07:49.900Z [DEBUG] executePreToolHooks called for tool: Grep
+2026-02-04T00:07:49.900Z [DEBUG] executePreToolHooks called for tool: Grep
+2026-02-04T00:07:49.900Z [DEBUG] Getting matching hook commands for PreToolUse with query: Grep
+2026-02-04T00:07:49.900Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:07:49.900Z [DEBUG] Matched 4 unique hooks for query "Grep" (4 before deduplication)
+2026-02-04T00:07:49.900Z [DEBUG] Getting matching hook commands for PreToolUse with query: Grep
+2026-02-04T00:07:49.900Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:07:49.900Z [DEBUG] Matched 4 unique hooks for query "Grep" (4 before deduplication)
+2026-02-04T00:07:49.902Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:49.902Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:49.902Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:49.902Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:49.902Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:49.902Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:49.902Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:49.902Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:49.902Z [DEBUG] Hook approved tool use for Grep, bypassing permission check
+2026-02-04T00:07:49.907Z [DEBUG] Hook approved tool use for Grep, bypassing permission check
+2026-02-04T00:07:49.912Z [DEBUG] Getting matching hook commands for PostToolUse with query: Grep
+2026-02-04T00:07:49.912Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:49.912Z [DEBUG] Matched 0 unique hooks for query "Grep" (0 before deduplication)
+2026-02-04T00:07:49.917Z [DEBUG] Getting matching hook commands for PostToolUse with query: Grep
+2026-02-04T00:07:49.917Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:49.917Z [DEBUG] Matched 0 unique hooks for query "Grep" (0 before deduplication)
+2026-02-04T00:07:49.924Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:07:49.924Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:07:49.924Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:07:49.924Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:07:49.925Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:07:49.927Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:07:49.927Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:07:49.927Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:07:51.839Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:07:54.222Z [DEBUG] executePreToolHooks called for tool: Read
+2026-02-04T00:07:54.222Z [DEBUG] executePreToolHooks called for tool: Read
+2026-02-04T00:07:54.222Z [DEBUG] Getting matching hook commands for PreToolUse with query: Read
+2026-02-04T00:07:54.222Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:07:54.222Z [DEBUG] Matched 4 unique hooks for query "Read" (4 before deduplication)
+2026-02-04T00:07:54.222Z [DEBUG] Getting matching hook commands for PreToolUse with query: Read
+2026-02-04T00:07:54.222Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:07:54.222Z [DEBUG] Matched 4 unique hooks for query "Read" (4 before deduplication)
+2026-02-04T00:07:54.223Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:54.223Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:54.223Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:54.223Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:54.223Z [DEBUG] Hook approved tool use for Read, bypassing permission check
+2026-02-04T00:07:54.224Z [DEBUG] Getting matching hook commands for PostToolUse with query: Read
+2026-02-04T00:07:54.224Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:54.224Z [DEBUG] Matched 0 unique hooks for query "Read" (0 before deduplication)
+2026-02-04T00:07:54.229Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:54.229Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:54.229Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:54.229Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:07:54.229Z [DEBUG] Hook approved tool use for Read, bypassing permission check
+2026-02-04T00:07:54.231Z [DEBUG] Getting matching hook commands for PostToolUse with query: Read
+2026-02-04T00:07:54.231Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:07:54.231Z [DEBUG] Matched 0 unique hooks for query "Read" (0 before deduplication)
+2026-02-04T00:07:54.239Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:07:54.239Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:07:54.239Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:07:54.239Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:07:54.239Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:07:54.241Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:07:54.241Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:07:54.241Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:07:56.198Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:08:05.737Z [DEBUG] executePreToolHooks called for tool: Edit
+2026-02-04T00:08:05.737Z [DEBUG] Getting matching hook commands for PreToolUse with query: Edit
+2026-02-04T00:08:05.737Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:08:05.737Z [DEBUG] Matched 4 unique hooks for query "Edit" (4 before deduplication)
+2026-02-04T00:08:05.739Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:05.739Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:05.739Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:05.739Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:05.739Z [DEBUG] Hook approved tool use for Edit, bypassing permission check
+2026-02-04T00:08:05.743Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/index.html.tmp.128.1770163685743
+2026-02-04T00:08:05.743Z [DEBUG] Preserving file permissions: 100644
+2026-02-04T00:08:05.743Z [DEBUG] Temp file written successfully, size: 3534 bytes
+2026-02-04T00:08:05.743Z [DEBUG] Applied original permissions to temp file
+2026-02-04T00:08:05.743Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/index.html.tmp.128.1770163685743 to /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/index.html
+2026-02-04T00:08:05.743Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/index.html written atomically
+2026-02-04T00:08:05.745Z [DEBUG] Getting matching hook commands for PostToolUse with query: Edit
+2026-02-04T00:08:05.745Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:08:05.745Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-02-04T00:08:05.754Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:08:05.754Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:08:05.754Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:08:05.754Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:08:05.755Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:08:05.757Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:08:05.757Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:08:05.757Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:08:07.719Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:08:12.953Z [DEBUG] executePreToolHooks called for tool: Edit
+2026-02-04T00:08:12.953Z [DEBUG] Getting matching hook commands for PreToolUse with query: Edit
+2026-02-04T00:08:12.953Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:08:12.953Z [DEBUG] Matched 4 unique hooks for query "Edit" (4 before deduplication)
+2026-02-04T00:08:12.954Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:12.954Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:12.954Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:12.954Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:12.954Z [DEBUG] Hook approved tool use for Edit, bypassing permission check
+2026-02-04T00:08:12.955Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/index.html.tmp.128.1770163692955
+2026-02-04T00:08:12.955Z [DEBUG] Preserving file permissions: 100644
+2026-02-04T00:08:12.956Z [DEBUG] Temp file written successfully, size: 3803 bytes
+2026-02-04T00:08:12.956Z [DEBUG] Applied original permissions to temp file
+2026-02-04T00:08:12.956Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/index.html.tmp.128.1770163692955 to /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/index.html
+2026-02-04T00:08:12.956Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/index.html written atomically
+2026-02-04T00:08:12.956Z [DEBUG] Getting matching hook commands for PostToolUse with query: Edit
+2026-02-04T00:08:12.956Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:08:12.956Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-02-04T00:08:12.963Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:08:12.963Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:08:12.963Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:08:12.963Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:08:12.964Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:08:12.965Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:08:12.965Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:08:12.965Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:08:14.936Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:08:20.426Z [DEBUG] executePreToolHooks called for tool: Edit
+2026-02-04T00:08:20.426Z [DEBUG] Getting matching hook commands for PreToolUse with query: Edit
+2026-02-04T00:08:20.426Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:08:20.426Z [DEBUG] Matched 4 unique hooks for query "Edit" (4 before deduplication)
+2026-02-04T00:08:20.427Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:20.427Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:20.427Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:20.427Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:20.427Z [DEBUG] Hook approved tool use for Edit, bypassing permission check
+2026-02-04T00:08:20.428Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/index.html.tmp.128.1770163700428
+2026-02-04T00:08:20.428Z [DEBUG] Preserving file permissions: 100644
+2026-02-04T00:08:20.428Z [DEBUG] Temp file written successfully, size: 3845 bytes
+2026-02-04T00:08:20.428Z [DEBUG] Applied original permissions to temp file
+2026-02-04T00:08:20.428Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/index.html.tmp.128.1770163700428 to /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/index.html
+2026-02-04T00:08:20.429Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/index.html written atomically
+2026-02-04T00:08:20.429Z [DEBUG] Getting matching hook commands for PostToolUse with query: Edit
+2026-02-04T00:08:20.429Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:08:20.429Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-02-04T00:08:20.437Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:08:20.437Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:08:20.437Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:08:20.437Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:08:20.438Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:08:20.439Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:08:20.439Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:08:20.439Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:08:22.424Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:08:24.472Z [DEBUG] executePreToolHooks called for tool: Edit
+2026-02-04T00:08:24.472Z [DEBUG] Getting matching hook commands for PreToolUse with query: Edit
+2026-02-04T00:08:24.472Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:08:24.472Z [DEBUG] Matched 4 unique hooks for query "Edit" (4 before deduplication)
+2026-02-04T00:08:24.473Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:24.473Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:24.473Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:24.473Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:24.473Z [DEBUG] Hook approved tool use for Edit, bypassing permission check
+2026-02-04T00:08:24.474Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/index.html.tmp.128.1770163704474
+2026-02-04T00:08:24.474Z [DEBUG] Preserving file permissions: 100644
+2026-02-04T00:08:24.474Z [DEBUG] Temp file written successfully, size: 3845 bytes
+2026-02-04T00:08:24.474Z [DEBUG] Applied original permissions to temp file
+2026-02-04T00:08:24.474Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/index.html.tmp.128.1770163704474 to /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/index.html
+2026-02-04T00:08:24.474Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/index.html written atomically
+2026-02-04T00:08:24.475Z [DEBUG] Getting matching hook commands for PostToolUse with query: Edit
+2026-02-04T00:08:24.475Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:08:24.475Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-02-04T00:08:24.483Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:08:24.483Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:08:24.483Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:08:24.483Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:08:24.484Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:08:24.486Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:08:24.486Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:08:24.486Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:08:26.620Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:08:30.288Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-02-04T00:08:30.288Z [DEBUG] Getting matching hook commands for PreToolUse with query: Bash
+2026-02-04T00:08:30.288Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:08:30.288Z [DEBUG] Matched 4 unique hooks for query "Bash" (4 before deduplication)
+2026-02-04T00:08:30.290Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:30.290Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:30.290Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:30.290Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:30.290Z [DEBUG] Hook approved tool use for Bash, bypassing permission check
+2026-02-04T00:08:30.389Z [DEBUG] Tool search disabled for model 'us.anthropic.claude-haiku-4-5-20251001-v1:0': model does not support tool_reference blocks. This feature is only available on Claude Sonnet 4+, Opus 4+, and newer models.
+2026-02-04T00:08:30.389Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:08:30.389Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:08:30.389Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:08:30.389Z [DEBUG] Getting matching hook commands for PostToolUse with query: Bash
+2026-02-04T00:08:30.389Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:08:30.389Z [DEBUG] Matched 0 unique hooks for query "Bash" (0 before deduplication)
+2026-02-04T00:08:30.401Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:08:30.401Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:08:30.401Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:08:30.401Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:08:30.402Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:08:30.404Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:08:30.404Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:08:30.404Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:08:30.947Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:08:32.645Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:08:36.489Z [DEBUG] executePreToolHooks called for tool: Read
+2026-02-04T00:08:36.489Z [DEBUG] Getting matching hook commands for PreToolUse with query: Read
+2026-02-04T00:08:36.489Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:08:36.489Z [DEBUG] Matched 4 unique hooks for query "Read" (4 before deduplication)
+2026-02-04T00:08:36.490Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:36.490Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:36.490Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:36.490Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:36.490Z [DEBUG] Hook approved tool use for Read, bypassing permission check
+2026-02-04T00:08:36.491Z [DEBUG] Getting matching hook commands for PostToolUse with query: Read
+2026-02-04T00:08:36.491Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:08:36.491Z [DEBUG] Matched 0 unique hooks for query "Read" (0 before deduplication)
+2026-02-04T00:08:36.499Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:08:36.499Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:08:36.499Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:08:36.499Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:08:36.500Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:08:36.502Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:08:36.502Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:08:36.502Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:08:38.639Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:08:42.025Z [DEBUG] executePreToolHooks called for tool: Edit
+2026-02-04T00:08:42.025Z [DEBUG] Getting matching hook commands for PreToolUse with query: Edit
+2026-02-04T00:08:42.025Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:08:42.025Z [DEBUG] Matched 4 unique hooks for query "Edit" (4 before deduplication)
+2026-02-04T00:08:42.027Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:42.027Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:42.027Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:42.027Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:42.027Z [DEBUG] Hook approved tool use for Edit, bypassing permission check
+2026-02-04T00:08:42.033Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js.tmp.128.1770163722033
+2026-02-04T00:08:42.033Z [DEBUG] Preserving file permissions: 100644
+2026-02-04T00:08:42.033Z [DEBUG] Temp file written successfully, size: 172803 bytes
+2026-02-04T00:08:42.033Z [DEBUG] Applied original permissions to temp file
+2026-02-04T00:08:42.033Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js.tmp.128.1770163722033 to /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js
+2026-02-04T00:08:42.033Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js written atomically
+2026-02-04T00:08:42.037Z [DEBUG] Getting matching hook commands for PostToolUse with query: Edit
+2026-02-04T00:08:42.037Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:08:42.037Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-02-04T00:08:42.051Z [DEBUG] executePreToolHooks called for tool: Edit
+2026-02-04T00:08:42.051Z [DEBUG] Getting matching hook commands for PreToolUse with query: Edit
+2026-02-04T00:08:42.051Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:08:42.051Z [DEBUG] Matched 4 unique hooks for query "Edit" (4 before deduplication)
+2026-02-04T00:08:42.054Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:42.054Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:42.054Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:42.054Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:42.054Z [DEBUG] Hook approved tool use for Edit, bypassing permission check
+2026-02-04T00:08:42.061Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js.tmp.128.1770163722061
+2026-02-04T00:08:42.061Z [DEBUG] Preserving file permissions: 100644
+2026-02-04T00:08:42.062Z [DEBUG] Temp file written successfully, size: 172821 bytes
+2026-02-04T00:08:42.062Z [DEBUG] Applied original permissions to temp file
+2026-02-04T00:08:42.062Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js.tmp.128.1770163722061 to /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js
+2026-02-04T00:08:42.062Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js written atomically
+2026-02-04T00:08:42.065Z [DEBUG] Getting matching hook commands for PostToolUse with query: Edit
+2026-02-04T00:08:42.065Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:08:42.065Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-02-04T00:08:42.077Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:08:42.077Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:08:42.077Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:08:42.077Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:08:42.078Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:08:42.080Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:08:42.080Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:08:42.080Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:08:44.291Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:08:51.416Z [DEBUG] executePreToolHooks called for tool: Edit
+2026-02-04T00:08:51.416Z [DEBUG] Getting matching hook commands for PreToolUse with query: Edit
+2026-02-04T00:08:51.416Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:08:51.416Z [DEBUG] Matched 4 unique hooks for query "Edit" (4 before deduplication)
+2026-02-04T00:08:51.417Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:51.417Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:51.417Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:51.417Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:51.417Z [DEBUG] Hook approved tool use for Edit, bypassing permission check
+2026-02-04T00:08:51.425Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js.tmp.128.1770163731425
+2026-02-04T00:08:51.425Z [DEBUG] Preserving file permissions: 100644
+2026-02-04T00:08:51.426Z [DEBUG] Temp file written successfully, size: 172874 bytes
+2026-02-04T00:08:51.426Z [DEBUG] Applied original permissions to temp file
+2026-02-04T00:08:51.426Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js.tmp.128.1770163731425 to /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js
+2026-02-04T00:08:51.426Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js written atomically
+2026-02-04T00:08:51.429Z [DEBUG] Getting matching hook commands for PostToolUse with query: Edit
+2026-02-04T00:08:51.429Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:08:51.429Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-02-04T00:08:51.440Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:08:51.440Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:08:51.440Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:08:51.440Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:08:51.441Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:08:51.443Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:08:51.444Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:08:51.444Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:08:53.634Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:08:56.041Z [DEBUG] executePreToolHooks called for tool: Edit
+2026-02-04T00:08:56.041Z [DEBUG] Getting matching hook commands for PreToolUse with query: Edit
+2026-02-04T00:08:56.041Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:08:56.041Z [DEBUG] Matched 4 unique hooks for query "Edit" (4 before deduplication)
+2026-02-04T00:08:56.042Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:56.042Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:56.042Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:56.042Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:08:56.042Z [DEBUG] Hook approved tool use for Edit, bypassing permission check
+2026-02-04T00:08:56.047Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js.tmp.128.1770163736047
+2026-02-04T00:08:56.048Z [DEBUG] Preserving file permissions: 100644
+2026-02-04T00:08:56.048Z [DEBUG] Temp file written successfully, size: 172885 bytes
+2026-02-04T00:08:56.048Z [DEBUG] Applied original permissions to temp file
+2026-02-04T00:08:56.048Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js.tmp.128.1770163736047 to /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js
+2026-02-04T00:08:56.048Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js written atomically
+2026-02-04T00:08:56.052Z [DEBUG] Getting matching hook commands for PostToolUse with query: Edit
+2026-02-04T00:08:56.052Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:08:56.052Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-02-04T00:08:56.064Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:08:56.064Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:08:56.064Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:08:56.064Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:08:56.065Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:08:56.066Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:08:56.066Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:08:56.067Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:08:58.451Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:09:02.375Z [DEBUG] executePreToolHooks called for tool: Edit
+2026-02-04T00:09:02.376Z [DEBUG] Getting matching hook commands for PreToolUse with query: Edit
+2026-02-04T00:09:02.376Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:09:02.376Z [DEBUG] Matched 4 unique hooks for query "Edit" (4 before deduplication)
+2026-02-04T00:09:02.377Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:02.377Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:02.377Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:02.377Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:02.377Z [DEBUG] Hook approved tool use for Edit, bypassing permission check
+2026-02-04T00:09:02.383Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js.tmp.128.1770163742383
+2026-02-04T00:09:02.383Z [DEBUG] Preserving file permissions: 100644
+2026-02-04T00:09:02.383Z [DEBUG] Temp file written successfully, size: 172880 bytes
+2026-02-04T00:09:02.383Z [DEBUG] Applied original permissions to temp file
+2026-02-04T00:09:02.383Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js.tmp.128.1770163742383 to /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js
+2026-02-04T00:09:02.384Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js written atomically
+2026-02-04T00:09:02.386Z [DEBUG] Getting matching hook commands for PostToolUse with query: Edit
+2026-02-04T00:09:02.386Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:09:02.386Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-02-04T00:09:02.402Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:09:02.402Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:09:02.402Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:09:02.402Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:09:02.403Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:09:02.405Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:09:02.405Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:09:02.405Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:09:04.588Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:09:09.027Z [DEBUG] executePreToolHooks called for tool: Edit
+2026-02-04T00:09:09.028Z [DEBUG] Getting matching hook commands for PreToolUse with query: Edit
+2026-02-04T00:09:09.028Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:09:09.028Z [DEBUG] Matched 4 unique hooks for query "Edit" (4 before deduplication)
+2026-02-04T00:09:09.028Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:09.028Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:09.028Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:09.028Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:09.028Z [DEBUG] Hook approved tool use for Edit, bypassing permission check
+2026-02-04T00:09:09.034Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js.tmp.128.1770163749034
+2026-02-04T00:09:09.034Z [DEBUG] Preserving file permissions: 100644
+2026-02-04T00:09:09.034Z [DEBUG] Temp file written successfully, size: 172919 bytes
+2026-02-04T00:09:09.034Z [DEBUG] Applied original permissions to temp file
+2026-02-04T00:09:09.034Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js.tmp.128.1770163749034 to /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js
+2026-02-04T00:09:09.035Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js written atomically
+2026-02-04T00:09:09.037Z [DEBUG] Getting matching hook commands for PostToolUse with query: Edit
+2026-02-04T00:09:09.037Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:09:09.037Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-02-04T00:09:09.048Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:09:09.048Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:09:09.048Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:09:09.048Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:09:09.049Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:09:09.051Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:09:09.051Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:09:09.051Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:09:11.110Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:09:15.702Z [DEBUG] executePreToolHooks called for tool: Edit
+2026-02-04T00:09:15.702Z [DEBUG] Getting matching hook commands for PreToolUse with query: Edit
+2026-02-04T00:09:15.702Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:09:15.702Z [DEBUG] Matched 4 unique hooks for query "Edit" (4 before deduplication)
+2026-02-04T00:09:15.702Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:15.703Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:15.703Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:15.703Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:15.703Z [DEBUG] Hook approved tool use for Edit, bypassing permission check
+2026-02-04T00:09:15.708Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js.tmp.128.1770163755708
+2026-02-04T00:09:15.708Z [DEBUG] Preserving file permissions: 100644
+2026-02-04T00:09:15.709Z [DEBUG] Temp file written successfully, size: 172925 bytes
+2026-02-04T00:09:15.709Z [DEBUG] Applied original permissions to temp file
+2026-02-04T00:09:15.709Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js.tmp.128.1770163755708 to /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js
+2026-02-04T00:09:15.709Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js written atomically
+2026-02-04T00:09:15.714Z [DEBUG] Getting matching hook commands for PostToolUse with query: Edit
+2026-02-04T00:09:15.714Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:09:15.714Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-02-04T00:09:15.737Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:09:15.737Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:09:15.737Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:09:15.737Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:09:15.738Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:09:15.739Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:09:15.739Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:09:15.739Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:09:18.066Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:09:19.449Z [DEBUG] executePreToolHooks called for tool: Read
+2026-02-04T00:09:19.449Z [DEBUG] Getting matching hook commands for PreToolUse with query: Read
+2026-02-04T00:09:19.449Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:09:19.449Z [DEBUG] Matched 4 unique hooks for query "Read" (4 before deduplication)
+2026-02-04T00:09:19.451Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:19.451Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:19.451Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:19.451Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:19.451Z [DEBUG] Hook approved tool use for Read, bypassing permission check
+2026-02-04T00:09:19.453Z [DEBUG] Getting matching hook commands for PostToolUse with query: Read
+2026-02-04T00:09:19.453Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:09:19.453Z [DEBUG] Matched 0 unique hooks for query "Read" (0 before deduplication)
+2026-02-04T00:09:19.462Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:09:19.462Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:09:19.462Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:09:19.462Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:09:19.463Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:09:19.465Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:09:19.465Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:09:19.465Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:09:21.525Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:09:23.468Z [DEBUG] executePreToolHooks called for tool: Edit
+2026-02-04T00:09:23.468Z [DEBUG] Getting matching hook commands for PreToolUse with query: Edit
+2026-02-04T00:09:23.468Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:09:23.468Z [DEBUG] Matched 4 unique hooks for query "Edit" (4 before deduplication)
+2026-02-04T00:09:23.469Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:23.469Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:23.469Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:23.469Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:23.469Z [DEBUG] Hook approved tool use for Edit, bypassing permission check
+2026-02-04T00:09:23.476Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js.tmp.128.1770163763476
+2026-02-04T00:09:23.476Z [DEBUG] Preserving file permissions: 100644
+2026-02-04T00:09:23.476Z [DEBUG] Temp file written successfully, size: 172931 bytes
+2026-02-04T00:09:23.476Z [DEBUG] Applied original permissions to temp file
+2026-02-04T00:09:23.476Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js.tmp.128.1770163763476 to /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js
+2026-02-04T00:09:23.476Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js written atomically
+2026-02-04T00:09:23.479Z [DEBUG] Getting matching hook commands for PostToolUse with query: Edit
+2026-02-04T00:09:23.479Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:09:23.479Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-02-04T00:09:23.491Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:09:23.491Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:09:23.491Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:09:23.491Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:09:23.492Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:09:23.493Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:09:23.493Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:09:23.493Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:09:25.650Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:09:28.197Z [DEBUG] executePreToolHooks called for tool: Edit
+2026-02-04T00:09:28.198Z [DEBUG] Getting matching hook commands for PreToolUse with query: Edit
+2026-02-04T00:09:28.198Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:09:28.198Z [DEBUG] Matched 4 unique hooks for query "Edit" (4 before deduplication)
+2026-02-04T00:09:28.199Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:28.199Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:28.199Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:28.199Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:28.199Z [DEBUG] Hook approved tool use for Edit, bypassing permission check
+2026-02-04T00:09:28.205Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js.tmp.128.1770163768205
+2026-02-04T00:09:28.205Z [DEBUG] Preserving file permissions: 100644
+2026-02-04T00:09:28.206Z [DEBUG] Temp file written successfully, size: 172937 bytes
+2026-02-04T00:09:28.206Z [DEBUG] Applied original permissions to temp file
+2026-02-04T00:09:28.206Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js.tmp.128.1770163768205 to /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js
+2026-02-04T00:09:28.206Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js written atomically
+2026-02-04T00:09:28.209Z [DEBUG] Getting matching hook commands for PostToolUse with query: Edit
+2026-02-04T00:09:28.209Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:09:28.209Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-02-04T00:09:28.222Z [DEBUG] executePreToolHooks called for tool: Edit
+2026-02-04T00:09:28.223Z [DEBUG] Getting matching hook commands for PreToolUse with query: Edit
+2026-02-04T00:09:28.223Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:09:28.223Z [DEBUG] Matched 4 unique hooks for query "Edit" (4 before deduplication)
+2026-02-04T00:09:28.224Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:28.224Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:28.224Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:28.224Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:28.224Z [DEBUG] Hook approved tool use for Edit, bypassing permission check
+2026-02-04T00:09:28.229Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js.tmp.128.1770163768229
+2026-02-04T00:09:28.230Z [DEBUG] Preserving file permissions: 100644
+2026-02-04T00:09:28.230Z [DEBUG] Temp file written successfully, size: 172943 bytes
+2026-02-04T00:09:28.230Z [DEBUG] Applied original permissions to temp file
+2026-02-04T00:09:28.230Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js.tmp.128.1770163768229 to /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js
+2026-02-04T00:09:28.230Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/js/app.js written atomically
+2026-02-04T00:09:28.234Z [DEBUG] Getting matching hook commands for PostToolUse with query: Edit
+2026-02-04T00:09:28.234Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:09:28.234Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-02-04T00:09:28.247Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:09:28.247Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:09:28.247Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:09:28.247Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:09:28.248Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:09:28.250Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:09:28.250Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:09:28.250Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:09:30.314Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:09:34.795Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-02-04T00:09:34.795Z [DEBUG] Getting matching hook commands for PreToolUse with query: Bash
+2026-02-04T00:09:34.795Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:09:34.795Z [DEBUG] Matched 4 unique hooks for query "Bash" (4 before deduplication)
+2026-02-04T00:09:34.796Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:34.796Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:34.796Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:34.796Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:34.796Z [DEBUG] Hook approved tool use for Bash, bypassing permission check
+2026-02-04T00:09:34.897Z [DEBUG] Tool search disabled for model 'us.anthropic.claude-haiku-4-5-20251001-v1:0': model does not support tool_reference blocks. This feature is only available on Claude Sonnet 4+, Opus 4+, and newer models.
+2026-02-04T00:09:34.897Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:09:34.897Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:09:34.897Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:09:34.897Z [DEBUG] Getting matching hook commands for PostToolUse with query: Bash
+2026-02-04T00:09:34.897Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:09:34.897Z [DEBUG] Matched 0 unique hooks for query "Bash" (0 before deduplication)
+2026-02-04T00:09:34.908Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:09:34.908Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:09:34.908Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:09:34.908Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:09:34.908Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:09:34.910Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:09:34.910Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:09:34.910Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:09:35.619Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:09:37.505Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:09:38.781Z [DEBUG] executePreToolHooks called for tool: Read
+2026-02-04T00:09:38.781Z [DEBUG] Getting matching hook commands for PreToolUse with query: Read
+2026-02-04T00:09:38.781Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:09:38.781Z [DEBUG] Matched 4 unique hooks for query "Read" (4 before deduplication)
+2026-02-04T00:09:38.782Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:38.782Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:38.782Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:38.782Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:38.782Z [DEBUG] Hook approved tool use for Read, bypassing permission check
+2026-02-04T00:09:38.782Z [DEBUG] Getting matching hook commands for PostToolUse with query: Read
+2026-02-04T00:09:38.782Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:09:38.782Z [DEBUG] Matched 0 unique hooks for query "Read" (0 before deduplication)
+2026-02-04T00:09:38.790Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:09:38.790Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:09:38.790Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:09:38.790Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:09:38.790Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:09:38.792Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:09:38.792Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:09:38.792Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:09:40.909Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:09:44.620Z [DEBUG] executePreToolHooks called for tool: Edit
+2026-02-04T00:09:44.620Z [DEBUG] Getting matching hook commands for PreToolUse with query: Edit
+2026-02-04T00:09:44.620Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:09:44.620Z [DEBUG] Matched 4 unique hooks for query "Edit" (4 before deduplication)
+2026-02-04T00:09:44.621Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:44.621Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:44.621Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:44.621Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:44.621Z [DEBUG] Hook approved tool use for Edit, bypassing permission check
+2026-02-04T00:09:44.622Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/scraper.html.tmp.128.1770163784622
+2026-02-04T00:09:44.622Z [DEBUG] Preserving file permissions: 100644
+2026-02-04T00:09:44.622Z [DEBUG] Temp file written successfully, size: 8693 bytes
+2026-02-04T00:09:44.622Z [DEBUG] Applied original permissions to temp file
+2026-02-04T00:09:44.622Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/scraper.html.tmp.128.1770163784622 to /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/scraper.html
+2026-02-04T00:09:44.627Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/scraper.html written atomically
+2026-02-04T00:09:44.628Z [DEBUG] Getting matching hook commands for PostToolUse with query: Edit
+2026-02-04T00:09:44.628Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:09:44.628Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-02-04T00:09:44.636Z [DEBUG] executePreToolHooks called for tool: Edit
+2026-02-04T00:09:44.636Z [DEBUG] Getting matching hook commands for PreToolUse with query: Edit
+2026-02-04T00:09:44.636Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:09:44.636Z [DEBUG] Matched 4 unique hooks for query "Edit" (4 before deduplication)
+2026-02-04T00:09:44.637Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:44.637Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:44.637Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:44.637Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:44.637Z [DEBUG] Hook approved tool use for Edit, bypassing permission check
+2026-02-04T00:09:44.638Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/scraper.html.tmp.128.1770163784638
+2026-02-04T00:09:44.638Z [DEBUG] Preserving file permissions: 100644
+2026-02-04T00:09:44.638Z [DEBUG] Temp file written successfully, size: 8738 bytes
+2026-02-04T00:09:44.638Z [DEBUG] Applied original permissions to temp file
+2026-02-04T00:09:44.638Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/scraper.html.tmp.128.1770163784638 to /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/scraper.html
+2026-02-04T00:09:44.678Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/scraper.html written atomically
+2026-02-04T00:09:44.679Z [DEBUG] Getting matching hook commands for PostToolUse with query: Edit
+2026-02-04T00:09:44.679Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:09:44.679Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-02-04T00:09:44.688Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:09:44.688Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:09:44.688Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:09:44.688Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:09:44.689Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:09:44.691Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:09:44.691Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:09:44.691Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:09:46.878Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:09:47.668Z [DEBUG] executePreToolHooks called for tool: Read
+2026-02-04T00:09:47.668Z [DEBUG] Getting matching hook commands for PreToolUse with query: Read
+2026-02-04T00:09:47.668Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:09:47.668Z [DEBUG] Matched 4 unique hooks for query "Read" (4 before deduplication)
+2026-02-04T00:09:47.668Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:47.668Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:47.668Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:47.668Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:47.668Z [DEBUG] Hook approved tool use for Read, bypassing permission check
+2026-02-04T00:09:47.669Z [DEBUG] Getting matching hook commands for PostToolUse with query: Read
+2026-02-04T00:09:47.669Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:09:47.669Z [DEBUG] Matched 0 unique hooks for query "Read" (0 before deduplication)
+2026-02-04T00:09:47.676Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:09:47.676Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:09:47.676Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:09:47.676Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:09:47.677Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:09:47.678Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:09:47.678Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:09:47.678Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:09:49.714Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:09:52.939Z [DEBUG] executePreToolHooks called for tool: Edit
+2026-02-04T00:09:52.939Z [DEBUG] Getting matching hook commands for PreToolUse with query: Edit
+2026-02-04T00:09:52.939Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:09:52.939Z [DEBUG] Matched 4 unique hooks for query "Edit" (4 before deduplication)
+2026-02-04T00:09:52.939Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:52.939Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:52.940Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:52.940Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:52.940Z [DEBUG] Hook approved tool use for Edit, bypassing permission check
+2026-02-04T00:09:52.940Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/ads/index.html.tmp.128.1770163792940
+2026-02-04T00:09:52.940Z [DEBUG] Preserving file permissions: 100644
+2026-02-04T00:09:52.941Z [DEBUG] Temp file written successfully, size: 12655 bytes
+2026-02-04T00:09:52.941Z [DEBUG] Applied original permissions to temp file
+2026-02-04T00:09:52.941Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/ads/index.html.tmp.128.1770163792940 to /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/ads/index.html
+2026-02-04T00:09:52.941Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/ads/index.html written atomically
+2026-02-04T00:09:52.941Z [DEBUG] Getting matching hook commands for PostToolUse with query: Edit
+2026-02-04T00:09:52.941Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:09:52.941Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-02-04T00:09:52.949Z [DEBUG] executePreToolHooks called for tool: Edit
+2026-02-04T00:09:52.949Z [DEBUG] Getting matching hook commands for PreToolUse with query: Edit
+2026-02-04T00:09:52.949Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:09:52.949Z [DEBUG] Matched 4 unique hooks for query "Edit" (4 before deduplication)
+2026-02-04T00:09:52.949Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:52.949Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:52.949Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:52.949Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:52.949Z [DEBUG] Hook approved tool use for Edit, bypassing permission check
+2026-02-04T00:09:52.950Z [DEBUG] Writing to temp file: /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/ads/index.html.tmp.128.1770163792950
+2026-02-04T00:09:52.950Z [DEBUG] Preserving file permissions: 100644
+2026-02-04T00:09:52.950Z [DEBUG] Temp file written successfully, size: 12661 bytes
+2026-02-04T00:09:52.950Z [DEBUG] Applied original permissions to temp file
+2026-02-04T00:09:52.950Z [DEBUG] Renaming /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/ads/index.html.tmp.128.1770163792950 to /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/ads/index.html
+2026-02-04T00:09:52.950Z [DEBUG] File /tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse/public/ads/index.html written atomically
+2026-02-04T00:09:52.951Z [DEBUG] Getting matching hook commands for PostToolUse with query: Edit
+2026-02-04T00:09:52.951Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:09:52.951Z [DEBUG] Matched 0 unique hooks for query "Edit" (0 before deduplication)
+2026-02-04T00:09:52.958Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:09:52.958Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:09:52.958Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:09:52.958Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:09:52.958Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:09:52.960Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:09:52.960Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:09:52.960Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:09:55.538Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:09:57.687Z [DEBUG] executePreToolHooks called for tool: Bash
+2026-02-04T00:09:57.687Z [DEBUG] Getting matching hook commands for PreToolUse with query: Bash
+2026-02-04T00:09:57.687Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:09:57.687Z [DEBUG] Matched 4 unique hooks for query "Bash" (4 before deduplication)
+2026-02-04T00:09:57.688Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:57.688Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:57.688Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:57.688Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:09:57.688Z [DEBUG] Hook approved tool use for Bash, bypassing permission check
+2026-02-04T00:09:57.788Z [DEBUG] Tool search disabled for model 'us.anthropic.claude-haiku-4-5-20251001-v1:0': model does not support tool_reference blocks. This feature is only available on Claude Sonnet 4+, Opus 4+, and newer models.
+2026-02-04T00:09:57.788Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:09:57.788Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:09:57.788Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:09:57.788Z [DEBUG] Getting matching hook commands for PostToolUse with query: Bash
+2026-02-04T00:09:57.788Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:09:57.788Z [DEBUG] Matched 0 unique hooks for query "Bash" (0 before deduplication)
+2026-02-04T00:09:57.800Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:09:57.800Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:09:57.800Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:09:57.800Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:09:57.800Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:09:57.802Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:09:57.802Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:09:57.802Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:09:58.351Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:10:00.128Z [DEBUG] Stream started - received first chunk
+2026-02-04T00:10:01.314Z [DEBUG] executePreToolHooks called for tool: mcp__polsia_infra__get_status
+2026-02-04T00:10:01.314Z [DEBUG] Getting matching hook commands for PreToolUse with query: mcp__polsia_infra__get_status
+2026-02-04T00:10:01.314Z [DEBUG] Found 1 hook matchers in settings
+2026-02-04T00:10:01.314Z [DEBUG] Matched 4 unique hooks for query "mcp__polsia_infra__get_status" (4 before deduplication)
+2026-02-04T00:10:01.315Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:10:01.315Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:10:01.315Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:10:01.315Z [DEBUG] Hook result has permissionBehavior=allow
+2026-02-04T00:10:01.315Z [DEBUG] Hook approved tool use for mcp__polsia_infra__get_status, bypassing permission check
+2026-02-04T00:10:01.315Z [DEBUG] MCP server "polsia_infra": Calling MCP tool: get_status
+2026-02-04T00:10:01.346Z [DEBUG] MCP server "polsia_infra": STDIO connection dropped after 177s uptime
+2026-02-04T00:10:01.346Z [DEBUG] MCP server "polsia_infra": Connection error: Unexpected non-whitespace character after JSON at position 4 (line 1 column 5)
+2026-02-04T00:10:03.081Z [DEBUG] MCP server "polsia_infra": Tool 'get_status' completed successfully in 1s
+2026-02-04T00:10:03.082Z [DEBUG] Getting matching hook commands for PostToolUse with query: mcp__polsia_infra__get_status
+2026-02-04T00:10:03.082Z [DEBUG] Found 0 hook matchers in settings
+2026-02-04T00:10:03.082Z [DEBUG] Matched 0 unique hooks for query "mcp__polsia_infra__get_status" (0 before deduplication)
+2026-02-04T00:10:03.092Z [DEBUG] LSP Diagnostics: getLSPDiagnosticAttachments called
+2026-02-04T00:10:03.092Z [DEBUG] LSP Diagnostics: Checking registry - 0 pending
+2026-02-04T00:10:03.092Z [DEBUG] Hooks: Found 0 total hooks in registry
+2026-02-04T00:10:03.092Z [DEBUG] Hooks: checkForNewResponses returning 0 responses
+2026-02-04T00:10:03.093Z [DEBUG] Tool search disabled: MCPSearchTool is not available (may have been disallowed via disallowedTools).
+2026-02-04T00:10:03.094Z [DEBUG] [API:request] Creating client, ANTHROPIC_CUSTOM_HEADERS present: false, has Authorization header: false
+2026-02-04T00:10:03.094Z [DEBUG] [API:auth] OAuth token check starting
+2026-02-04T00:10:03.094Z [DEBUG] [API:auth] OAuth token check complete
+2026-02-04T00:10:05.712Z [DEBUG] Stream started - received first chunk

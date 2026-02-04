@@ -1,6 +1,6 @@
 {
   "cachedStatsigGates": {
-    "tengu_prompt_suggestion": true
+    "tengu_prompt_suggestion": false
   },
   "cachedGrowthBookFeatures": {
     "tengu_1p_event_batch_config": {
@@ -388,6 +388,25 @@
         "index.html"
       ],
       "exampleFilesGeneratedAt": 1769974298122
+    },
+    "/tmp/polsia-workspaces/company-967/agent-30/exec-47717/proppulse": {
+      "allowedTools": [],
+      "mcpContextUris": [],
+      "mcpServers": {},
+      "enabledMcpjsonServers": [],
+      "disabledMcpjsonServers": [],
+      "hasTrustDialogAccepted": false,
+      "projectOnboardingSeenCount": 0,
+      "hasClaudeMdExternalIncludesApproved": false,
+      "hasClaudeMdExternalIncludesWarningShown": false,
+      "exampleFiles": [
+        "app.js",
+        "server.js",
+        "package.json",
+        "index.html",
+        "stats-cache.json"
+      ],
+      "exampleFilesGeneratedAt": 1770163624002
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastComputedDate": "2026-01-31",
+  "lastComputedDate": "2026-02-03",
   "dailyActivity": [
     {
       "date": "2026-01-22",
@@ -31,6 +31,12 @@
       "messageCount": 79,
       "sessionCount": 1,
       "toolCallCount": 25
+    },
+    {
+      "date": "2026-02-01",
+      "messageCount": 338,
+      "sessionCount": 3,
+      "toolCallCount": 122
     }
   ],
   "dailyModelTokens": [
@@ -64,47 +70,54 @@
       "tokensByModel": {
         "claude-sonnet-4-5-20250929": 9205
       }
+    },
+    {
+      "date": "2026-02-01",
+      "tokensByModel": {
+        "claude-sonnet-4-5-20250929": 22738,
+        "claude-opus-4-5-20251101": 38557
+      }
     }
   ],
   "modelUsage": {
     "claude-opus-4-5-20251101": {
-      "inputTokens": 8702,
-      "outputTokens": 8815,
-      "cacheReadInputTokens": 10172407,
-      "cacheCreationInputTokens": 1004299,
+      "inputTokens": 42550,
+      "outputTokens": 13524,
+      "cacheReadInputTokens": 16539524,
+      "cacheCreationInputTokens": 1321295,
       "webSearchRequests": 0,
       "costUSD": 0,
       "contextWindow": 0,
       "maxOutputTokens": 0
     },
     "claude-sonnet-4-5-20250929": {
-      "inputTokens": 142691,
-      "outputTokens": 155180,
-      "cacheReadInputTokens": 67289558,
-      "cacheCreationInputTokens": 3643357,
+      "inputTokens": 163254,
+      "outputTokens": 157355,
+      "cacheReadInputTokens": 72916556,
+      "cacheCreationInputTokens": 3975106,
       "webSearchRequests": 0,
       "costUSD": 0,
       "contextWindow": 0,
       "maxOutputTokens": 0
     }
   },
-  "totalSessions": 19,
-  "totalMessages": 1845,
+  "totalSessions": 22,
+  "totalMessages": 2183,
   "longestSession": {
-    "sessionId": "a328bc08-a85f-47b8-b408-8b861076ff13",
-    "duration": 413300,
-    "messageCount": 142,
-    "timestamp": "2026-01-28T16:46:05.416Z"
+    "sessionId": "5cdd29f3-c6cb-4b70-b09f-b7119f532ebb",
+    "duration": 428586,
+    "messageCount": 180,
+    "timestamp": "2026-02-01T14:03:57.876Z"
   },
   "firstSessionDate": "2026-01-22T11:11:04.058Z",
   "hourCounts": {
     "3": 2,
     "11": 5,
     "12": 3,
-    "14": 3,
+    "14": 4,
     "16": 1,
     "17": 1,
-    "19": 1,
+    "19": 3,
     "20": 1,
     "21": 1,
     "22": 1

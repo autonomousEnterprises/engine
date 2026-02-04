@@ -1,4 +1,4 @@
-// Propertip Frontend App
+// CREma de la CRE Frontend App
 let currentUser = null;
 let currentPage = 'landing';
 let currentListingId = null;
@@ -150,7 +150,7 @@ function renderLanding() {
                 <rect x="10" y="18" width="4" height="2" fill="#3b82f6"/>
               </svg>
             </div>
-            <span class="font-display font-bold text-xl text-brand-500">Propertip</span>
+            <span class="font-display font-bold text-xl text-brand-500">CREma de la CRE</span>
           </div>
           <div class="flex gap-4 items-center">
             <button onclick="navigate('pricing')" class="px-4 py-2 text-gray-300 hover:text-white transition font-medium">Pricing</button>
@@ -165,18 +165,18 @@ function renderLanding() {
         <div class="text-center max-w-3xl mx-auto">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass text-sm text-brand-500 mb-6">
             <span class="w-2 h-2 rounded-full bg-brand-500 pulse-dot"></span>
-            AI-Powered CRE Intelligence
+            YOUR $99/MONTH CRE EMPIRE
           </div>
           <h1 class="font-display text-5xl md:text-6xl font-bold mb-6 leading-tight">
-            Track Commercial Properties<br/>
-            <span class="text-brand-500">Before Everyone Else</span>
+            Why Pay CoStar <span class="text-accent-500">$500+/month</span><br/>
+            <span class="text-brand-500">When We're $99?</span>
           </h1>
           <p class="text-xl text-gray-400 mb-10 leading-relaxed">
-            Propertip uses AI to monitor commercial real estate deals, ownership changes, 
-            and market movements. Get alerts when tracked properties change hands, secure new financing, or sign major tenants.
+            Real-time property tracking, ownership alerts, and AI-powered CRE intelligence.
+            Everything brokers need at a fraction of the cost. <span class="text-brand-500 font-semibold">Join 500+ brokers saving $5,000/year.</span>
           </p>
           <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
-            <button onclick="navigate('pricing')" class="btn-primary px-8 py-3 rounded-lg font-semibold text-lg">View Pricing</button>
+            <button onclick="navigate('pricing')" class="btn-primary px-8 py-3 rounded-lg font-semibold text-lg">START 14-DAY FREE TRIAL</button>
             <button onclick="showDemoModal(); trackButtonClick('demo_button', {location: 'hero'})" class="px-8 py-3 rounded-lg font-medium glass hover:bg-white/5 transition flex items-center gap-2 group">
               <svg class="w-5 h-5 group-hover:scale-110 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
@@ -234,7 +234,7 @@ function renderLanding() {
           </div>
           <p class="text-gray-300">
             Every founding member gets instant access to our AI assistant. Ask questions about properties,
-            interpret data, understand CRE metrics, or get help using Propertip features — anytime, anywhere.
+            interpret data, understand CRE metrics, or get help using CREma de la CRE features — anytime, anywhere.
             No extra cost, no limits.
           </p>
         </div>
@@ -307,7 +307,7 @@ function renderPricing() {
                 <rect x="10" y="18" width="4" height="2" fill="#3b82f6"/>
               </svg>
             </div>
-            <span class="font-display font-bold text-xl text-brand-500">Propertip</span>
+            <span class="font-display font-bold text-xl text-brand-500">CREma de la CRE</span>
           </div>
           <div class="flex gap-4">
             <button onclick="navigate('landing')" class="px-4 py-2 text-gray-400 hover:text-white transition">← Back</button>
@@ -326,10 +326,10 @@ function renderPricing() {
             VIP Founder Offer
           </div>
           <h1 class="font-display text-5xl font-bold mb-4">
-            Join as a <span class="text-brand-500">Founding Member</span>
+            Build Your <span class="text-brand-500">$99/Month CRE Empire</span>
           </h1>
           <p class="text-xl text-gray-400 mb-2">
-            Get VIP founder access which includes <span class="text-green-400 font-semibold">FREE AI tech service for life</span>
+            <span class="text-brand-500 font-semibold">14-day free trial</span> · Then just $99/month · Cancel anytime
           </p>
           <div class="inline-flex items-center gap-2 text-yellow-400 font-medium">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -390,10 +390,10 @@ function renderPricing() {
                 onclick="trackButtonClick('join_now_pricing', {plan: 'vip_founder'})"
                 class="btn-primary px-10 py-4 rounded-xl font-bold text-lg inline-block hover:scale-105 transition-transform"
               >
-                Join Now →
+                START 14-DAY FREE TRIAL
               </a>
               <div class="text-center text-sm text-gray-500 mt-3">
-                Cancel anytime
+                No credit card required · Cancel anytime
               </div>
             </div>
           </div>
@@ -442,7 +442,7 @@ function renderPricing() {
                 <div class="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">YOU SAVE 80%+</div>
               </div>
               <div class="text-brand-400 text-sm mb-2">Modern AI Platform</div>
-              <div class="text-2xl font-bold mb-4">Propertip</div>
+              <div class="text-2xl font-bold mb-4">CREma de la CRE</div>
               <div class="text-3xl font-bold text-brand-500 mb-4">$99/mo</div>
               <div class="space-y-2 text-sm">
                 <div class="flex items-center gap-2">
@@ -853,7 +853,7 @@ function renderNav() {
                 <rect x="10" y="18" width="4" height="2" fill="#3b82f6"/>
               </svg>
             </div>
-            <span class="font-display font-bold text-xl text-brand-500">Propertip</span>
+            <span class="font-display font-bold text-xl text-brand-500">CREma de la CRE</span>
           </div>
           <div class="flex gap-6">
             <button onclick="navigate('dashboard')" class="text-sm ${currentPage === 'dashboard' ? 'text-white' : 'text-gray-400 hover:text-white'} transition">Dashboard</button>
@@ -2416,7 +2416,7 @@ function initChatWidget() {
       <!-- Messages -->
       <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3">
         <div class="text-sm text-gray-400 text-center">
-          👋 Hi! I'm your CRE research assistant. Ask me anything about Propertip or commercial real estate.
+          👋 Hi! I'm your CRE research assistant. Ask me anything about CREma de la CRE or commercial real estate.
         </div>
       </div>
 
@@ -2530,7 +2530,7 @@ function renderChatMessages() {
 
   container.innerHTML = `
     <div class="text-sm text-gray-400 text-center">
-      👋 Hi! I'm your CRE research assistant. Ask me anything about Propertip or commercial real estate.
+      👋 Hi! I'm your CRE research assistant. Ask me anything about CREma de la CRE or commercial real estate.
     </div>
     ${messagesHtml}
   `;
